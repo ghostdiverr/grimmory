@@ -1,20 +1,24 @@
 import {HttpClient, HttpParams} from '@angular/common/http';
-import {effect, inject, Injectable} from '@angular/core';
+import {effect, inject, Service} from '@angular/core';
 import {
+  type InfiniteData,
   infiniteQueryOptions,
+  type QueryKey,
   queryOptions,
   QueryClient,
 } from '@tanstack/angular-query-experimental';
 import {lastValueFrom, Observable, map, takeUntil} from 'rxjs';
 
 import {API_CONFIG} from '../../../core/config/api-config';
-import {findBrowsePageLink} from '../../../core/data/browse.models';
-import {mapBrowseFacetGroups, mapBrowsePage} from '../../../core/data/browse-response';
+import {BrowseFacetGroup, BrowseFacetIndex, findBrowsePageLink} from '../../../core/data/browse.models';
+import {mapBrowseFacetIndex, mapBrowseFacetPage, mapBrowsePage} from '../../../core/data/browse-response';
+import {withBrowseFacetValues} from '../../../shared/browse/facets';
 import {bookQueryKeys} from './book-query-keys';
 import {
   BookCollectionFilterParams,
   BookDescriptionOptions,
   BookPageParams,
+  BookQueryFacetKey,
   BookQueryParams,
   normalizeBookCollectionFilterParams,
   normalizeBookPageParams,
@@ -23,12 +27,14 @@ import {
   toIdsHttpParams,
   toPageHttpParams,
 } from './book-query-params';
-import {BookFacetGroup, BookPage} from './book-query.models';
+import {BookPage} from './book-query.models';
 import {BookDetail, BookRecommendation, BookSummary} from './book-response.models';
 import {abortSignal, QUERY_DEFAULTS} from '../../../core/data/query-transport';
 import {AuthService} from '../../../shared/service/auth.service';
 
-@Injectable({providedIn: 'root'})
+const FACET_PAGE_SIZE = 100;
+
+@Service()
 export class BookQueryService {
   private readonly http = inject(HttpClient);
   private readonly authService = inject(AuthService);
@@ -58,23 +64,61 @@ export class BookQueryService {
 
     return infiniteQueryOptions({
       queryKey: bookQueryKeys.infinitePage(normalized),
-      queryFn: ({pageParam, signal}) => this.fetchPage(normalized, pageParam, signal),
+      queryFn: ({pageParam, queryKey, signal}) => this.fetchPage(
+        normalized,
+        pageParam ?? this.seededFirstPageHref(queryKey),
+        signal,
+      ),
       initialPageParam: null as string | null,
       getNextPageParam: page => findBrowsePageLink(page, 'next')?.href,
       ...QUERY_DEFAULTS,
     });
   }
 
-  facets(params: BookCollectionFilterParams) {
+  private seededFirstPageHref(queryKey: QueryKey): string | null {
+    const firstPage = this.queryClient.getQueryData<InfiniteData<BookPage>>(queryKey)?.pages[0];
+    return firstPage ? findBrowsePageLink(firstPage, 'self')?.href ?? null : null;
+  }
+
+  restartInfinitePage(params: BookPageParams): Promise<void> {
+    const normalized = normalizeBookPageParams(params);
+    return this.queryClient.resetQueries({
+      queryKey: bookQueryKeys.infinitePage(normalized),
+      exact: true,
+    });
+  }
+
+  facetIndex(params: BookCollectionFilterParams) {
     const normalized = normalizeBookCollectionFilterParams(params);
 
     return queryOptions({
-      queryKey: bookQueryKeys.facets(normalized),
-      queryFn: ({signal}): Promise<BookFacetGroup[]> => this.getMapped(
+      queryKey: bookQueryKeys.facetIndex(normalized),
+      queryFn: ({signal}): Promise<BrowseFacetIndex> => this.getMapped(
         `${this.baseUrl}/facets`,
         signal,
-        mapBrowseFacetGroups,
+        mapBrowseFacetIndex,
         toCollectionHttpParams(normalized),
+      ),
+      ...QUERY_DEFAULTS,
+    });
+  }
+
+  facet(key: BookQueryFacetKey, params: BookCollectionFilterParams, search = '') {
+    const otherFacets = withBrowseFacetValues(params.facets, key, []);
+    const normalized = normalizeBookCollectionFilterParams({...params, facets: otherFacets});
+    const term = search.trim();
+    let httpParams = toCollectionHttpParams(normalized).set('size', FACET_PAGE_SIZE);
+    if (term) {
+      httpParams = httpParams.set('search', term);
+    }
+
+    return queryOptions({
+      queryKey: bookQueryKeys.facet(key, normalized, term),
+      queryFn: ({signal}): Promise<BrowseFacetGroup> => this.getMapped(
+        `${this.baseUrl}/facets/${encodeURIComponent(key)}`,
+        signal,
+        mapBrowseFacetPage,
+        httpParams,
       ),
       ...QUERY_DEFAULTS,
     });

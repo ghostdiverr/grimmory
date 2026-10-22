@@ -12,6 +12,13 @@ import { MessageService } from '@openng/optimus-ui/api';
 import { TranslocoDirective, TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import { AppSettingsService } from '../../../../shared/service/app-settings.service';
 
+export interface BookFileAttacherSourceBook {
+  id: number;
+  libraryId: number;
+  metadata?: {title?: string; authors?: string[]};
+  primaryFile?: {extension?: string; bookType?: string; fileName?: string};
+}
+
 @Component({
   selector: 'app-book-file-attacher',
   standalone: true,
@@ -27,9 +34,16 @@ import { AppSettingsService } from '../../../../shared/service/app-settings.serv
   styleUrls: ['./book-file-attacher.component.scss']
 })
 export class BookFileAttacherComponent implements OnInit, AfterViewInit, OnDestroy {
+  private readonly t = inject(TranslocoService);
+  private readonly appSettingsService = inject(AppSettingsService);
+  private readonly dialogRef = inject(DynamicDialogRef);
+  private readonly config = inject(DynamicDialogConfig);
+  private readonly bookService = inject(BookService);
+  private readonly bookFileService = inject(BookFileService);
+  private readonly messageService = inject(MessageService);
   @ViewChild('autocompleteWrapper') autocompleteWrapper!: ElementRef;
 
-  sourceBooks: Book[] = [];
+  sourceBooks: readonly BookFileAttacherSourceBook[] = [];
   targetBook: Book | null = null;
   moveFiles = false;
   isAttaching = false;
@@ -37,16 +51,8 @@ export class BookFileAttacherComponent implements OnInit, AfterViewInit, OnDestr
   filteredBooks: Book[] = [];
   autocomplePanelStyle: Record<string, string> = {};
 
-  private destroy$ = new Subject<void>();
+  private readonly destroy$ = new Subject<void>();
   private allBooks: Signal<Book[]> = signal([]);
-
-  private readonly t = inject(TranslocoService);
-  private readonly appSettingsService = inject(AppSettingsService);
-  private dialogRef = inject(DynamicDialogRef);
-  private config = inject(DynamicDialogConfig);
-  private bookService = inject(BookService);
-  private bookFileService = inject(BookFileService);
-  private messageService = inject(MessageService);
 
   ngAfterViewInit(): void {
     setTimeout(() => {
@@ -128,7 +134,7 @@ export class BookFileAttacherComponent implements OnInit, AfterViewInit, OnDestr
     return authors ? `${title} - ${authors}` : title;
   }
 
-  getSourceFileInfo(book: Book): string {
+  getSourceFileInfo(book: BookFileAttacherSourceBook): string {
     const file = book.primaryFile;
     if (!file) return this.t.translate('book.fileAttacher.unknownFile');
     const format = file.extension?.toUpperCase() || file.bookType || this.t.translate('book.fileAttacher.unknownFormat');

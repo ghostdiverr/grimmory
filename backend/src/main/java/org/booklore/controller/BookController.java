@@ -105,7 +105,7 @@ public class BookController {
         return ResponseEntity.ok(bookBrowseService.wrapLegacy(bookService.getBookDTOsPaged(pageable), pageable));
     }
 
-    @Operation(summary = "Get book facets", description = "Available facet values and counts for the current user, scoped by the same facet, facet_logic, and query parameters as the page endpoint. Each facet omits its own selections from its counts.")
+    @Operation(summary = "Get book facets", description = "Every facet for the current user, without its values, scoped by the same facet, facet_logic, and query parameters as the page endpoint, plus the sort options. Each facet's hasItems says whether any matching book has a value for it. Load a facet's values from /facets/{facetName}.")
     @ApiResponse(responseCode = "200", description = "Facet groups returned successfully")
     @GetMapping("/facets")
     public ResponseEntity<FacetGroupsResponse> getBookFacets(
@@ -116,6 +116,24 @@ public class BookController {
             @Parameter(description = "Free-text search applied to the counts")
             @RequestParam(required = false) String query) {
         return ResponseEntity.ok(bookFacetService.getFacets(facet, facetLogic, query));
+    }
+
+    @Operation(summary = "Get one book facet", description = "Values and counts for a single facet, scoped by the same facet, facet_logic, and query parameters as the page endpoint. The facet omits its own selections from its counts.")
+    @ApiResponse(responseCode = "200", description = "Facet values returned successfully")
+    @GetMapping("/facets/{facetName}")
+    public ResponseEntity<FacetGroupsResponse> getBookFacet(
+            @Parameter(description = "Facet name (for example author, genre, page_count, or goodreads_rating)")
+            @PathVariable String facetName,
+            @Parameter(hidden = true) Pageable pageable,
+            @Parameter(description = "Facet selection in key:value form; repeatable")
+            @RequestParam(required = false) List<String> facet,
+            @Parameter(description = "How facet values combine within a group: and, or, or not")
+            @RequestParam(name = "facet_logic", required = false) String facetLogic,
+            @Parameter(description = "Free-text search applied to the counts")
+            @RequestParam(required = false) String query,
+            @Parameter(description = "Case-insensitive text the values must contain; author, genre, tag, mood, series, publisher, language, narrator, and comic facets only")
+            @RequestParam(required = false) String search) {
+        return ResponseEntity.ok(bookFacetService.getFacet(facetName, facet, facetLogic, query, search, pageable));
     }
 
     @Operation(summary = "Get matching book ids", description = "Returns every book id matching the given sort, facet, facet_logic, and query parameters, in sort order. For select-all over the current filters.")

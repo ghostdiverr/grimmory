@@ -1,7 +1,11 @@
+import {hashKey} from '@tanstack/angular-query-experimental';
+
 import {
   BookCollectionFilterParams,
   BookPageParams,
   BookQueryParams,
+  normalizeBookCollectionFilterParams,
+  normalizeBookQueryParams,
 } from './book-query-params';
 
 export const bookQueryKeys = {
@@ -14,8 +18,10 @@ export const bookQueryKeys = {
   infinitePage: (params: BookPageParams) =>
     [...bookQueryKeys.infinitePages(), params] as const,
   facetQueries: () => [...bookQueryKeys.collections(), 'facets'] as const,
-  facets: (params: BookCollectionFilterParams) =>
-    [...bookQueryKeys.facetQueries(), params] as const,
+  facetIndex: (params: BookCollectionFilterParams) =>
+    [...bookQueryKeys.facetQueries(), 'index', params] as const,
+  facet: (key: string, params: BookCollectionFilterParams, search: string) =>
+    [...bookQueryKeys.facetQueries(), 'facet', key, params, search] as const,
   idQueries: () => [...bookQueryKeys.collections(), 'ids'] as const,
   ids: (params: BookQueryParams) =>
     [...bookQueryKeys.idQueries(), params] as const,
@@ -30,3 +36,10 @@ export const bookQueryKeys = {
   recommendation: (bookId: number, limit: number) =>
     [...bookQueryKeys.recommendationQueries(bookId), {limit}] as const,
 };
+
+export function bookCollectionKeys(params: BookQueryParams) {
+  return {
+    filtersKey: hashKey([normalizeBookCollectionFilterParams(params)]),
+    listKey: hashKey([normalizeBookQueryParams(params)]),
+  };
+}

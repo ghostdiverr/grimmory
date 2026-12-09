@@ -1,18 +1,17 @@
 import {Component, computed, inject, input, viewChild} from '@angular/core';
 import {TranslocoPipe} from '@jsverse/transloco';
-import {injectQuery} from '@tanstack/angular-query-experimental';
+import {injectQuery} from '@tanstack/angular-query';
 import {LucideBookmark, LucideCheck, LucideDatabase, LucidePenLine} from '@lucide/angular';
 
 import {
-  bookActionPermissions,
+  bookBulkActionPermissions,
 } from '../data/book-actions';
 import {
   BOOK_READ_STATUS_LABEL_KEYS,
   BOOK_READ_STATUS_TARGETS,
   CLEAR_BOOK_READ_STATUS,
-  CLEAR_BOOK_READ_STATUS_LABEL_KEY,
   type BookReadStatusTarget,
-} from '../components/book-read-status-options';
+} from '../data/book-values';
 import {
   BrowseBulkActionsBarComponent,
   BrowseBulkActionsDividerComponent,
@@ -31,7 +30,7 @@ import {
   overlayShelfIds,
 } from '../data/book-command-pending-state';
 import {type BookSummary} from '../data/book-response.models';
-import {ShelfDefinitionQueryService} from '../data/shelf-definition-query.service';
+import {ShelfQueryService} from '../../shelf/data/shelf-query.service';
 import {UserService} from '../../settings/user-management/user.service';
 import {type BrowseSelection} from '../../../shared/browse/selection';
 import {createBookBrowseBulkCommands} from './book-browse-bulk-commands';
@@ -62,7 +61,7 @@ const NO_OVERFLOW: ReadonlySet<string> = new Set();
 export class BookBrowseBulkBarComponent {
   private readonly userService = inject(UserService);
   private readonly appSettingsService = inject(AppSettingsService);
-  private readonly shelfDefinitionQuery = inject(ShelfDefinitionQueryService);
+  private readonly shelfQuery = inject(ShelfQueryService);
   readonly selection = input.required<BrowseSelection>();
   readonly books = input.required<readonly BookSummary[]>();
   readonly total = input.required<number | null>();
@@ -73,7 +72,7 @@ export class BookBrowseBulkBarComponent {
     fetchIds: this.fetchIds,
   });
 
-  private readonly shelfDefinitionsQuery = injectQuery(() => this.shelfDefinitionQuery.definitions());
+  private readonly shelvesQuery = injectQuery(() => this.shelfQuery.shelves());
   private readonly pendingShelfMembership = injectPendingBookShelfMembership();
   private readonly pendingDeletions = injectPendingBookDeletions();
 
@@ -82,24 +81,16 @@ export class BookBrowseBulkBarComponent {
   protected readonly isResolving = this.commands.isResolving;
   protected readonly readStatusTargets = BOOK_READ_STATUS_TARGETS;
   protected readonly clearReadStatus = CLEAR_BOOK_READ_STATUS;
-  protected readonly clearReadStatusLabelKey = CLEAR_BOOK_READ_STATUS_LABEL_KEY;
+  protected readonly clearReadStatusLabelKey = BOOK_READ_STATUS_LABEL_KEYS[CLEAR_BOOK_READ_STATUS];
   protected readonly autoSeparatorClass =
     'first:hidden [app-menu-separator+&]:hidden [&:not(:has(~:not(app-menu-separator)))]:hidden';
 
-  protected readonly actionPermissions = computed(() =>
-    bookActionPermissions(this.userService.currentUser()?.permissions));
   protected readonly bulkPermissions = computed(() => {
-    const permissions = this.userService.currentUser()?.permissions;
-    const admin = !!permissions?.admin;
+    const permissions = bookBulkActionPermissions(this.userService.currentUser()?.permissions);
     return {
-      canAutoFetchMetadata: admin || !!permissions?.canBulkAutoFetchMetadata,
-      canCustomFetchMetadata: admin || !!permissions?.canBulkCustomFetchMetadata,
-      canEditMetadata: admin || !!permissions?.canBulkEditMetadata,
-      canRegenerateCover: admin || !!permissions?.canBulkRegenerateCover,
-      canLockUnlockMetadata: admin || !!permissions?.canBulkLockUnlockMetadata,
-      canOrganizeFiles: this.actionPermissions().canOrganizeFiles
+      ...permissions,
+      canOrganizeFiles: permissions.canOrganizeFiles
         && this.appSettingsService.appSettings()?.diskType === 'LOCAL',
-      canAttachFiles: admin || !!permissions?.canManageLibrary,
     };
   });
 
@@ -118,7 +109,7 @@ export class BookBrowseBulkBarComponent {
     const shelfIdsByBook = selectedBooks.map(book =>
       overlayShelfIds(book, pendingShelfMembership.get(book.id)),
     );
-    return (this.shelfDefinitionsQuery.data() ?? [])
+    return (this.shelvesQuery.data() ?? [])
       .filter(shelf => shelf.userId === currentUserId)
       .map(shelf => {
         let onCount = 0;
@@ -150,11 +141,11 @@ export class BookBrowseBulkBarComponent {
       && new Set(this.selectedLoadedBooks().map(book => book.libraryId)).size === 1,
   );
   protected readonly moreMenuOnlyItems = computed(() => {
-    const permissions = this.actionPermissions();
+    const permissions = this.bulkPermissions();
     return permissions.canResetGrimmoryProgress
       || permissions.canResetKoreaderProgress
-      || this.bulkPermissions().canOrganizeFiles
-      || this.bulkPermissions().canAttachFiles;
+      || permissions.canOrganizeFiles
+      || permissions.canAttachFiles;
   });
   protected readonly bulkDeleting = computed(() => this.pendingDeletions().size > 0);
 

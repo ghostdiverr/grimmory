@@ -7,11 +7,10 @@ import {signal, type WritableSignal} from '@angular/core';
 import {createQueryClientHarness} from '../../../../core/testing/query-testing';
 import {getTranslocoModule} from '../../../../core/testing/transloco-testing';
 import {UserService} from '../../../settings/user-management/user.service';
-import {MetadataRefreshSubmissionService} from '../../../metadata/data/metadata-refresh-submission.service';
-import {BookBackgroundSubmissionService} from '../../data/book-background-submission.service';
+import {MetadataSourceCommandService} from '../../../metadata/sources/metadata-source-command.service';
 import {BookCommandService} from '../../data/book-command.service';
-import {BookShelfCommandService} from '../../data/book-shelf-command.service';
-import {ShelfDefinitionQueryService} from '../../data/shelf-definition-query.service';
+import {ShelfCommandService} from '../../../shelf/data/shelf-command.service';
+import {ShelfQueryService} from '../../../shelf/data/shelf-query.service';
 import {BookSummary} from '../../data/book-response.models';
 import {BookDialogHelperService} from '../../service/book-dialog-helper.service';
 import {AppSettingsService} from '../../../../shared/service/app-settings.service';
@@ -26,9 +25,8 @@ const ALL_PERMISSIONS: Permissions = {
   canDownload: true,
   canEmailBook: true,
   canEditMetadata: true,
+  canBulkLockUnlockMetadata: true,
   canDeleteBook: true,
-  canBulkResetGrimmoryReadProgress: true,
-  canBulkResetKoReaderReadProgress: true,
   canMoveOrganizeFiles: true,
 };
 
@@ -48,10 +46,14 @@ describe('BookMenuComponent row gating', () => {
   let element: HTMLElement;
   let permissions: WritableSignal<Permissions>;
   let diskType: WritableSignal<string>;
+  let regenerateCover: ReturnType<typeof vi.fn>;
+  let generateCover: ReturnType<typeof vi.fn>;
 
   beforeEach(() => {
     permissions = signal(NO_PERMISSIONS);
     diskType = signal('LOCAL');
+    regenerateCover = vi.fn(() => Promise.resolve());
+    generateCover = vi.fn(() => Promise.resolve());
     const harness = createQueryClientHarness();
 
     TestBed.configureTestingModule({
@@ -60,26 +62,22 @@ describe('BookMenuComponent row gating', () => {
         ...harness.providers,
         provideRouter([{path: '**', children: []}]),
         {provide: UserService, useValue: {currentUser: () => ({id: 1, permissions: permissions()})}},
-        {provide: ShelfDefinitionQueryService, useValue: {definitions: () => ({queryKey: ['shelves'], queryFn: () => []})}},
-        {provide: MetadataRefreshSubmissionService, useValue: {refreshMetadata: () => ({mutationFn: () => Promise.resolve()})}},
-        {provide: BookBackgroundSubmissionService, useValue: {
-          changeCovers: () => ({mutationFn: () => Promise.resolve()}),
-          quickSend: () => ({mutationFn: () => Promise.resolve()}),
-        }},
+        {provide: ShelfQueryService, useValue: {shelves: () => ({queryKey: ['shelves'], queryFn: () => []})}},
+        {provide: MetadataSourceCommandService, useValue: {refreshMetadata: () => ({mutationFn: () => Promise.resolve()})}},
         {provide: BookCommandService, useValue: {
           setReadStatus: () => ({mutationFn: () => Promise.resolve([])}),
           deleteBooks: () => ({mutationFn: () => Promise.resolve({removedBookIds: []})}),
           deleteAdditionalFile: () => ({mutationFn: () => Promise.resolve({bookId: 1, fileId: 10})}),
           setAllMetadataLocks: () => ({mutationFn: () => Promise.reject(new Error('failed'))}),
           resetProgress: () => ({mutationFn: () => Promise.resolve([])}),
+          regenerateCover: () => ({mutationFn: regenerateCover}),
+          generateCover: () => ({mutationFn: generateCover}),
+          quickSend: () => ({mutationFn: () => Promise.resolve()}),
         }},
-        {provide: BookShelfCommandService, useValue: {
+        {provide: ShelfCommandService, useValue: {
           updateMembership: () => ({
             mutationKey: ['test', 'shelf-membership'],
-            mutationFn: () => Promise.resolve({
-              confirmedBookIds: [1],
-              updatedBookShelves: [{bookId: 1, shelves: []}],
-            }),
+            mutationFn: () => Promise.resolve([{id: 1, shelves: []}]),
           }),
         }},
         {provide: BookDialogHelperService, useValue: {}},
@@ -127,7 +125,7 @@ describe('BookMenuComponent row gating', () => {
   }
 
   it('gates each row on permissions', () => {
-    expect(rowLabels()).toEqual(['Read Book', 'Open Details in New Tab', 'Add to Shelf', 'Mark as']);
+    expect(rowLabels()).toEqual(['Read Book', 'Open Details in New Tab', 'Add to Shelf', 'Mark as', 'More']);
 
     permissions.set(ALL_PERMISSIONS);
     expect(rowLabels()).toEqual([
@@ -142,9 +140,35 @@ describe('BookMenuComponent row gating', () => {
       'Delete',
     ]);
 
-    permissions.set({...ALL_PERMISSIONS, canBulkResetGrimmoryReadProgress: false, canBulkResetKoReaderReadProgress: false, canMoveOrganizeFiles: false});
+    permissions.set({...ALL_PERMISSIONS, canMoveOrganizeFiles: false});
     fixture.componentRef.setInput('openInNewTab', false);
-    expect(rowLabels()).toEqual(['Read Book', 'Add to Shelf', 'Mark as', 'Send', 'Download', 'Metadata', 'Delete']);
+    expect(rowLabels()).toEqual(['Read Book', 'Add to Shelf', 'Mark as', 'Send', 'Download', 'Metadata', 'More', 'Delete']);
+  });
+
+  it('uses single-book cover commands matching the book formats', async () => {
+    permissions.set({canEditMetadata: true});
+
+    fixture.componentInstance['onChangeCovers']('regenerate');
+    await vi.waitFor(() => expect(regenerateCover).toHaveBeenCalledWith({bookId: 1, target: 'ebook'}, expect.anything()));
+
+    regenerateCover.mockClear();
+    showBook(makeBook({
+      primaryFile: {id: 10, bookId: 1, book: true, folderBased: false, bookType: 'EPUB'},
+      alternativeFormats: [{id: 11, bookId: 1, book: true, folderBased: false, bookType: 'AUDIOBOOK'}],
+    }));
+    fixture.componentInstance['onChangeCovers']('generate');
+    await vi.waitFor(() => expect(generateCover).toHaveBeenCalledTimes(2));
+    expect(generateCover.mock.calls.map(call => call[0])).toEqual([
+      {bookId: 1, target: 'ebook'},
+      {bookId: 1, target: 'audiobook'},
+    ]);
+
+    generateCover.mockClear();
+    showBook(makeBook({primaryFile: undefined, alternativeFormats: []}));
+    expect(submenuLabels('Metadata')).not.toContain('Restore Cover from File');
+    expect(submenuLabels('Metadata')).toContain('Generate Cover from Title');
+    fixture.componentInstance['onChangeCovers']('generate');
+    await vi.waitFor(() => expect(generateCover).toHaveBeenCalledWith({bookId: 1, target: 'ebook'}, expect.anything()));
   });
 
   it('drops Send and Download without a digital file, keeping them for any format', () => {
@@ -183,7 +207,7 @@ describe('BookMenuComponent row gating', () => {
 
   it('keeps confirmed shelf state when the book leaves the current result page', async () => {
     showBook(makeBook({
-      shelves: [{id: 7, name: 'Reading List', publicShelf: false, bookCount: 1}],
+      shelves: [{id: 7, name: 'Reading List', userId: 1, publicShelf: false}],
     }));
     fixture.componentRef.setInput('books', []);
 

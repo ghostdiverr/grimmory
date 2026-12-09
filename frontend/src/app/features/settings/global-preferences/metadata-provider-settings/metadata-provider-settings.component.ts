@@ -128,19 +128,19 @@ export class MetadataProviderSettingsComponent {
 
   private applySettings(settings: NonNullable<ReturnType<typeof this.appSettingsService.appSettings>>): void {
     const metadataProviderSettings = settings.metadataProviderSettings;
-    this.amazonCookie = metadataProviderSettings?.amazon?.cookie ?? "";
-    this.selectedAmazonDomain = metadataProviderSettings?.amazon?.domain ?? 'com';
-    this.selectedGoogleLanguage = metadataProviderSettings?.google?.language ?? '';
-    this.googleApiKey = metadataProviderSettings?.google?.apiKey ?? '';
-    this.hardcoverToken = metadataProviderSettings?.hardcover?.apiKey ?? '';
-    this.comicvineToken = metadataProviderSettings?.comicvine?.apiKey ?? '';
-    this.ranobedbPreferRomaji = metadataProviderSettings?.ranobedb?.preferRomaji ?? false;
-    this.selectedAudibleDomain = metadataProviderSettings?.audible?.domain ?? 'com';
-    this.babelioUserLogin = metadataProviderSettings?.babelio?.userLogin ?? '';
-    this.babelioPassword = metadataProviderSettings?.babelio?.password ?? '';
-    this.selectedAppleBooksCountry = metadataProviderSettings?.appleBooks?.country ?? 'US';
+    this.amazonCookie = metadataProviderSettings.amazon.cookie;
+    this.selectedAmazonDomain = metadataProviderSettings.amazon.domain;
+    this.selectedGoogleLanguage = metadataProviderSettings.google.language;
+    this.googleApiKey = metadataProviderSettings.google.apiKey;
+    this.hardcoverToken = metadataProviderSettings.hardcover.apiKey;
+    this.comicvineToken = metadataProviderSettings.comicvine.apiKey;
+    this.ranobedbPreferRomaji = metadataProviderSettings.ranobedb.preferRomaji;
+    this.selectedAudibleDomain = metadataProviderSettings.audible.domain;
+    this.babelioUserLogin = metadataProviderSettings.babelio.userLogin;
+    this.babelioPassword = metadataProviderSettings.babelio.password;
+    this.selectedAppleBooksCountry = metadataProviderSettings.appleBooks.country;
     for (const provider of this.catalog.providers()) {
-      this.enabled[provider.id] = !!metadataProviderSettings?.[provider.settingsKey]?.enabled && !this.isToggleDisabled(provider.id);
+      this.enabled[provider.id] = metadataProviderSettings[provider.settingsKey].enabled && !this.isToggleDisabled(provider.id);
     }
   }
 

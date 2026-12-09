@@ -75,7 +75,18 @@
     "typescript/no-unsafe-member-access": "error",
     "typescript/no-unsafe-return": "error",
     "typescript/no-unsafe-unary-minus": "error",
-    "typescript/only-throw-error": "error",
+    "typescript/only-throw-error": [
+      "error",
+      {
+        "allow": [
+          {
+            "from": "package",
+            "package": "@angular/common",
+            "name": "HttpErrorResponse"
+          }
+        ]
+      }
+    ],
     "typescript/prefer-promise-reject-errors": "error",
     "typescript/require-await": "error",
     "typescript/restrict-plus-operands": "error",
@@ -156,6 +167,46 @@
         "no-nonoctal-decimal-escape": "error",
         "no-prototype-builtins": "error",
         "no-regex-spaces": "error",
+        "no-restricted-imports": [
+          "error",
+          {
+            "paths": [
+              {
+                "name": "rxjs",
+                "importNames": [
+                  "BehaviorSubject",
+                  "ReplaySubject"
+                ],
+                "message": "Hold state in a signal (signal, computed, linkedSignal); use a plain Subject for event streams."
+              },
+              {
+                "name": "@angular/common",
+                "importNames": [
+                  "CommonModule"
+                ],
+                "message": "Import the directives and pipes the template uses."
+              }
+            ]
+          }
+        ],
+        "no-restricted-properties": [
+          "error",
+          {
+            "property": "bypassSecurityTrustHtml"
+          },
+          {
+            "property": "bypassSecurityTrustScript"
+          },
+          {
+            "property": "bypassSecurityTrustStyle"
+          },
+          {
+            "property": "bypassSecurityTrustUrl"
+          },
+          {
+            "property": "bypassSecurityTrustResourceUrl"
+          }
+        ],
         "no-self-assign": "error",
         "no-shadow-restricted-names": "error",
         "no-sparse-arrays": "error",

@@ -6,9 +6,15 @@ import {Book, BookMetadata, BulkMetadataUpdateRequest, MetadataUpdateWrapper} fr
 import {API_CONFIG} from '../../../core/config/api-config';
 import {MessageService} from '@openng/optimus-ui/api';
 import {TranslocoService} from '@jsverse/transloco';
-import {QueryClient} from '@tanstack/angular-query-experimental';
+import {QueryClient} from '@tanstack/angular-query';
 import {invalidateAllBookCaches, invalidateBooksById, patchBookMetadataInCache, patchBooksInCacheWith} from './legacy-book-cache';
 import {mitigateWebkitUploadBug} from '../../../shared/util/mitigate-webkit-upload-bug';
+
+export interface MetadataValuesSelectAll {
+  selectAll: true;
+  search: string;
+  excludedValues: string[];
+}
 
 @Service()
 export class BookMetadataManageService {
@@ -33,7 +39,7 @@ export class BookMetadataManageService {
   updateBooksMetadata(request: BulkMetadataUpdateRequest): Observable<void> {
     return this.http.put(`${this.url}/bulk-edit-metadata`, request).pipe(
       tap(() => {
-        invalidateAllBookCaches(this.queryClient);
+        void invalidateAllBookCaches(this.queryClient);
       }),
       map(() => void 0)
     );
@@ -83,24 +89,26 @@ export class BookMetadataManageService {
     );
   }
 
-  consolidateMetadata(metadataType: 'authors' | 'categories' | 'moods' | 'tags' | 'series' | 'publishers' | 'languages', targetValues: string[], valuesToMerge: string[]): Observable<unknown> {
-    return this.http.post(`${this.url}/metadata/manage/consolidate`, {metadataType, targetValues, valuesToMerge}).pipe(
+  consolidateMetadata(metadataType: 'authors' | 'categories' | 'moods' | 'tags' | 'series' | 'publishers' | 'languages', targetValues: string[], valuesToMerge: string[] | MetadataValuesSelectAll): Observable<unknown> {
+    const selection = Array.isArray(valuesToMerge) ? {valuesToMerge} : valuesToMerge;
+    return this.http.post(`${this.url}/metadata/manage/consolidate`, {metadataType, targetValues, ...selection}).pipe(
       tap(() => {
-        invalidateAllBookCaches(this.queryClient);
+        void invalidateAllBookCaches(this.queryClient);
       })
     );
   }
 
   normalizeLanguages(): Observable<unknown> {
     return this.http.post(`${this.url}/metadata/manage/normalize-languages`, {}).pipe(
-      tap(() => invalidateAllBookCaches(this.queryClient))
+      tap(() => { void invalidateAllBookCaches(this.queryClient); })
     );
   }
 
-  deleteMetadata(metadataType: 'authors' | 'categories' | 'moods' | 'tags' | 'series' | 'publishers' | 'languages', valuesToDelete: string[]): Observable<unknown> {
-    return this.http.post(`${this.url}/metadata/manage/delete`, {metadataType, valuesToDelete}).pipe(
+  deleteMetadata(metadataType: 'authors' | 'categories' | 'moods' | 'tags' | 'series' | 'publishers' | 'languages', valuesToDelete: string[] | MetadataValuesSelectAll): Observable<unknown> {
+    const selection = Array.isArray(valuesToDelete) ? {valuesToDelete} : valuesToDelete;
+    return this.http.post(`${this.url}/metadata/manage/delete`, {metadataType, ...selection}).pipe(
       tap(() => {
-        invalidateAllBookCaches(this.queryClient);
+        void invalidateAllBookCaches(this.queryClient);
       })
     );
   }
@@ -120,7 +128,7 @@ export class BookMetadataManageService {
   regenerateCovers(missingOnly = false): Observable<void> {
     return this.http.post<void>(`${this.url}/regenerate-covers?missingOnly=${missingOnly}`, {}).pipe(
       tap(() => {
-        invalidateAllBookCaches(this.queryClient);
+        void invalidateAllBookCaches(this.queryClient);
       })
     );
   }
@@ -141,21 +149,6 @@ export class BookMetadataManageService {
     );
   }
 
-  generateCustomCoversForBooks(bookIds: number[]): Observable<void> {
-    return this.http.post<void>(`${this.url}/bulk-generate-custom-covers`, {bookIds}).pipe(
-      tap(() => {
-        invalidateBooksById(this.queryClient, bookIds);
-      })
-    );
-  }
-
-  regenerateCoversForBooks(bookIds: number[]): Observable<void> {
-    return this.http.post<void>(`${this.url}/bulk-regenerate-covers`, {bookIds}).pipe(
-      tap(() => {
-        invalidateBooksById(this.queryClient, bookIds);
-      })
-    );
-  }
 
   uploadAudiobookCoverFromUrl(bookId: number, url: string): Observable<BookMetadata> {
     return this.http.post<BookMetadata>(`${this.url}/${bookId}/metadata/audiobook-cover/from-url`, {url}).pipe(

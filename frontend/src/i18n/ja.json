@@ -33,7 +33,11 @@
     "on": "",
     "off": "",
     "moreActionsFor": "",
-    "dialogLoadError": ""
+    "dialogLoadError": "",
+    "commandFailed": "",
+    "serverUnreachable": "",
+    "metadata": "メタデータ",
+    "openInNewTab": ""
   },
   "auth": {
     "oidc": {
@@ -84,19 +88,9 @@
     "main": {
       "pageTitle": "ダッシュボード",
       "welcomeTitle": "Grimmoryへようこそ！",
-      "welcomeSubtitle": "最初のライブラリを作成しましょう",
       "welcomeDescription": "ライブラリはすべての本が保管される場所です。今日からデジタルコレクションを始めましょう！",
-      "createLibrary": "ライブラリを作成"
-    },
-    "scroller": {
-      "noBooksFound": "このスクローラーに本が見つかりません。",
-      "loadError": "本の読み込みに失敗しました。ページを更新してください。",
-      "continueListening": "聴き続ける",
-      "continueReading": "読み続ける",
-      "recentlyAdded": "最近追加",
-      "discoverNew": "新しい本を発見",
-      "magicShelf": "マジックシェルフ",
-      "default": "スクローラー"
+      "createLibrary": "ライブラリを作成",
+      "customize": ""
     }
   },
   "settings": {
@@ -475,16 +469,16 @@
     },
     "dashboardScrollers": {
       "sectionTitle": "ダッシュボード設定",
-      "sectionDesc": "異なるブックコレクションから最大5つのスクローラーを追加し、動作をカスタマイズできます",
+      "sectionDesc": "異なるブックコレクションからスクローラーを追加し、動作をカスタマイズできます",
       "type": "タイプ",
       "selectType": "タイプを選択",
-      "magicShelf": "マジックシェルフ",
       "selectMagicShelf": "マジックシェルフを選択",
+      "selectLibrary": "",
+      "selectShelf": "",
       "sortField": "ソートフィールド",
       "selectField": "フィールドを選択",
       "direction": "方向",
       "selectDirection": "方向を選択",
-      "maxItems": "最大アイテム数",
       "addScroller": "スクローラーを追加",
       "resetToDefault": "デフォルトに戻す",
       "saveSettings": "",
@@ -494,25 +488,12 @@
         "lastRead": "読み続ける",
         "lastListened": "聴き続ける",
         "latestAdded": "最近追加",
+        "recentlyFinished": "",
         "random": "新しい本を発見",
+        "library": "",
+        "shelf": "",
         "magicShelf": "マジックシェルフ",
         "default": "スクローラー"
-      },
-      "sortFields": {
-        "title": "タイトル",
-        "addedOn": "追加日",
-        "author": "著者",
-        "authorSurnameVorname": "著者（姓）",
-        "seriesName": "シリーズ名",
-        "seriesNumber": "シリーズ番号",
-        "personalRating": "個人評価",
-        "publisher": "出版社",
-        "publishedDate": "出版日",
-        "lastReadTime": "最終閲覧",
-        "readStatus": "読書状態",
-        "dateFinished": "完了日",
-        "readingProgress": "読書進捗",
-        "pageCount": "ページ数"
       },
       "sortDirections": {
         "asc": "昇順",
@@ -523,7 +504,7 @@
       "sectionTitle": "ライブラリとシェルフの表示・ソート設定",
       "sectionDesc": "ブラウザでのソートと表示モード（グリッドまたはテーブル）のデフォルトおよびライブラリ/シェルフごとの設定を構成します。",
       "defaultPreferences": "デフォルト設定",
-      "defaultPreferencesDesc": "すべてのライブラリとシェルフのデフォルト表示モードとマルチフィールドソートを設定します。ドラッグでソートの優先順位を並べ替えます。",
+      "defaultPreferencesDesc": "すべてのライブラリとシェルフのデフォルト表示モードとマルチフィールドソートを設定します。",
       "sortOrderLabel": "ソート順（ドラッグで並べ替え）",
       "formatOverlay": "本の種類オーバーレイ",
       "ascending": "昇順",
@@ -663,7 +644,7 @@
     },
     "publicReviews": {
       "sectionTitle": "パブリックレビュー",
-      "sectionDesc": "外部プラットフォームからのユーザーレビューの自動ダウンロードを設定します。オフラインアクセス用にAmazon、Goodreads、Hardcoverからレビューを取得できます。",
+      "sectionDesc": "オフラインアクセス用に、外部プラットフォームからのユーザーレビューの自動ダウンロードを設定します。",
       "downloadLabel": "パブリックレビューをダウンロード",
       "autoDownloadLabel": "本を開いた時に自動ダウンロード",
       "autoDownloadDesc": "本の詳細ページを開いた際にレビューを自動的に取得します。無効にすると、レビューは手動またはメタデータ更新時にのみダウンロードされます。",
@@ -701,9 +682,7 @@
         "language": "",
         "isbn13": "",
         "isbn10": "",
-        "pageCount": "",
-        "doubanRating": "",
-        "doubanReviewCount": ""
+        "pageCount": ""
       }
     },
     "fieldSelector": {
@@ -2175,8 +2154,8 @@
       "previousBookTooltip": "前の本へ",
       "nextBookTooltip": "次の本へ",
       "autoFetchTooltip": "デフォルトソースを使用してメタデータを自動取得",
-      "unlockAllTooltip": "すべてのメタデータフィールドのロックを解除して編集可能にする",
-      "lockAllTooltip": "すべてのメタデータフィールドをロックして変更を防止",
+      "unlockAllTooltip": "",
+      "lockAllTooltip": "",
       "navigationPosition": "{{ current }} / {{ total }}",
       "booleanUnknown": "不明",
       "booleanYes": "はい",
@@ -2256,8 +2235,6 @@
         "metadataUpdated": "ブックメタデータが更新されました",
         "errorSummary": "エラー",
         "metadataUpdateFailed": "ブックメタデータの更新に失敗しました",
-        "actionBlockedSummary": "操作がブロックされました",
-        "fieldLockedDetail": "{{ field }}はロックされており、更新できません。",
         "metadataLocked": "メタデータをロックしました",
         "allFieldsLocked": "すべてのフィールドが正常にロックされました。",
         "metadataUnlocked": "メタデータのロックを解除しました",
@@ -2400,15 +2377,6 @@
       "ratingTooltip": "",
       "ratingTooltipNoReviews": "",
       "loadingBookDetails": "書籍詳細を読み込み中...",
-      "readStatusUnread": "未読",
-      "readStatusPaused": "一時停止",
-      "readStatusReading": "読書中",
-      "readStatusReReading": "再読中",
-      "readStatusRead": "読了",
-      "readStatusPartiallyRead": "一部読了",
-      "readStatusAbandoned": "中断",
-      "readStatusWontRead": "読まない",
-      "readStatusUnset": "未設定",
       "menuStreamingReader": "ストリーミングリーダー",
       "menuStandardReader": "スタンダードリーダー",
       "menuShelf": "シェルフ",
@@ -2590,6 +2558,13 @@
       "deleteCannotUndo": "この操作は元に戻せません",
       "totalBooksAffected": "影響を受ける本の数：",
       "deleting": "削除中...",
+      "previousPage": "",
+      "allValues": "",
+      "allValuesExcept": "",
+      "allMatching": "",
+      "allMatchingExcept": "",
+      "mergeSplitAllDescription": "",
+      "deleteAllWarning": "",
       "tabs": {
         "author": "著者",
         "authors": "",
@@ -2701,13 +2676,6 @@
       "ranobedb": "",
       "audible": "",
       "appleBooks": ""
-    },
-    "providerFields": {
-      "id": "",
-      "rating": "",
-      "reviewCount": "",
-      "asin": "",
-      "hardcoverBookId": ""
     }
   },
   "notebook": {
@@ -2742,110 +2710,45 @@
         "regenCoverMessage": "{{ count }}冊の本のカバーを再生成してもよろしいですか？",
         "regenCoverHeader": "カバー再生成の確認",
         "customCoverMessage": "{{ count }}冊の本のカスタムカバーを生成してもよろしいですか？",
-        "customCoverHeader": "カスタムカバー生成の確認"
-      },
-      "toast": {
-        "regenCoverStartedSummary": "カバー再生成を開始しました",
-        "regenCoverStartedDetail": "{{ count }}冊の本のカバーを再生成中です。完了後にページを更新してください。",
-        "customCoverStartedSummary": "カスタムカバー生成を開始しました",
-        "customCoverStartedDetail": "{{ count }}冊の本のカスタムカバーを生成中です。",
-        "failedSummary": "失敗",
-        "regenCoverFailedDetail": "カバー再生成を開始できませんでした。",
-        "customCoverFailedDetail": "カスタムカバー生成を開始できませんでした。"
-      },
-      "loading": {
-        "deleting": "{{ count }}冊の本を削除中..."
+        "customCoverHeader": "カスタムカバー生成の確認",
+        "resetGrimmoryMessage": "{{ count }}冊の本のGrimmory読書進捗をリセットしてもよろしいですか？",
+        "resetKOReaderMessage": "{{ count }}冊の本のKOReader読書進捗をリセットしてもよろしいですか？",
+        "resetHeader": "リセットの確認"
       },
       "labels": {
         "allBooks": "すべての本",
+        "collapseSeries": "",
         "unshelvedBooks": "未分類の本"
       }
     },
     "card": {
       "book": {
         "physical": "",
+        "seriesBookCount": "",
+        "seriesBooksCount": "",
         "unknownTitle": "不明なタイトル"
       },
       "aria": {
         "bookMenu": "",
         "coverAlt": "{{ title }}のカバー"
       },
-      "menu": {
-        "assignShelf": "シェルフに割り当て",
-        "viewDetails": "詳細を表示",
-        "download": "ダウンロード",
-        "delete": "削除",
-        "emailBook": "本をメール送信",
-        "quickSend": "クイック送信",
-        "customSend": "カスタム送信",
-        "metadata": "メタデータ",
-        "searchMetadata": "メタデータを検索",
-        "autoFetch": "自動取得",
-        "customFetch": "カスタム取得",
-        "regenerateCover": "カバーを再生成（ファイルから）",
-        "generateCustomCover": "カスタムカバーを生成",
-        "moreActions": "その他の操作",
-        "organizeFile": "ファイルを整理",
-        "readStatus": "読書状態",
-        "resetGrimmoryProgress": "Grimmory進捗をリセット",
-        "resetKOReaderProgress": "KOReader進捗をリセット",
-        "book": "本",
-        "loading": "読み込み中..."
-      },
-      "confirm": {
-        "deleteBookMessage": "「{{ title }}」を削除してもよろしいですか？\n\nファイルシステムからブックファイルが完全に削除されます。\n\nこの操作は元に戻せません。",
-        "deleteBookHeader": "削除の確認",
-        "deleteFileMessage": "追加ファイル「{{ fileName }}」を削除してもよろしいですか？",
-        "deleteFileHeader": "ファイル削除の確認",
-        "largeFileMessage": "",
-        "largeFileHeader": "",
-        "sendAnyway": "無視して送信"
-      },
       "toast": {
-        "quickSendSuccessDetail": "本の送信がスケジュールされました。",
-        "quickSendErrorDetail": "本の送信中にエラーが発生しました。",
-        "deleteFileSuccessDetail": "追加ファイル「{{ fileName }}」が正常に削除されました",
-        "deleteFileErrorDetail": "追加ファイルの削除に失敗しました: {{ error }}",
-        "readStatusUpdatedSummary": "読書状態を更新しました",
-        "readStatusUpdatedDetail": "「{{ label }}」としてマークしました",
-        "readStatusFailedSummary": "更新に失敗しました",
-        "readStatusFailedDetail": "読書状態を更新できませんでした。",
-        "progressResetSummary": "進捗をリセットしました",
-        "progressResetGrimmoryDetail": "Grimmoryの読書進捗がリセットされました。",
-        "progressResetKOReaderDetail": "KOReaderの読書進捗がリセットされました。",
-        "progressResetFailedSummary": "失敗",
-        "progressResetGrimmoryFailedDetail": "Grimmoryの進捗をリセットできませんでした。",
-        "progressResetKOReaderFailedDetail": "KOReaderの進捗をリセットできませんでした。",
         "coverRegenSuccessSummary": "成功",
-        "coverRegenSuccessDetail": "カバーの再生成を開始しました",
-        "coverRegenFailedDetail": "カバーの再生成に失敗しました",
-        "customCoverSuccessSummary": "成功",
-        "customCoverSuccessDetail": "カバーが正常に生成されました",
-        "customCoverFailedDetail": "カバーの生成に失敗しました"
-      },
-      "alt": {
-        "cover": "{{ title }}のカバー",
-        "titleTooltip": "タイトル: {{ title }}",
-        "seriesCollapsed": "シリーズを折りたたみ: {{ count }}冊",
-        "viewSeriesInfo": "シリーズ情報を表示",
-        "viewDetails": "本の詳細を表示",
-        "readBook": "本を読む",
-        "playAudiobook": "オーディオブックを再生",
-        "bookMenu": "本の操作メニュー",
-        "continueReading": "読書を続ける",
-        "readStatusMenu": ""
+        "customCoverSuccessSummary": "成功"
       }
+    },
+    "row": {
+      "previous": "",
+      "next": ""
     },
     "menu": {
       "label": "",
-      "openInNewTab": "",
       "addToShelf": "",
       "markAs": "",
       "send": "",
       "quickSend": "クイック送信",
       "customSend": "カスタム送信",
       "download": "ダウンロード",
-      "metadata": "メタデータ",
       "editMetadata": "メタデータを編集",
       "fetchMetadata": "",
       "fetchMetadataWithOptions": "",
@@ -2891,6 +2794,10 @@
       "grid": "グリッド",
       "table": "テーブル"
     },
+    "cardDetail": {
+      "label": "",
+      "none": ""
+    },
     "notes": {
       "confirm": {
         "deleteMessage": "メモ「{{ title }}」を削除してもよろしいですか？",
@@ -2930,82 +2837,7 @@
         "uploadFailedSummary": "アップロードに失敗しました",
         "uploadFailedDetail": "ファイルのアップロード中にエラーが発生しました。",
         "fieldLockFailedSummary": "フィールドロックの更新に失敗しました",
-        "fieldLockFailedDetail": "メタデータフィールドロックの更新に失敗しました。もう一度お試しください。",
-        "filesAttachedSummary": "ファイルが添付されました",
-        "filesAttachedDetail": "{{ count }}件のブックファイルが正常に添付されました。",
-        "attachmentFailedSummary": "添付に失敗しました",
-        "attachmentFailedDetail": "ファイルの添付中にエラーが発生しました。"
-      }
-    },
-    "menuService": {
-      "menu": {
-        "autoFetchMetadata": "メタデータを自動取得",
-        "customFetchMetadata": "メタデータをカスタム取得",
-        "bulkMetadataEditor": "一括メタデータエディタ",
-        "multiBookMetadataEditor": "複数ブックメタデータエディタ",
-        "regenerateCovers": "カバーを再生成",
-        "generateCustomCovers": "カスタムカバーを生成",
-        "updateReadStatus": "読書状態を更新",
-        "setAgeRating": "年齢制限を設定",
-        "clearAgeRating": "年齢制限をクリア",
-        "setContentRating": "コンテンツレーティングを設定",
-        "clearContentRating": "コンテンツレーティングをクリア",
-        "removeFromAllShelves": "すべてのシェルフから削除",
-        "resetGrimmoryProgress": "Grimmory進捗をリセット",
-        "resetKOReaderProgress": "KOReader進捗をリセット"
-      },
-      "confirm": {
-        "readStatusMessage": "{{ count }}冊の本を「{{ label }}」としてマークしてもよろしいですか？",
-        "readStatusHeader": "読書状態更新の確認",
-        "ageRatingMessage": "{{ count }}冊の本の年齢制限を「{{ label }}」に設定してもよろしいですか？",
-        "ageRatingHeader": "年齢制限更新の確認",
-        "clearAgeRatingMessage": "{{ count }}冊の本の年齢制限をクリアしてもよろしいですか？",
-        "clearAgeRatingHeader": "年齢制限クリアの確認",
-        "contentRatingMessage": "{{ count }}冊の本のコンテンツレーティングを「{{ label }}」に設定してもよろしいですか？",
-        "contentRatingHeader": "コンテンツレーティング更新の確認",
-        "clearContentRatingMessage": "{{ count }}冊の本のコンテンツレーティングをクリアしてもよろしいですか？",
-        "clearContentRatingHeader": "コンテンツレーティングクリアの確認",
-        "unshelveMessage": "{{ count }}冊の本をすべてのシェルフから削除してもよろしいですか？",
-        "unshelveHeader": "シェルフ削除の確認",
-        "resetGrimmoryMessage": "{{ count }}冊の本のGrimmory読書進捗をリセットしてもよろしいですか？",
-        "resetKOReaderMessage": "{{ count }}冊の本のKOReader読書進捗をリセットしてもよろしいですか？",
-        "resetHeader": "リセットの確認"
-      },
-      "toast": {
-        "readStatusUpdatedSummary": "読書状態を更新しました",
-        "readStatusUpdatedDetail": "「{{ label }}」としてマークしました",
-        "updateFailedSummary": "更新に失敗しました",
-        "readStatusFailedDetail": "読書状態を更新できませんでした。",
-        "ageRatingUpdatedSummary": "年齢制限を更新しました",
-        "ageRatingUpdatedDetail": "「{{ label }}」に設定しました",
-        "ageRatingFailedDetail": "年齢制限を更新できませんでした。",
-        "ageRatingClearedSummary": "年齢制限をクリアしました",
-        "ageRatingClearedDetail": "年齢制限がクリアされました。",
-        "clearAgeRatingFailedDetail": "年齢制限をクリアできませんでした。",
-        "contentRatingUpdatedSummary": "コンテンツレーティングを更新しました",
-        "contentRatingUpdatedDetail": "「{{ label }}」に設定しました",
-        "contentRatingFailedDetail": "コンテンツレーティングを更新できませんでした。",
-        "contentRatingClearedSummary": "コンテンツレーティングをクリアしました",
-        "contentRatingClearedDetail": "コンテンツレーティングがクリアされました。",
-        "clearContentRatingFailedDetail": "コンテンツレーティングをクリアできませんでした。",
-        "noBooksOnShelvesDetail": "選択した本はどのシェルフにも登録されていません。",
-        "unshelveSuccessDetail": "本がすべてのシェルフから削除されました",
-        "unshelveFailedDetail": "本のシェルフの更新に失敗しました",
-        "progressResetSummary": "進捗をリセットしました",
-        "grimmoryProgressResetDetail": "Grimmoryの読書進捗がリセットされました。",
-        "koreaderProgressResetDetail": "KOReaderの読書進捗がリセットされました。",
-        "failedSummary": "失敗",
-        "progressResetFailedDetail": "進捗をリセットできませんでした。"
-      },
-      "loading": {
-        "updatingReadStatus": "{{ count }}冊の本の読書状態を更新中...",
-        "settingAgeRating": "{{ count }}冊の本の年齢制限を設定中...",
-        "clearingAgeRating": "{{ count }}冊の本の年齢制限をクリア中...",
-        "settingContentRating": "{{ count }}冊の本のコンテンツレーティングを設定中...",
-        "clearingContentRating": "{{ count }}冊の本のコンテンツレーティングをクリア中...",
-        "removingFromShelves": "{{ count }}冊の本をシェルフから削除中...",
-        "resettingGrimmoryProgress": "{{ count }}冊の本のGrimmory進捗をリセット中...",
-        "resettingKOReaderProgress": "{{ count }}冊の本のKOReader進捗をリセット中..."
+        "fieldLockFailedDetail": "メタデータフィールドロックの更新に失敗しました。もう一度お試しください。"
       }
     },
     "shelfMenuService": {
@@ -3091,9 +2923,9 @@
         "deleteFailedSummary": "削除に失敗しました",
         "deleteFailedDetail": "レビューを削除できませんでした。",
         "lockedSummary": "レビューがロックされました",
-        "lockedDetail": "レビューは変更や更新から保護されています。",
+        "lockedDetail": "",
         "unlockedSummary": "レビューのロックが解除されました",
-        "unlockedDetail": "レビューを変更・更新できるようになりました。",
+        "unlockedDetail": "",
         "lockFailedSummary": "ロック切替に失敗しました",
         "lockFailedDetail": "レビューのロック状態を変更できませんでした。"
       },
@@ -3268,7 +3100,13 @@
         "1000plus": "1000ページ以上"
       },
       "ageRating": {
-        "allAges": "全年齢"
+        "allAges": "全年齢",
+        "6plus": "",
+        "10plus": "",
+        "13plus": "",
+        "16plus": "",
+        "18plus": "",
+        "21plus": ""
       },
       "contentRating": {
         "everyone": "全年齢",
@@ -3361,9 +3199,6 @@
         "failedDetail": "フィールドロック状態の更新中にエラーが発生しました。"
       }
     },
-    "sorting": {
-      "saveAsDefault": "デフォルトとして保存"
-    },
     "fileAttacher": {
       "title": "ファイルを別の本に添付",
       "titleBulk": "ファイルを別の本に添付",
@@ -3374,9 +3209,9 @@
       "unknownTitle": "不明なタイトル",
       "selectTargetBook": "ターゲットブックを選択",
       "searchPlaceholder": "同じライブラリ内の本を検索...",
-      "moveFilesLabel": "ファイルをターゲットブックのディレクトリに移動",
-      "warningMove": "ソースファイルはターゲットブックのディレクトリに移動され、名前が変更されます。",
-      "warningMoveBulk": "ソースファイルはターゲットブックのディレクトリに移動され、名前が変更されます。",
+      "moveFilesLabel": "",
+      "warningMove": "",
+      "warningMoveBulk": "",
       "warningNoMove": "ソースファイルはディスク上の元の場所に残ります。",
       "warningNoMoveBulk": "ソースファイルはディスク上の元の場所に残ります。",
       "warningDelete": "ソースブックのレコードは削除されます（ファイルはターゲットブックに保持されます）。",
@@ -3389,7 +3224,6 @@
     },
     "searcher": {
       "placeholder": "タイトル、著者、シリーズ、ジャンル、またはISBN...",
-      "clearSearch": "検索をクリア",
       "bookCoverAlt": "ブックカバー",
       "byPrefix": "著者：",
       "noResults": "結果が見つかりません",
@@ -3436,7 +3270,6 @@
       "showMore": "もっと見る",
       "noBooksFound": "このシリーズの本が見つかりません。",
       "booksInSeries": "シリーズ冊数",
-      "selected": "選択中",
       "loadingSeriesDetails": "シリーズ詳細を読み込み中...",
       "completionOwned": "",
       "missingBooks": "",
@@ -3456,27 +3289,6 @@
         "formats": "形式",
         "totalAudioDuration": "",
         "owned": "所有物"
-      },
-      "status": {
-        "unread": "未読",
-        "reading": "読書中",
-        "reReading": "再読中",
-        "read": "読了",
-        "partiallyRead": "一部読了",
-        "paused": "一時停止",
-        "abandoned": "中断",
-        "wontRead": "読まない",
-        "unset": "未設定"
-      },
-      "tooltip": {
-        "metadataActions": "メタデータ操作",
-        "assignToShelf": "シェルフに割り当て",
-        "lockUnlockMetadata": "メタデータのロック/解除",
-        "organizeFiles": "ファイルを整理",
-        "moreActions": "その他の操作",
-        "selectAll": "すべての本を選択",
-        "deselectAll": "すべての本の選択を解除",
-        "deleteSelected": "選択した本を削除"
       }
     },
     "duplicateMerger": {
@@ -3501,11 +3313,12 @@
       "merge": "マージ",
       "deleteSelected": "削除（{{ count }}）",
       "dismiss": "閉じる",
-      "target": "ターゲット",
+      "target": "",
       "sameFormatWarning": "同じフォーマット",
-      "helpText": "各グループには重複と思われる本が含まれています。保持するターゲットブックを選択し、「マージ」をクリックしてファイルを統合します。特定の重複を削除するには、削除したいものにチェックを入れて「削除」をクリックしてください。",
+      "helpText": "",
       "groupLabel": "グループ {{ index }}",
       "fileCount": "{{ count }}ファイル",
+      "currentPath": "",
       "reason": {
         "ISBN": "ISBN一致",
         "EXTERNAL_ID": "外部ID一致",
@@ -3520,8 +3333,6 @@
       "toast": {
         "scanFailedSummary": "スキャンに失敗しました",
         "scanFailedDetail": "重複のスキャンができませんでした。",
-        "mergeSuccessSummary": "マージ完了",
-        "mergeSuccessDetail": "{{ count }}グループが正常にマージされました。",
         "mergeFailedSummary": "マージに失敗しました",
         "mergeFailedDetail": "このグループのマージができませんでした。",
         "mergePartialDetail": "{{ success }}件マージ成功、{{ failed }}件失敗。"
@@ -3530,6 +3341,7 @@
     "fields": {
       "random": "ランダム",
       "title": "タイトル",
+      "subtitle": "",
       "author": "著者",
       "authorSurname": "著者（姓）",
       "genre": "ジャンル",
@@ -3572,7 +3384,63 @@
       "comicCreator": "コミッククリエイター",
       "lubimyczytacRating": "Lubimyczytac評価",
       "audibleReviewCount": "Audibleレビュー数",
-      "audibleRating": "Audible評価"
+      "audibleRating": "Audible評価",
+      "applebooksRating": "",
+      "applebooksReviewCount": "",
+      "openlibraryId": "",
+      "asin": "",
+      "goodreadsId": "",
+      "googleId": "",
+      "hardcoverId": "",
+      "hardcoverBookId": "",
+      "comicvineId": "",
+      "doubanId": "",
+      "doubanRating": "",
+      "doubanReviewCount": "",
+      "lubimyczytacId": "",
+      "ranobedbId": "",
+      "audibleId": "",
+      "applebooksId": "",
+      "seriesTotal": "",
+      "isbn10": "",
+      "isbn13": "",
+      "description": "",
+      "abridged": "",
+      "cover": "",
+      "audiobookCover": "",
+      "reviews": "",
+      "comicIssueNumber": "",
+      "comicVolume": "",
+      "comicVolumeNumber": "",
+      "comicStoryArc": "",
+      "comicStoryArcNumber": "",
+      "comicAlternateSeries": "",
+      "comicAlternateIssue": "",
+      "comicImprint": "",
+      "comicFormat": "",
+      "comicReadingDirection": "",
+      "comicWebLink": "",
+      "comicBlackAndWhite": "",
+      "comicManga": "",
+      "comicPenciller": "",
+      "comicInker": "",
+      "comicColorist": "",
+      "comicLetterer": "",
+      "comicCoverArtist": "",
+      "comicEditor": "",
+      "comicNotes": ""
+    },
+    "fieldGroups": {
+      "core": "",
+      "series": "",
+      "publishing": "",
+      "categorization": "",
+      "audiobook": "",
+      "comicDetails": "",
+      "comicCreators": "",
+      "comicUniverse": "",
+      "providers": "",
+      "reviews": ""
     }
   },
   "readerAudiobook": {
@@ -4063,420 +3931,193 @@
       "saveFailed": ""
     }
   },
-  "statsLibrary": {
-    "main": {
-      "title": "ライブラリ統計",
-      "selectLibrary": "ライブラリを選択",
-      "totalBooks": "総書籍数",
-      "books": "書籍",
-      "totalAuthors": "総著者数",
-      "authors": "著者",
-      "totalSeries": "総シリーズ数",
-      "series": "シリーズ",
-      "totalPublishers": "総出版社数",
-      "publishers": "出版社",
-      "totalSize": "合計サイズ",
-      "librarySize": "ライブラリサイズ",
-      "loading": "統計を読み込み中...",
-      "noData": "データがありません。",
-      "noDataHint": "ライブラリにメタデータ付きの書籍が含まれていることを確認してください。",
-      "dragToReorder": "ドラッグして並べ替え"
+  "stats": {
+    "card": {
+      "loading": "",
+      "noData": "データがありません",
+      "loadError": ""
     },
+    "sizeKey": "",
+    "heatmapLess": "",
+    "heatmapMore": "",
     "config": {
       "title": "チャート設定",
-      "close": "閉じる",
-      "enableAll": "すべて有効",
-      "disableAll": "すべて無効",
       "resetOrder": "順序をリセット",
-      "smallCharts": "小チャート",
-      "largeCharts": "大チャート",
-      "xlargeCharts": "特大チャート"
+      "addChart": "",
+      "moveChartEarlier": "",
+      "moveChartLater": "",
+      "removeChart": "",
+      "chartMoved": "",
+      "done": ""
     },
-    "chartNames": {
-      "bookFormats": "書籍フォーマット",
-      "languages": "言語",
-      "metadataScore": "メタデータスコア",
-      "pageCount": "ページ数",
-      "publicationTimeline": "出版タイムライン",
-      "readingJourney": "読書ジャーニー",
-      "topItems": "トップアイテム（著者/カテゴリなど）",
-      "authorUniverse": "著者ユニバース",
-      "publicationTrend": "出版トレンド"
-    },
-    "bookFormats": {
-      "title": "書籍フォーマット",
-      "description": "ライブラリ内のファイルタイプの分布",
-      "noData": "書籍がありません。",
-      "tooltipLabel": "{{ label }}: {{ value }}冊 ({{ percentage }}%)"
-    },
-    "language": {
-      "title": "言語",
-      "description": "コレクション内の言語分布",
-      "noData": "言語データがありません。",
-      "tooltipLabel": "{{ label }}: {{ value }}冊 ({{ percentage }}%)"
-    },
-    "metadataScore": {
-      "title": "メタデータスコア",
-      "description": "ライブラリ内の書籍メタデータの品質",
-      "noData": "メタデータスコアのデータがありません。",
-      "tooltipLabel": "{{ value }}冊 ({{ percentage }}%)",
-      "excellent": "優秀 (90-100%)",
-      "good": "良好 (70-89%)",
-      "fair": "普通 (50-69%)",
-      "poor": "不良 (25-49%)",
-      "veryPoor": "非常に不良 (0-24%)"
-    },
-    "pageCount": {
-      "title": "ページ数分布",
-      "description": "ライブラリ内の書籍の長さの分布",
-      "noData": "ページ数データがありません。",
-      "tooltipTitle": "{{ label }}ページ",
-      "tooltipLabel": "{{ value }}冊",
-      "tooltipLabelPlural": "{{ value }}冊",
-      "axisPageCount": "ページ数",
-      "axisBooks": "書籍"
-    },
-    "publicationTimeline": {
-      "title": "出版タイムライン",
-      "description": "あなたの書籍はいつ出版されましたか？",
-      "booksWithDates": "{{ count }}冊に日付情報あり",
-      "noData": "出版日データがありません。",
-      "tooltipBook": "{{ value }}冊",
-      "tooltipBooks": "{{ value }}冊",
-      "axisNumberOfBooks": "書籍数",
-      "insightOldest": "最古",
-      "insightAverageYear": "平均年",
-      "insightMedian": "中央値: {{ year }}",
-      "insightNewest": "最新",
-      "insightTimeSpan": "期間",
-      "insightYearsOfLiterature": "年間の文学",
-      "insightPeakDecade": "ピーク年代",
-      "insightPeakDecadeBooks": "{{ count }}冊",
-      "insightGoldenEra": "",
-      "insightGoldenEraRange": "",
-      "insightMostCommonYear": "",
-      "insightMostCommonYearBooks": "",
-      "insightRarityScore": "",
-      "insightRarePicks": ""
-    },
-    "publicationTrend": {
-      "title": "出版トレンド",
-      "description": "出版年ごとの書籍数でコレクションの傾向を表示",
-      "noData": "出版日データがありません。",
-      "tooltipTitle": "{{ year }}年",
-      "tooltipBook": "{{ value }}冊出版",
-      "tooltipBooks": "{{ value }}冊出版",
-      "axisPublicationYear": "出版年",
-      "axisBooks": "書籍",
-      "insightPeakYear": "ピーク年",
-      "insightPeakYearBooks": "{{ count }}冊",
-      "insightLast10Years": "直近10年",
-      "insightLast10YearsBooks": "{{ count }}冊",
-      "insightAvgPerYear": "年間平均",
-      "insightBooksPerYear": "冊/年",
-      "insightBest5YearSpan": "最多5年間",
-      "insightMostBooksPublished": "最多出版数",
-      "insightTimeSpan": "期間",
-      "insightYearsCovered": "年間カバー",
-      "insightCentury21": "21世紀",
-      "insightCentury21Books": "{{ count }}冊",
-      "insightClassics": "クラシック",
-      "insightClassicsPre1970": "{{ count }}冊（1970年以前）",
-      "insightUniqueYears": "ユニークな年数"
-    },
-    "readingJourney": {
-      "title": "読書ジャーニー",
-      "description": "追加された書籍と読了書籍の推移（差がバックログ）",
-      "noData": "読書ジャーニーのデータがありません。",
-      "noDataHint": "ここに表示するには、書籍にaddedOnまたはdateFinishedの日付が必要です。",
-      "axisMonth": "月",
-      "axisCumulativeBooks": "累計書籍数",
-      "legendBooksAdded": "追加された書籍",
-      "legendBooksFinished": "読了した書籍",
-      "tooltipBacklog": "バックログ: {{ count }}冊",
-      "insightCurrentBacklog": "現在のバックログ",
-      "insightBacklogPercent": "{{ percent }}%が未読",
-      "insightAvgTimeToFinish": "平均読了期間",
-      "insightDaysAfterAdding": "追加後の日数",
-      "insightBestReadingMonth": "最多読了月",
-      "insightPeakAcquisition": "最多取得月",
-      "insightFinishRate": "読了率",
-      "insightBooksPerMonthAvg": "冊/月（平均）",
-      "insightLongestStreak": "最長連続記録",
-      "insightConsecutiveMonths": "連続月数",
-      "insightLast3Months": "直近3か月",
-      "insightRecentlyFinished": "最近の読了",
-      "insightCompletion": "完了",
-      "insightBooksFinished": "冊を読了",
-      "recentActivityBooks": "{{ count }}冊",
-      "recentActivityNone": "活動なし"
-    },
-    "topItems": {
-      "titlePrefix": "トップ15",
-      "descriptionPrefix": "最も多い",
-      "descriptionSuffix": "（ライブラリ内）",
-      "shown": "表示中",
-      "noDataPrefix": "",
-      "noDataSuffix": "のデータがありません。",
-      "noDataHintPrefix": "書籍に",
-      "noDataHintSuffix": "のメタデータがあることを確認してください。",
-      "axisNumberOfBooks": "書籍数",
+    "filter": {
+      "allYears": "全年",
+      "selectYear": "年を選択",
+      "allMonths": "全月",
+      "selectMonth": "月を選択",
+      "allDays": "",
+      "selectDay": "",
+      "week": "第{{ number }}週",
+      "previousWeek": "前の週",
+      "nextWeek": "次の週",
+      "kindSelectorLabel": "",
+      "measureSelectorLabel": "",
       "dataTypes": {
         "authors": "著者",
-        "categories": "カテゴリ",
+        "genres": "",
         "series": "シリーズ",
         "publishers": "出版社",
         "tags": "タグ",
         "moods": "ムード"
       },
-      "readStatus": {
-        "read": "読了",
-        "reading": "読書中",
-        "reReading": "再読中",
-        "unread": "未読",
-        "partiallyRead": "一部読了",
-        "paused": "一時停止",
-        "wontRead": "読まない",
-        "abandoned": "中断",
-        "notSet": "未設定"
-      },
-      "insightTop": "トップ{{ type }}",
-      "insightTopValue": "{{ name }}（{{ count }}冊）",
-      "insightMostCompleted": "最多読了",
-      "insightMostCompletedValue": "{{ name }}（{{ percent }}%読了）",
-      "insightTop5Coverage": "トップ5カバー率",
-      "insightTop5CoverageValue": "ライブラリの{{ percent }}%",
-      "insightAvgPer": "{{ type }}あたりの平均",
-      "insightAvgPerValue": "{{ avg }}冊",
-      "tooltipBooks": "{{ status }}: {{ value }}冊",
-      "tooltipBook": "{{ status }}: {{ value }}冊"
+      "measures": {
+        "books": "",
+        "read": "",
+        "rating": ""
+      }
+    }
+  },
+  "statsLibrary": {
+    "main": {
+      "title": "ライブラリ統計",
+      "selectLibrary": "ライブラリを選択",
+      "books": "書籍"
     },
-    "authorUniverse": {
-      "title": "著者ユニバース",
-      "description": "著者を書籍数、評価、読書進捗で探索",
-      "authorsBadge": "{{ count }}人の著者",
-      "legendNote": "バブルサイズ = 総ページ数 • 位置 = 書籍数 vs 評価 • 色 = 読了率",
-      "noData": "著者データがありません。著者は表示するために最低2冊の書籍が必要です。",
-      "axisBooks": "ライブラリ内の書籍数",
-      "axisRating": "平均評価",
-      "legend75to100": "75-100% 読了",
-      "legend50to74": "50-74% 読了",
-      "legend25to49": "25-49% 読了",
-      "legend1to24": "1-24% 読了",
-      "legendUnread": "未読",
-      "tooltipBooks": "書籍数: {{ count }}",
-      "tooltipTotalPages": "総ページ数: {{ count }}",
-      "tooltipAvgRating": "平均評価: {{ rating }}",
-      "tooltipNoRatings": "評価なし",
-      "tooltipRead": "読了: {{ read }}/{{ total }} ({{ percent }}%)",
-      "tooltipGenres": "ジャンル: {{ genres }}",
-      "insightMostCollected": "最多収集: {{ name }}（{{ count }}冊）",
-      "insightHighestRated": "最高評価: {{ name }}（{{ rating }}）",
-      "insightMostPages": "最多ページ: {{ name }}（{{ count }}ページ）",
-      "insightMostRead": "最多読了: {{ name }}（{{ percent }}%完了）",
-      "insightHiddenGem": "隠れた名作: {{ name }}（{{ count }}冊で{{ rating }}）",
-      "insightBiggestBacklog": "最大バックログ: {{ name }}（{{ count }}冊未読）",
-      "insightTop3Concentration": "トップ3の集中度: コレクションの{{ percent }}%",
-      "insightLongestReads": "最長読書: {{ name }}（平均{{ pages }}ページ/冊）",
-      "insightMostVersatile": "最多ジャンル: {{ name }}（{{ count }}ジャンル）",
-      "insightUntouchedAuthor": "未読の著者: {{ name }}（{{ count }}冊未読）",
-      "insightOverallProgress": "全体の進捗: 全著者で{{ percent }}%のページを読了"
+    "chartNames": {
+      "bookFormats": "書籍フォーマット",
+      "languages": "言語",
+      "metadataScore": "メタデータスコア",
+      "pageCount": "",
+      "publicationTimeline": "出版タイムライン",
+      "topItems": ""
+    },
+    "bookFormats": {
+      "title": "書籍フォーマット",
+      "unknown": ""
+    },
+    "languages": {
+      "title": "言語",
+      "other": "",
+      "unknown": ""
+    },
+    "metadataScore": {
+      "title": "メタデータスコア",
+      "excellent": "優秀 (90–100%)",
+      "good": "良好 (70–89%)",
+      "fair": "普通 (50–69%)",
+      "poor": "不良 (25–49%)",
+      "veryPoor": "非常に不良 (0–24%)",
+      "averageLabel": ""
+    },
+    "pageCount": {
+      "title": "",
+      "tooltipTitle": "{{ label }}ページ",
+      "axisPageCount": "ページ数",
+      "axisBooks": "書籍"
+    },
+    "publicationTimeline": {
+      "title": "出版タイムライン",
+      "chartLabel": "",
+      "axisNumberOfBooks": "書籍数",
+      "insightOldest": "最古",
+      "insightNewest": "最新",
+      "insightMostBooks": "",
+      "booksCount": "{{ count }}冊",
+      "bookCount": "",
+      "insightNoYear": "",
+      "insightNoYearDetail": "",
+      "decadeLabel": "",
+      "decadePre1900": "",
+      "axisDecade": ""
+    },
+    "topItems": {
+      "axisNumberOfBooks": "書籍数",
+      "axisAverageRating": "",
+      "averageRating": "",
+      "readStatus": {
+        "other": ""
+      },
+      "title": "",
+      "chartLabels": {
+        "books": "",
+        "read": "",
+        "rating": ""
+      }
     },
     "libraryFilter": {
-      "allLibraries": "すべてのライブラリ",
-      "libraryFallback": "ライブラリ {{ id }}"
+      "allLibraries": "すべてのライブラリ"
     }
   },
   "statsUser": {
     "main": {
       "title": "{{ name }}さんの読書統計",
-      "titleBarTitle": "統計情報の読み方",
-      "customizeLayout": "レイアウトをカスタマイズ",
-      "chartConfig": "チャート設定",
-      "resetLayout": "レイアウトをリセット",
-      "hideAll": "すべて非表示",
-      "showAll": "すべて表示",
-      "close": "閉じる"
+      "titleBarTitle": "統計情報の読み方"
     },
     "chartNames": {
-      "heatmap": "読書セッションヒートマップ",
+      "sessionActivity": "",
       "favoriteDays": "お気に入りの読書曜日",
-      "peakHours": "ピーク読書時間",
-      "timeline": "読書セッションタイムライン",
-      "readingHeatmap": "読書活動ヒートマップ",
-      "personalRating": "個人評価の分布",
-      "readingProgress": "読書進捗の分布",
-      "readStatus": "読書ステータスの分布",
-      "genreStats": "ジャンル統計",
-      "completionTimeline": "読了タイムライン",
+      "sessionTimeline": "読書セッションタイムライン",
+      "booksFinished": "",
+      "personalRating": "",
+      "readStatus": "",
+      "readingByGenre": "",
       "readingClock": "読書クロック",
-      "pageTurner": "ページターナースコア",
-      "completionRace": "読了レース",
-      "readingSurvival": "読書サバイバルカーブ",
-      "bookLength": "書籍の長さのスイートスポット",
-      "ratingTaste": "評価テイスト比較",
-      "seriesProgress": "シリーズ進捗トラッカー",
-      "readingDna": "読書DNAプロフィール",
-      "readingHabits": "読書習慣分析",
+      "daysToFinish": "",
+      "readingDropOff": "",
+      "ratingsByLength": "",
+      "ratingComparison": "",
+      "seriesProgress": "",
+      "readingDna": "",
+      "readingHabits": "",
       "bookFlow": "",
-      "readingDebt": "",
-      "publicationEra": "",
-      "sessionArchetypes": ""
+      "ratingsByDecade": "",
+      "booksAddedVsFinished": ""
     },
-    "sessionHeatmap": {
+    "sessionActivity": {
       "title": "読書セッション活動",
-      "tooltip": "選択した年の読書セッションの日別ヒートマップです。セルが濃いほどその日のセッションが多いことを示します。連続記録は全期間の連続読書日数を追跡します。連続記録や合計日数のしきい値に達するとマイルストーンが解除されます。",
-      "description": "年間を通じた読書セッションの日別概要",
-      "previousYear": "前年",
-      "nextYear": "翌年",
       "currentStreak": "現在の連続記録",
       "longestStreak": "最長連続記録",
-      "totalDays": "合計日数",
-      "consistency": "一貫性",
+      "totalDays": "",
       "readingSessions": "読書セッション",
-      "readingSession": "{{ count }}回の読書セッション",
-      "readingSessions_plural": "{{ count }}回の読書セッション",
-      "milestone7DayStreak": "7日連続",
-      "milestone30DayStreak": "30日連続",
-      "milestone100ReadingDays": "読書100日",
-      "milestone365ReadingDays": "読書365日",
-      "milestoneYearOfReading": "読書の1年"
+      "dayCount": "",
+      "daysCount": ""
     },
     "sessionTimeline": {
       "title": "読書セッションタイムライン",
-      "tooltip": "読書セッションを曜日ごとに表示します。各ブロックはセッションを表し、サイズは時間に比例します。ホバーすると書籍タイトル、読んだページ数、所要時間が表示されます。週ナビゲーターで読書履歴を週ごとに閲覧できます。",
-      "description": "読書セッションとパターンの週間概要",
-      "previousWeek": "前の週",
-      "nextWeek": "次の週",
-      "week": "第{{ number }}週",
-      "selectYear": "年を選択",
-      "selectWeek": "週を選択",
       "readingSession": "読書セッション",
-      "tooltipTime": "時間:",
-      "tooltipDuration": "所要時間:",
-      "tooltipFormat": "フォーマット:",
-      "unknown": "不明"
+      "tooltipTime": "時間",
+      "tooltipDuration": "所要時間",
+      "tooltipFormat": "フォーマット",
+      "truncated": ""
     },
-    "genreStats": {
+    "readingByGenre": {
       "title": "ジャンル別読書",
-      "tooltip": "総読書時間でトップジャンルをランキングします。各バーはそのジャンルの書籍にかけた時間を表示し、読書時間の配分が分かります。",
-      "description": "総読書時間によるトップジャンル",
       "axisGenres": "ジャンル",
-      "axisTimeRead": "読書時間",
       "readingTime": "読書時間",
-      "day": "日",
-      "days": "日",
-      "hr": "時間",
-      "hrs": "時間",
-      "min": "分",
-      "sec": "秒"
-    },
-    "completionTimeline": {
-      "title": "読書進捗",
-      "description": "月別の書籍読了統計",
-      "previousYear": "前年",
-      "nextYear": "翌年",
-      "axisMonth": "月",
-      "axisNumberOfBooks": "書籍数",
-      "completed": "読了",
-      "activeReading": "読書中",
-      "paused": "一時停止",
-      "discontinued": "中断",
-      "tooltipBook": "{{ label }}: {{ value }}冊",
-      "tooltipBooks": "{{ label }}: {{ value }}冊"
+      "pageInfo": ""
     },
     "favoriteDays": {
       "title": "お気に入りの読書曜日",
-      "tooltip": "曜日ごとの読書セッション数と総読書時間を棒グラフで表示します。年と月でフィルタリングして季節的なパターンを発見できます。最も生産的な読書曜日を見つけるのに役立ちます。",
-      "description": "曜日別の読書セッションと所要時間",
-      "selectYear": "年を選択",
-      "selectMonth": "月を選択",
-      "allYears": "全年",
-      "allMonths": "全月",
-      "january": "1月",
-      "february": "2月",
-      "march": "3月",
-      "april": "4月",
-      "may": "5月",
-      "june": "6月",
-      "july": "7月",
-      "august": "8月",
-      "september": "9月",
-      "october": "10月",
-      "november": "11月",
-      "december": "12月",
+      "chartLabel": "",
+      "allTime": "",
       "axisDayOfWeek": "曜日",
-      "axisNumberOfSessions": "セッション数",
-      "axisDurationHours": "所要時間（時間）",
-      "sessions": "セッション",
-      "durationHours": "所要時間（時間）",
-      "tooltipSessions": "{{ label }}: {{ value }}回のセッション",
-      "tooltipSessionsPlural": "{{ label }}: {{ value }}回のセッション"
-    },
-    "peakHours": {
-      "title": "ピーク読書時間",
-      "tooltip": "1日の各時間帯（0時から23時）の読書セッション数と総読書時間を表示します。年と月でフィルタリングして習慣の変化を確認できます。ピーク時間は最も多く読書した時間帯をハイライトします。",
-      "description": "時間帯別の読書活動",
-      "selectYear": "年を選択",
-      "selectMonth": "月を選択",
-      "allYears": "全年",
-      "allMonths": "全月",
-      "january": "1月",
-      "february": "2月",
-      "march": "3月",
-      "april": "4月",
-      "may": "5月",
-      "june": "6月",
-      "july": "7月",
-      "august": "8月",
-      "september": "9月",
-      "october": "10月",
-      "november": "11月",
-      "december": "12月",
-      "axisHourOfDay": "時間帯",
-      "axisNumberOfSessions": "セッション数",
-      "axisAvgDuration": "平均所要時間（分）",
-      "sessions": "セッション",
-      "avgDurationMin": "平均所要時間（分）",
-      "tooltipSessions": "{{ label }}: {{ value }}回のセッション",
-      "tooltipSessionsPlural": "{{ label }}: {{ value }}回のセッション",
-      "tooltipMin": "{{ label }}: {{ value }}分"
+      "averagePerDay": "",
+      "daysCounted": ""
     },
     "personalRating": {
-      "title": "個人評価の分布",
-      "tooltip": "1から10までの各評価に何冊の書籍を付けたかを表示します。寛大に評価する傾向があるか、厳しいか、特定のスコアに集中しているかが分かります。個人評価のある書籍のみが含まれます。",
-      "description": "あなたの評価別の書籍数（1〜10）",
+      "title": "",
+      "chartLabel": "",
       "axisPersonalRating": "個人評価",
       "axisNumberOfBooks": "書籍数",
-      "booksByPersonalRating": "個人評価別の書籍",
-      "tooltipTitle": "個人評価: {{ label }}",
-      "tooltipBook": "{{ value }}冊",
-      "tooltipBooks": "{{ value }}冊"
+      "tooltipTitle": "個人評価: {{ label }}"
     },
     "readStatus": {
-      "title": "読書ステータスの分布",
-      "tooltip": "ライブラリ全体を読書ステータス別に分類します。読了、読書中、一部読了、一時停止、中断、読まない、未読。コレクションのどれだけを消化したかの概要が分かります。",
-      "description": "読書ステータス別の書籍",
-      "unread": "未読",
-      "currentlyReading": "読書中",
-      "reReading": "再読中",
-      "read": "読了",
-      "partiallyRead": "一部読了",
-      "paused": "一時停止",
-      "wontRead": "読まない",
-      "abandoned": "中断",
-      "noStatus": "ステータスなし",
-      "tooltipLabel": "{{ label }}: {{ value }}冊 ({{ percentage }}%)"
+      "title": ""
     },
     "readingDna": {
-      "title": "読書DNAプロフィール",
-      "tooltip": "8つの次元で読書パーソナリティをプロファイリングするレーダーチャートです。スコアはライブラリのジャンル、評価、ページ数、出版日、読書進捗から算出されます。各特性は正確な結果のために重複しない基準を使用しています。",
-      "description": "8つの次元で見るあなた独自の読書パーソナリティ",
-      "personalityTraits": "あなたの読書パーソナリティ特性",
-      "readingDnaProfile": "読書DNAプロフィール",
+      "title": "",
       "tooltipPersonality": "{{ label }}パーソナリティ",
-      "tooltipScore": "スコア: {{ score }}/100",
-      "tooltipDefaultDescription": "あなたの読書パーソナリティ特性",
+      "tooltipScore": "",
       "traits": {
         "adventurous": "冒険的",
         "perfectionist": "完璧主義",
@@ -4531,14 +4172,9 @@
       }
     },
     "readingHabits": {
-      "title": "読書習慣分析",
-      "tooltip": "8つの次元で読書行動を分析するレーダーチャートです。一貫性は時間の経過に伴う読了の規則性を測定します。完読主義は読了率と中断率を追跡します。方法論はシリーズを順番に読んでいるかを確認します。スコアは読書活動、日付、進捗データから算出されます。",
-      "description": "8つの次元で見るあなたの行動的読書パターン",
-      "habitPatterns": "あなたの読書習慣パターン",
-      "readingHabitsProfile": "読書習慣プロフィール",
+      "title": "",
       "tooltipHabit": "{{ label }}習慣",
-      "tooltipScore": "スコア: {{ score }}/100",
-      "tooltipDefaultDescription": "あなたの読書習慣パターン",
+      "tooltipScore": "",
       "habits": {
         "consistency": "一貫性",
         "multitasking": "マルチタスク",
@@ -4586,73 +4222,69 @@
           "high": "シリーズ、著者、ジャンルを体系的に読み進めています"
         },
         "momentum": {
-          "low": "最近の読書活動は落ち着いています",
-          "mid": "安定した読書ペースを維持しています",
-          "high": "現在、活発な読書の勢いに乗っています"
+          "low": "",
+          "mid": "",
+          "high": ""
         }
       }
     },
-    "readingHeatmap": {
-      "title": "読書活動ヒートマップ",
-      "tooltip": "過去10年間の月別にライブラリに追加された書籍数を表示するグリッドです。セルが濃いほど書籍が多いことを示します。長期的な取得傾向や季節的な読書の波を視覚化するのに役立ちます。",
-      "description": "過去10年間の月別読書活動",
-      "booksRead": "読了書籍",
-      "tooltipBook": "{{ value }}冊を読了",
-      "tooltipBooks": "{{ value }}冊を読了"
+    "booksFinished": {
+      "title": "",
+      "chartLabel": "",
+      "booksFinished": "",
+      "pagesFinished": "",
+      "thisYear": "",
+      "thisYearDetail": "",
+      "bestMonth": "",
+      "bookCount": "",
+      "booksCount": ""
     },
-    "readingProgress": {
-      "title": "読書進捗の分布",
-      "tooltip": "各進捗区間に何冊の書籍があるかを表示します。未開始（0%）、読み始め（1-25%）、途中（26-50%）、大部分読了（51-75%）、もうすぐ完了（76-99%）、完了（100%）。進捗は全読書セッションでの最も進んだ地点に基づきます。",
-      "description": "読了状況別の書籍",
-      "booksByProgress": "進捗別の書籍",
-      "notStarted": "未開始",
-      "justStarted": "読み始め",
-      "gettingIntoIt": "読み進め中",
-      "halfwayThrough": "中盤",
-      "almostFinished": "もうすぐ完了",
-      "completed": "完了",
-      "tooltipLabel": "{{ value }}冊{{ plural }}（{{ description }}） - {{ percentage }}%"
+    "booksAddedVsFinished": {
+      "title": "",
+      "chartLabel": "",
+      "markerYearAgo": "",
+      "axisMonth": "月",
+      "axisCumulativeBooks": "累計書籍数",
+      "legendBooksAdded": "追加された書籍",
+      "legendBooksFinished": "読了した書籍",
+      "insightCurrentBacklog": "現在のバックログ",
+      "legendBacklog": "",
+      "insightLastTwelveMonths": "",
+      "insightLastTwelveMonthsDetail": "",
+      "insightMostAdded": ""
     },
-    "ratingTaste": {
-      "title": "評価テイスト比較",
-      "tooltip": "各点は外部評価（X軸、Goodreads/Amazonなど）とあなたの個人評価（Y軸）でプロットされた書籍です。対角線上の書籍はあなたと世間の評価が一致しています。線より上はあなたの評価が高く、下は低いことを意味します。象限はあなたのテイストパターンを示します。",
-      "description": "外部評価（Goodreads、Amazonなど）とあなたの個人評価を比較",
-      "booksAnalyzed": "冊を分析",
-      "axisExternalRating": "外部評価（1-5スケール）",
-      "axisPersonalRating": "あなたの個人評価（1-10から正規化）",
-      "tooltipUnknownBook": "不明な書籍",
-      "tooltipYourRating": "あなたの評価: {{ rating }}/10 ({{ normalized }}/5)",
-      "tooltipExternalRating": "外部評価: {{ rating }}/5",
-      "tooltipDifference": "差: {{ diff }}（5段階スケール）",
-      "tooltipCategory": "カテゴリ: {{ category }}",
-      "quadrantHiddenGems": "隠れた名作",
-      "quadrantPopularFavorites": "人気のお気に入り",
-      "quadrantAgreedMisses": "共通の低評価",
-      "quadrantOverrated": "過大評価",
-      "quadrantDescHiddenGems": "あなたが世間より高く評価した書籍",
-      "quadrantDescPopularFavorites": "あなたも世間も高く評価した書籍",
-      "quadrantDescAgreedMisses": "あなたも世間も楽しめなかった書籍",
-      "quadrantDescOverrated": "人気があるがあなたを失望させた書籍",
-      "tasteProfile": "あなたのテイストプロフィール",
-      "avgDeviation": "平均偏差:",
-      "uniqueTaste": "独自のテイスト",
-      "mainstream": "メインストリーム",
-      "balanced": "バランス型"
+    "ratingComparison": {
+      "title": "",
+      "description": "",
+      "chartLabel": "",
+      "axisOtherReaders": "",
+      "axisPersonalRating": "",
+      "books": "",
+      "rateHigher": "",
+      "rateLower": "",
+      "averageLabel": "",
+      "averageHigher": "",
+      "averageLower": "",
+      "averageSame": "",
+      "averageSameDetail": "",
+      "higher": "",
+      "same": "",
+      "sameDetail": "",
+      "lower": "",
+      "bookCount": "",
+      "booksCount": ""
     },
     "seriesProgress": {
-      "title": "シリーズ進捗トラッカー",
-      "tooltip": "ライブラリ内の各シリーズを積み上げ棒グラフで表示します。読了、読書中、未読の巻数で構成されます。シリーズは読了率でソートされます。遅れているシリーズや読了間近のシリーズを発見できます。",
-      "description": "シリーズ全体の読書進捗を追跡",
-      "series": "シリーズ",
-      "avgCompletion": "平均読了率",
-      "topRated": "最高評価",
+      "title": "",
       "seriesBreakdown": "シリーズ内訳",
       "ofTotal": "{{ filtered }} / {{ total }}",
       "searchSeries": "シリーズを検索...",
-      "allStatus": "すべてのステータス",
+      "allStatus": "",
       "inProgress": "進行中",
       "completed": "完了",
       "notStarted": "未開始",
+      "statusFilterLabel": "",
+      "sortLabel": "",
       "sortByProgress": "進捗でソート",
       "sortByRating": "評価でソート",
       "sortByBooks": "書籍数でソート",
@@ -4664,158 +4296,113 @@
       "abandoned": "中断",
       "wontRead": "読まない",
       "unread": "未読",
-      "booksRead": "{{ read }}/{{ owned }}冊読了",
-      "inSeriesHint": "（全{{ total }}巻）",
       "next": "次:",
-      "axisCompletion": "読了率 %",
-      "tooltipRead": "読了: {{ read }}/{{ owned }}冊所有",
-      "tooltipSeriesTotal": "シリーズ合計: {{ total }}冊",
-      "tooltipYourRating": "あなたの評価: {{ rating }}/10",
       "noMatchingSearch": "「{{ term }}」に一致するシリーズがありません",
       "pageInfo": "{{ current }} / {{ total }}ページ",
-      "noData": "ライブラリにシリーズが見つかりません。",
-      "noDataHint": "ここに表示するには、書籍にシリーズメタデータが必要です。"
+      "chartLabel": "",
+      "averageProgress": "",
+      "acrossSeries": "",
+      "axisNumberOfBooks": "",
+      "axisSeries": "",
+      "readOfBooks": "",
+      "personalRating": "",
+      "personalRatingValue": ""
     },
-    "pageTurner": {
-      "title": "ページターナースコア",
-      "tooltip": "各書籍は読書行動の変化に基づいて「引き込み度スコア」（0-100）を取得します。セッションが長くなったか、セッション間の間隔が縮まったか、終盤に読書量が増えたかを測定します。スコアが高いほど、読み進めるにつれて引き込まれた書籍です。",
-      "description": "読書パターンに基づく各書籍の引き込み度",
-      "mostGripping": "最も引き込まれた",
-      "avgGripScore": "平均引き込み度",
-      "guiltyPleasure": "ギルティプレジャー",
-      "sessionDurationTrend": "セッション時間の傾向",
-      "gapBetweenSessionsTrend": "セッション間隔の傾向",
-      "finishBurst": "終盤の加速",
-      "increasing": "増加",
-      "decreasing": "減少",
-      "steady": "安定",
-      "shrinking": "短縮",
-      "growing": "延長",
-      "axisGripScore": "引き込み度スコア (0-100)",
-      "gripScore": "引き込み度スコア",
-      "tooltipGripScore": "引き込み度スコア: {{ score }}/100",
-      "tooltipSessions": "セッション数: {{ count }}",
-      "tooltipAvgSession": "平均セッション: {{ minutes }}分",
-      "tooltipRating": "評価: {{ rating }}/10"
+    "daysToFinish": {
+      "title": "",
+      "chartLabel": "",
+      "axisTimeToFinish": "",
+      "axisNumberOfBooks": "",
+      "underAWeek": "",
+      "oneToTwoWeeks": "",
+      "twoToFourWeeks": "",
+      "oneToTwoMonths": "",
+      "twoToThreeMonths": "",
+      "threeMonthsOrMore": "",
+      "books": "",
+      "untitled": "",
+      "andMore": "",
+      "booksFinished": "",
+      "withSessions": "",
+      "median": "",
+      "quickest": "",
+      "longest": ""
     },
-    "completionRace": {
-      "title": "読了レース",
-      "tooltip": "各線は読了した書籍の読書ジャーニーを表します。X軸は読み始めてからの日数、Y軸は0%から100%への進捗を示します。急な線ほど速く読了したことを意味します。「読了」マークが付いたトラッキング済みセッションのある書籍のみが含まれます。",
-      "description": "異なる書籍をどれだけ速く読了したかを比較",
-      "previousYear": "前年",
-      "nextYear": "翌年",
-      "books": "書籍",
-      "sessions": "セッション",
-      "avgDays": "平均日数",
-      "medianDays": "中央値日数",
-      "fastest": "最速",
-      "slowest": "最遅",
-      "axisDaysSinceFirstSession": "最初のセッションからの日数",
-      "axisProgress": "進捗 (%)",
-      "tooltipDayProgress": "{{ day }}日目: {{ progress }}%進捗",
-      "noData": "{{ year }}年に読書セッション付きの読了書籍が見つかりません。",
-      "noDataHint": "読了レースを表示するには、トラッキング済みの読書セッションで書籍を読了してください。"
-    },
-    "readingSurvival": {
-      "title": "読書サバイバルカーブ",
-      "tooltip": "生存分析に着想を得たもので、読み始めたすべての書籍から各進捗マイルストーンに到達した割合を示します。特定のしきい値での急激な低下は、そこで書籍を中断する傾向があることを示します。「危険ゾーン」は最も急な落ち込みをハイライトします。",
-      "description": "読み始めた書籍のうち、各進捗しきい値に到達した割合",
-      "started": "開始済み",
+    "readingDropOff": {
+      "title": "",
+      "description": "",
+      "chartLabel": "",
       "completionRate": "読了率",
-      "medianDropout": "中央値脱落",
-      "dangerZone": "危険ゾーン",
-      "survivalRate": "生存率",
-      "axisProgressThreshold": "進捗しきい値",
-      "axisBooksSurviving": "残存書籍 %",
-      "tooltipProgress": "{{ label }}進捗",
-      "tooltipSurvival": "{{ value }}%の書籍がこの地点に到達",
-      "noData": "読書進捗のある書籍が見つかりません。",
-      "noDataHint": "サバイバルカーブを表示するには、書籍の読書を開始してください。"
+      "stoppedBooks": "",
+      "stoppedBook": "",
+      "booksRemaining": "",
+      "axisProgress": "",
+      "axisBooksRemaining": "",
+      "tooltipProgress": "{{ label }}進捗"
     },
     "readingClock": {
       "title": "読書クロック",
-      "tooltip": "時計の各セグメントは1日の1時間（0時から23時）を表します。各セグメントのサイズは全期間を通じてその時間帯に費やした総読書時間を示します。暖色は最も活発な時間帯を示します。夜型（20時〜2時に最も読書）、朝型（5時〜11時）、またはバランス型に分類されます。",
-      "description": "1日を通していつ読書しているか",
+      "chartLabel": "",
+      "everyDay": "",
+      "allTime": "",
       "peakHour": "ピーク時間",
-      "totalRead": "総読書時間",
-      "readerType": "読者タイプ",
-      "nightOwl": "夜型",
-      "earlyBird": "朝型",
-      "balanced": "バランス型",
-      "tooltipReading": "{{ time }}の読書",
-      "noData": "読書セッションデータが見つかりません。",
-      "noDataHint": "読書クロックを表示するには、読書セッションを記録してください。"
+      "readingTime": ""
     },
-    "bookLength": {
-      "title": "書籍の長さのスイートスポット",
-      "tooltip": "各点はあなたが評価した書籍で、ページ数（X軸）と個人評価（Y軸）でプロットされます。色は読書ステータスを示します。緑 = 読了、青 = 読書中、赤 = 中断。トレンド線は長い書籍と短い書籍のどちらをより高く評価する傾向があるかを示します。「スイートスポット」は平均評価が最も高いページ数範囲です。",
-      "description": "書籍の長さとあなたの個人評価の関係",
-      "booksAnalyzed": "冊を分析",
-      "sweetSpot": "スイートスポット",
-      "highestRated": "最高評価",
+    "ratingsByLength": {
+      "title": "",
+      "chartLabel": "",
+      "bestLength": "",
       "axisPageCount": "ページ数",
       "axisPersonalRating": "個人評価",
-      "tooltipUnknownBook": "不明な書籍",
-      "tooltipPages": "ページ数: {{ count }}",
-      "tooltipRating": "評価: {{ rating }}/10",
-      "tooltipStatus": "ステータス: {{ status }}",
-      "statusRead": "読了",
-      "statusReading": "読書中",
-      "statusAbandoned": "中断",
-      "statusOther": "その他",
-      "trend": "トレンド"
+      "averageRating": "",
+      "pageCount": "",
+      "books": "",
+      "averageHere": "",
+      "highestAverage": "",
+      "bestLengthDetail": "",
+      "bookCount": "",
+      "booksCount": ""
     },
     "bookFlow": {
       "title": "",
-      "tooltip": "",
       "description": "",
+      "chartLabel": "",
       "totalBooks": "",
-      "busiestQuarter": "",
-      "topStatus": "",
-      "avgRating": "",
-      "completionRate": "",
+      "read": "",
+      "readOfLibrary": "",
+      "readOfLibraryBook": "",
       "colAdded": "",
       "colStatus": "",
       "colRating": "",
-      "noData": "",
-      "noDataHint": ""
+      "statusRead": "",
+      "statusReading": "",
+      "statusUnread": "",
+      "statusPaused": "",
+      "statusAbandoned": "",
+      "ratingHigh": "",
+      "ratingMid": "",
+      "ratingLow": "",
+      "ratingUnrated": "",
+      "busiestYear": "",
+      "busiestYearBooks": "",
+      "busiestYearBook": "",
+      "earlierYears": "",
+      "unknownYear": ""
     },
-    "readingDebt": {
+    "ratingsByDecade": {
       "title": "",
-      "tooltip": "",
-      "description": "",
-      "booksAdded": "",
-      "booksFinished": "",
-      "backlog": "",
-      "currentBacklog": "",
-      "trendLabel": "",
-      "growing": "",
-      "shrinking": "",
-      "noData": "",
-      "noDataHint": ""
-    },
-    "publicationEra": {
-      "title": "",
-      "tooltip": "",
-      "description": "",
+      "chartLabel": "",
       "bestDecade": "",
-      "avgRating": "",
-      "booksRated": "",
-      "noData": "",
-      "noDataHint": ""
-    },
-    "sessionArchetypes": {
-      "title": "",
-      "tooltip": "",
-      "description": "",
-      "sessions": "",
-      "dominantType": "",
-      "archetype_morning": "",
-      "archetype_afternoon": "",
-      "archetype_evening": "",
-      "archetype_night": "",
-      "noData": "",
-      "noDataHint": ""
+      "axisDecade": "",
+      "axisPersonalRating": "",
+      "books": "",
+      "averageHere": "",
+      "averageRating": "",
+      "highestAverage": "",
+      "bestDecadeDetail": "",
+      "decadeLabel": "",
+      "bookCount": "",
+      "booksCount": ""
     }
   },
   "magicShelf": {
@@ -4961,24 +4548,6 @@
       "yes": "はい",
       "no": "いいえ"
     },
-    "contentRatings": {
-      "everyone": "全年齢",
-      "teen": "ティーン",
-      "mature": "成人向け",
-      "adult": "アダルト",
-      "explicit": "露骨な表現"
-    },
-    "readStatuses": {
-      "unread": "未読",
-      "reading": "読書中",
-      "reReading": "再読中",
-      "read": "読了",
-      "partiallyRead": "一部読了",
-      "paused": "一時停止",
-      "wontRead": "読まない",
-      "abandoned": "中断",
-      "unset": "未設定"
-    },
     "seriesStatuses": {
       "reading": "現在読書中",
       "completed": "完了",
@@ -5100,74 +4669,6 @@
     }
   },
   "authorBrowser": {
-    "pageTitle": "",
-    "browseAllAuthors": "",
-    "searchPlaceholder": "",
-    "noAuthorsFound": "",
-    "sort": {
-      "name": "",
-      "bookCount": "",
-      "matched": "",
-      "recentlyAdded": "",
-      "recentlyRead": "",
-      "readingProgress": "",
-      "avgRating": "",
-      "photo": "",
-      "seriesCount": ""
-    },
-    "filters": {
-      "all": "",
-      "matchStatus": "",
-      "matched": "",
-      "unmatched": "",
-      "photoStatus": "",
-      "hasPhoto": "",
-      "noPhoto": "",
-      "readStatus": "",
-      "allRead": "",
-      "someRead": "",
-      "inProgress": "",
-      "unread": "",
-      "bookCount": "",
-      "library": "",
-      "genre": "",
-      "reset": ""
-    },
-    "footer": {
-      "selected": "",
-      "autoMatch": "",
-      "deleteSelected": "",
-      "selectAll": "",
-      "deselectAll": ""
-    },
-    "toast": {
-      "deleteSuccessSummary": "",
-      "deleteSuccessDetail": "",
-      "deleteFailedSummary": "",
-      "deleteFailedDetail": "",
-      "autoMatchSuccessSummary": "",
-      "autoMatchSuccessDetail": "",
-      "autoMatchFailedSummary": "",
-      "autoMatchFailedDetail": "",
-      "quickMatchSuccessSummary": "",
-      "quickMatchSuccessDetail": "",
-      "quickMatchFailedSummary": "",
-      "quickMatchFailedDetail": "",
-      "deleteSelectedSuccessSummary": "",
-      "deleteSelectedSuccessDetail": ""
-    },
-    "card": {
-      "matched": "",
-      "quickMatch": "",
-      "book": "",
-      "books": "",
-      "menu": {
-        "viewAuthor": "",
-        "editAuthor": "",
-        "quickMatch": "",
-        "deleteAuthor": ""
-      }
-    },
     "editor": {
       "nameLabel": "",
       "asinLabel": "",
@@ -5184,11 +4685,8 @@
       "toast": {
         "successSummary": "",
         "successDetail": "",
-        "errorSummary": "",
-        "errorDetail": "",
         "photoUploadedSummary": "",
-        "photoUploadedDetail": "",
-        "photoUploadErrorDetail": ""
+        "photoUploadedDetail": ""
       }
     },
     "detail": {
@@ -5234,9 +4732,7 @@
         "searchFailedSummary": "",
         "searchFailedDetail": "",
         "matchSuccessSummary": "",
-        "matchSuccessDetail": "",
-        "matchFailedSummary": "",
-        "matchFailedDetail": ""
+        "matchSuccessDetail": ""
       }
     }
   },
@@ -5253,26 +4749,39 @@
       "apply": "",
       "moveUp": "",
       "moveDown": "",
-      "flipDirection": ""
+      "flipDirection": "",
+      "saveAsDefault": "{{scope}}のデフォルトとして保存"
     },
     "chips": {
-      "removeSearch": ""
+      "removeSearch": "",
+      "removeExcluded": ""
     },
     "rail": {
       "searchValues": "",
       "searchFields": "",
+      "searchAuthors": "",
+      "clearSearch": "検索をクリア",
       "searchScope": {
         "allBooks": "",
         "library": "",
         "shelf": "",
         "magicShelf": "",
-        "unshelved": ""
+        "unshelved": "",
+        "authors": "",
+        "dashboardRow": ""
       },
       "noMatches": "",
       "minUnit": "",
       "maxUnit": "",
       "min": "",
-      "max": ""
+      "max": "",
+      "excluded": "",
+      "exclude": "",
+      "excludeValue": "",
+      "matchOptions": "",
+      "matchAny": "",
+      "matchAll": "",
+      "all": ""
     },
     "book": {
       "empty": "",
@@ -5300,7 +4809,6 @@
       "density": "サイズ",
       "smallerCards": "",
       "largerCards": "",
-      "showFilters": "",
       "columns": "",
       "resetColumns": "デフォルトに戻す"
     },
@@ -5315,7 +4823,47 @@
       "lockUnlockMetadata": "メタデータのロック/解除"
     },
     "filterPage": {
-      "show": ""
+      "show": "",
+      "showAuthors": ""
+    },
+    "author": {
+      "empty": "",
+      "filteredEmpty": "",
+      "loadError": "",
+      "pageError": ""
+    }
+  },
+  "author": {
+    "card": {
+      "book": "",
+      "books": "",
+      "select": "",
+      "photoAlt": "",
+      "menu": ""
+    },
+    "bulk": {
+      "autoMatch": "",
+      "autoMatchResult": "",
+      "deleteHeader": "",
+      "deleteMessage": ""
+    },
+    "menu": {
+      "label": "",
+      "quickMatch": "",
+      "deleteMessage": ""
+    },
+    "fields": {
+      "name": "",
+      "surname": "",
+      "bookCount": "",
+      "seriesCount": "",
+      "hasPhoto": "",
+      "hasAsin": "",
+      "hasDescription": ""
+    },
+    "quickMatch": {
+      "successSummary": "",
+      "successDetail": ""
     }
   }
 }

@@ -3,18 +3,31 @@ import {takeUntilDestroyed} from '@angular/core/rxjs-interop';
 import {FormsModule} from '@angular/forms';
 import {Button} from '@openng/optimus-ui/button';
 import {Select} from '@openng/optimus-ui/select';
+import {AutoComplete} from '@openng/optimus-ui/autocomplete';
 import {MessageService} from '@openng/optimus-ui/api';
 import {Tooltip} from '@openng/optimus-ui/tooltip';
 import {
-  AGE_RATING_OPTIONS,
-  CONTENT_RATINGS,
   ContentRestriction,
   ContentRestrictionMode,
   ContentRestrictionType
 } from '../content-restriction.model';
 import {ContentRestrictionService} from '../content-restriction.service';
-import {BookService} from '../../../book/service/book.service';
+import {type BookQueryFacetKey} from '../../../book/data/book-query-params';
+import {
+  BOOK_AGE_RATING_LABEL_KEYS,
+  BOOK_AGE_RATINGS,
+  BOOK_CONTENT_RATING_LABEL_KEYS,
+  BOOK_CONTENT_RATINGS,
+  bookAgeRatingLabelKey,
+  bookContentRatingLabelKey,
+} from '../../../book/data/book-values';
+import {FacetSuggestionsDirective} from '../../../book/components/facet-suggestions.directive';
 import {TranslocoDirective, TranslocoPipe, TranslocoService} from '@jsverse/transloco';
+
+const RESTRICTION_VALUE_LABEL_KEY: Partial<Record<ContentRestrictionType, (value: string) => string | null>> = {
+  [ContentRestrictionType.AGE_RATING]: bookAgeRatingLabelKey,
+  [ContentRestrictionType.CONTENT_RATING]: bookContentRatingLabelKey,
+};
 
 @Component({
   selector: 'app-content-restrictions-editor',
@@ -23,6 +36,8 @@ import {TranslocoDirective, TranslocoPipe, TranslocoService} from '@jsverse/tran
     FormsModule,
     Button,
     Select,
+    AutoComplete,
+    FacetSuggestionsDirective,
     Tooltip,
     TranslocoDirective,
     TranslocoPipe
@@ -33,29 +48,21 @@ import {TranslocoDirective, TranslocoPipe, TranslocoService} from '@jsverse/tran
 })
 export class ContentRestrictionsEditorComponent implements OnInit, OnChanges {
   private readonly contentRestrictionService = inject(ContentRestrictionService);
-  private readonly bookService = inject(BookService);
   private readonly messageService = inject(MessageService);
   private readonly t = inject(TranslocoService);
   private readonly destroyRef = inject(DestroyRef);
   @Input() userId!: number;
   @Input() isEditing = false;
   readonly restrictionsChanged = output<ContentRestriction[]>();
-  private readonly sortedMetadata = computed(() => {
-    const md = this.bookService.uniqueMetadata();
-    return {
-      categories: [...md.categories].sort(),
-      tags: [...md.tags].sort(),
-      moods: [...md.moods].sort(),
-    };
-  });
+  private readonly valueFacets: Partial<Record<ContentRestrictionType, BookQueryFacetKey>> = {
+    [ContentRestrictionType.CATEGORY]: 'genre',
+    [ContentRestrictionType.TAG]: 'tag',
+    [ContentRestrictionType.MOOD]: 'mood',
+  };
 
   readonly restrictions = signal<ContentRestriction[]>([]);
   private readonly excludeRestrictions = computed(() => this.restrictions().filter(r => r.mode === ContentRestrictionMode.EXCLUDE));
   private readonly allowOnlyRestrictions = computed(() => this.restrictions().filter(r => r.mode === ContentRestrictionMode.ALLOW_ONLY));
-
-  get availableCategories(): string[] { return this.sortedMetadata().categories; }
-  get availableTags(): string[] { return this.sortedMetadata().tags; }
-  get availableMoods(): string[] { return this.sortedMetadata().moods; }
 
   newRestriction: Partial<ContentRestriction> = {
     restrictionType: ContentRestrictionType.CATEGORY,
@@ -75,9 +82,6 @@ export class ContentRestrictionsEditorComponent implements OnInit, OnChanges {
     {label: 'Exclude (Hide matching)', value: ContentRestrictionMode.EXCLUDE, translationKey: 'settingsUsers.contentRestrictions.modes.exclude'},
     {label: 'Allow Only (Show only matching)', value: ContentRestrictionMode.ALLOW_ONLY, translationKey: 'settingsUsers.contentRestrictions.modes.allowOnly'}
   ];
-
-  ageRatingOptions = AGE_RATING_OPTIONS;
-  contentRatingOptions = CONTENT_RATINGS.map(r => ({label: r, value: r}));
 
   ngOnInit() {
     this.loadRestrictions();
@@ -115,18 +119,22 @@ export class ContentRestrictionsEditorComponent implements OnInit, OnChanges {
     });
   }
 
+  protected valueFacet(): BookQueryFacetKey | undefined {
+    return this.newRestriction.restrictionType && this.valueFacets[this.newRestriction.restrictionType];
+  }
+
   getValueOptions(): {label: string, value: string}[] {
     switch (this.newRestriction.restrictionType) {
-      case ContentRestrictionType.CATEGORY:
-        return this.availableCategories.map(c => ({label: c, value: c}));
-      case ContentRestrictionType.TAG:
-        return this.availableTags.map(t => ({label: t, value: t}));
-      case ContentRestrictionType.MOOD:
-        return this.availableMoods.map(m => ({label: m, value: m}));
       case ContentRestrictionType.AGE_RATING:
-        return this.ageRatingOptions.map(o => ({label: o.label, value: o.value}));
+        return BOOK_AGE_RATINGS.map(rating => ({
+          label: this.t.translate(BOOK_AGE_RATING_LABEL_KEYS[rating]),
+          value: String(rating),
+        }));
       case ContentRestrictionType.CONTENT_RATING:
-        return this.contentRatingOptions;
+        return BOOK_CONTENT_RATINGS.map(rating => ({
+          label: this.t.translate(BOOK_CONTENT_RATING_LABEL_KEYS[rating]),
+          value: rating,
+        }));
       default:
         return [];
     }
@@ -222,6 +230,11 @@ export class ContentRestrictionsEditorComponent implements OnInit, OnChanges {
   getRestrictionTypeLabel(type: ContentRestrictionType): string {
     const found = this.restrictionTypes.find(t => t.value === type);
     return found ? this.t.translate(found.translationKey) : type;
+  }
+
+  getRestrictionValueLabel(restriction: ContentRestriction): string {
+    const labelKey = RESTRICTION_VALUE_LABEL_KEY[restriction.restrictionType]?.(restriction.value);
+    return labelKey ? this.t.translate(labelKey) : restriction.value;
   }
 
   getModeLabel(mode: ContentRestrictionMode): string {

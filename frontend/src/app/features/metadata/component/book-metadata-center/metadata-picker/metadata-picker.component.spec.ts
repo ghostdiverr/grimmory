@@ -7,7 +7,6 @@ import {CdkDragDrop} from '@angular/cdk/drag-drop';
 import {AutoCompleteSelectEvent} from '@openng/optimus-ui/autocomplete';
 
 import {Book, BookMetadata} from '../../../../book/model/book.model';
-import {BookService} from '../../../../book/service/book.service';
 import {BookMetadataManageService} from '../../../../book/service/book-metadata-manage.service';
 import {AppSettings} from '../../../../../shared/model/app-settings.model';
 import {AppSettingsService} from '../../../../../shared/service/app-settings.service';
@@ -19,14 +18,6 @@ import {getTranslocoModule} from '../../../../../core/testing/transloco-testing'
 import {MetadataPickerComponent} from './metadata-picker.component';
 
 describe('MetadataPickerComponent', () => {
-  const uniqueMetadata = signal({
-    authors: ['Alice', 'Bob'],
-    categories: ['Fantasy', 'History'],
-    moods: ['Hopeful'],
-    tags: ['Epic'],
-    publishers: ['Orbit'],
-    series: ['Saga'],
-  });
   const appSettings = signal<AppSettings | null>(null);
   const updateBookMetadata = vi.fn(() => of(void 0));
   const uploadAudiobookCoverFromUrl = vi.fn(() => of(void 0));
@@ -70,14 +61,6 @@ describe('MetadataPickerComponent', () => {
   }
 
   beforeEach(async () => {
-    uniqueMetadata.set({
-      authors: ['Alice', 'Bob'],
-      categories: ['Fantasy', 'History'],
-      moods: ['Hopeful'],
-      tags: ['Epic'],
-      publishers: ['Orbit'],
-      series: ['Saga'],
-    });
     appSettings.set(null);
     updateBookMetadata.mockClear();
     uploadAudiobookCoverFromUrl.mockClear();
@@ -95,7 +78,6 @@ describe('MetadataPickerComponent', () => {
         MetadataFormBuilder,
         MetadataUtilsService,
         {provide: AppSettingsService, useValue: {appSettings}},
-        {provide: BookService, useValue: {uniqueMetadata}},
         {
           provide: BookMetadataManageService,
           useValue: {updateBookMetadata, uploadAudiobookCoverFromUrl, supportsDualCovers},
@@ -110,7 +92,7 @@ describe('MetadataPickerComponent', () => {
     }).compileComponents();
   });
 
-  it('syncs provider field visibility from app settings and filters metadata suggestions', () => {
+  it('syncs provider field visibility from app settings', () => {
     appSettings.set({
       metadataProviderSpecificFields: {
         googleId: true,
@@ -125,10 +107,6 @@ describe('MetadataPickerComponent', () => {
     expect(component.metadataProviderFields().map(field => field.controlName)).toContain('googleId');
     expect(component.metadataProviderFields().map(field => field.controlName)).toContain('audibleId');
     expect(component.metadataProviderFields().map(field => field.controlName)).not.toContain('amazonRating');
-
-    component.filterItems({query: 'fan'}, 'categories');
-    expect(component.getFiltered('categories')).toEqual(['Fantasy']);
-    expect(component.getFiltered('missing')).toEqual([]);
   });
 
   it('patches book metadata into the form and resets review state when a new book arrives', () => {
@@ -144,7 +122,7 @@ describe('MetadataPickerComponent', () => {
     expect(component.currentBookId).toBe(21);
     expect(component.metadataForm.get('title')?.value).toBe('Original Title');
     expect(component.metadataForm.get('authors')?.value).toEqual(['Alice']);
-    expect(component.metadataForm.get('title')?.disabled).toBe(true);
+    expect(component.metadataForm.get('title')?.disabled).toBe(false);
     expect(component.originalMetadata.thumbnailUrl).toBe('thumb:21:2026-03-26');
     expect(component.comicSectionExpanded).toBe(true);
     expect(component.copiedFields).toEqual({});
@@ -181,7 +159,7 @@ describe('MetadataPickerComponent', () => {
     expect(component.metadataForm.get('categories')?.value).toEqual(['Fantasy', 'History']);
   });
 
-  it('copies fetched values, respects locked fields, and resets fields back to the original metadata', () => {
+  it('copies fetched values and resets fields back to the original metadata', () => {
     const component = TestBed.runInInjectionContext(() => new MetadataPickerComponent());
     component.fetchedMetadata = createMetadata({
       title: 'Fetched Title',
@@ -192,29 +170,12 @@ describe('MetadataPickerComponent', () => {
     component.book = createBook();
 
     component.copyFetchedToCurrent('title');
-    expect(messageAdd).toHaveBeenCalledWith({
-      severity: 'warn',
-      summary: 'Action Blocked',
-      detail: 'title is locked and cannot be updated.',
-    });
-
-    component.metadataForm.get('titleLocked')?.setValue(false);
-    component.metadataForm.get('title')?.enable();
-    component.copyFetchedToCurrent('title');
     expect(component.metadataForm.get('title')?.value).toBe('Fetched Title');
     expect(component.isValueCopied('title')).toBe(true);
 
     component.copyFetchedToCurrent('audiobookThumbnailUrl');
     expect(component.metadataForm.get('audiobookThumbnailUrl')?.value).toBe('https://covers.example/audiobook.jpg');
     expect(component.isValueCopied('audiobookThumbnailUrl')).toBe(true);
-
-    component.metadataForm.get('comicIssueNumberLocked')?.setValue(true);
-    component.copyFetchedToCurrent('comicIssueNumber');
-    expect(messageAdd).toHaveBeenLastCalledWith({
-      severity: 'warn',
-      summary: 'Action Blocked',
-      detail: 'Issue # is locked and cannot be updated.',
-    });
 
     component.resetField('title');
     expect(component.metadataForm.get('title')?.value).toBe('Original Title');
@@ -267,7 +228,7 @@ describe('MetadataPickerComponent', () => {
 
     component.toggleLock('thumbnailUrl');
     expect(component.metadataForm.get('coverLocked')?.value).toBe(true);
-    expect(component.metadataForm.get('thumbnailUrl')?.disabled).toBe(true);
+    expect(component.metadataForm.get('thumbnailUrl')?.disabled).toBe(false);
 
     component.lockAll();
     component.unlockAll();

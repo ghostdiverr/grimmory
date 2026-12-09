@@ -17,7 +17,7 @@
     "next": "Вперед",
     "submit": "Надіслати",
     "remove": "Прибрати",
-    "clear": "",
+    "clear": "Очистити",
     "edit": "Редагувати",
     "info": "Інформація",
     "select": "Вибрати",
@@ -33,7 +33,11 @@
     "on": "",
     "off": "",
     "moreActionsFor": "",
-    "dialogLoadError": ""
+    "dialogLoadError": "",
+    "commandFailed": "",
+    "serverUnreachable": "",
+    "metadata": "Метадані",
+    "openInNewTab": ""
   },
   "auth": {
     "oidc": {
@@ -84,19 +88,9 @@
     "main": {
       "pageTitle": "Панель керування",
       "welcomeTitle": "Ласкаво просимо до Grimmory!",
-      "welcomeSubtitle": "Створіть свою першу бібліотеку",
       "welcomeDescription": "У бібліотеці зберігаються всі ваші книги. Почніть створювати свою цифрову колекцію вже сьогодні!",
-      "createLibrary": "Створіть свою бібліотеку"
-    },
-    "scroller": {
-      "noBooksFound": "Книг не знайдено для цієї панелі.",
-      "loadError": "Не вдалося завантажити книги! Оновіть сторінку.",
-      "continueListening": "Продовжити прослуховування",
-      "continueReading": "Продовжити читання",
-      "recentlyAdded": "Нещодавно додані",
-      "discoverNew": "Відкрийте для себе щось нове",
-      "magicShelf": "Магічна полиця",
-      "default": "Панель"
+      "createLibrary": "Створіть свою бібліотеку",
+      "customize": ""
     }
   },
   "settings": {
@@ -109,10 +103,10 @@
       "users": "Користувачі",
       "email": "",
       "patterns": "Шаблони",
-      "authentication": "",
+      "authentication": "OIDC",
       "tasks": "Завдання",
       "auditLogs": "Журнали аудиту",
-      "opds": "",
+      "opds": "OPDS",
       "devices": "Пристрої"
     }
   },
@@ -140,14 +134,14 @@
       "username": "Ім'я користувача",
       "password": "Пароль",
       "fromAddress": "Адреса відправника",
-      "hostPlaceholder": "",
-      "portPlaceholder": "",
-      "usernamePlaceholder": "",
+      "hostPlaceholder": "smtp.example.com",
+      "portPlaceholder": "587",
+      "usernamePlaceholder": "user@example.com",
       "passwordPlaceholder": "Введіть пароль",
-      "fromAddressPlaceholder": "",
+      "fromAddressPlaceholder": "noreply@example.com",
       "providerNamePlaceholder": "Назва провайдера",
       "authentication": "Автентифікація",
-      "startTls": "",
+      "startTls": "StartTLS",
       "shared": "Спільний",
       "shareTooltip": "Поділитися цим провайдером з усіма користувачами",
       "loadError": "Не вдалося завантажити поштових провайдерів",
@@ -206,7 +200,7 @@
       "default": "За замовчуванням",
       "email": "Електронна пошта",
       "name": "Ім'я",
-      "emailPlaceholder": "",
+      "emailPlaceholder": "recipient@example.com",
       "namePlaceholder": "Ім'я одержувача",
       "editRecipient": "Редагувати одержувача",
       "deleteRecipient": "Видалити одержувача",
@@ -298,7 +292,7 @@
       "maxWidthDesc": "Встановіть ліміт ширини області читання, щоб полегшити відстеження тексту.",
       "maxHeight": "Максимальна висота",
       "maxHeightDesc": "Встановіть ліміт висоти області читання для оптимального заповнення екрана.",
-      "navigation": "",
+      "navigation": "Навігація",
       "tapToTurnPage": "",
       "tapToTurnPageDesc": ""
     },
@@ -311,8 +305,8 @@
       "pageZoomDesc": "Встановіть масштаб за замовчуванням для PDF-документів, щоб покращити зручність читання.",
       "scrollLayout": "",
       "scrollLayoutDesc": "",
-      "vertical": "",
-      "horizontal": "",
+      "vertical": "Вертикальний",
+      "horizontal": "Горизонтальний",
       "even": "Парні",
       "odd": "Непарні",
       "none": "Немає",
@@ -475,16 +469,16 @@
     },
     "dashboardScrollers": {
       "sectionTitle": "Налаштування панелі",
-      "sectionDesc": "Додайте до 5 панелей із різних книжних колекцій та налаштуйте їх",
+      "sectionDesc": "Додайте панелі з різних книжних колекцій та налаштуйте їх",
       "type": "Тип",
       "selectType": "Оберіть тип",
-      "magicShelf": "Магічна полиця",
       "selectMagicShelf": "Оберіть магічну полицю",
+      "selectLibrary": "",
+      "selectShelf": "",
       "sortField": "Сортувати за полем",
       "selectField": "Оберіть поле",
       "direction": "Напрямок",
       "selectDirection": "Порядок",
-      "maxItems": "Макс. кількість",
       "addScroller": "Додати панель",
       "resetToDefault": "Відновити стандартні",
       "saveSettings": "",
@@ -494,25 +488,12 @@
         "lastRead": "Продовжити читання",
         "lastListened": "Продовжити прослуховування",
         "latestAdded": "Нещодавно додані",
+        "recentlyFinished": "",
         "random": "Відкрийте для себе щось нове",
+        "library": "",
+        "shelf": "",
         "magicShelf": "Магічна полиця",
         "default": "Панель"
-      },
-      "sortFields": {
-        "title": "Назва",
-        "addedOn": "Дата додавання",
-        "author": "Автор",
-        "authorSurnameVorname": "Автор (Прізвище)",
-        "seriesName": "Назва серії",
-        "seriesNumber": "Номер серії",
-        "personalRating": "Особиста оцінка",
-        "publisher": "Видавництво",
-        "publishedDate": "Дата публікації",
-        "lastReadTime": "Останнє читання",
-        "readStatus": "Статус читання",
-        "dateFinished": "Дата завершення",
-        "readingProgress": "Прогрес читання",
-        "pageCount": "Сторінки"
       },
       "sortDirections": {
         "asc": "За зростанням",
@@ -523,7 +504,7 @@
       "sectionTitle": "Налаштування вигляду та сортування бібліотеки й полиць",
       "sectionDesc": "Налаштуйте стандартні та окремі для бібліотеки/полиці параметри сортування і режиму перегляду (сітка або таблиця) у браузері.",
       "defaultPreferences": "Параметри за замовчуванням",
-      "defaultPreferencesDesc": "Налаштуйте режим перегляду за замовчуванням і багатопольове сортування для всіх бібліотек і полиць. Перетягуйте, щоб змінити пріоритет сортування.",
+      "defaultPreferencesDesc": "Налаштуйте режим перегляду за замовчуванням і багатопольове сортування для всіх бібліотек і полиць.",
       "sortOrderLabel": "Порядок сортування (перетягніть для зміни)",
       "formatOverlay": "Накладення типу книги",
       "ascending": "За зростанням",
@@ -663,7 +644,7 @@
     },
     "publicReviews": {
       "sectionTitle": "Публічні відгуки",
-      "sectionDesc": "Налаштуйте автоматичне завантаження відгуків користувачів із зовнішніх платформ. Відгуки можна отримувати з Amazon, Goodreads і Hardcover для офлайн-доступу.",
+      "sectionDesc": "Налаштуйте автоматичне завантаження відгуків користувачів із зовнішніх платформ для офлайн-доступу.",
       "downloadLabel": "Завантажувати публічні відгуки",
       "autoDownloadLabel": "Автозавантаження при відкритті книги",
       "autoDownloadDesc": "Автоматично отримувати відгуки, коли ви відкриваєте сторінку деталей книги. Якщо вимкнено, відгуки завантажуватимуться лише вручну або під час оновлення метаданих.",
@@ -701,9 +682,7 @@
         "language": "Мова",
         "isbn13": "",
         "isbn10": "",
-        "pageCount": "Кількість сторінок",
-        "doubanRating": "Рейтинг Douban",
-        "doubanReviewCount": "К-сть оцінок Douban"
+        "pageCount": "Кількість сторінок"
       }
     },
     "fieldSelector": {
@@ -2175,8 +2154,8 @@
       "previousBookTooltip": "Перейти до попередньої книги",
       "nextBookTooltip": "Перейти до наступної книги",
       "autoFetchTooltip": "Автоматично отримати метадані з джерел за замовчуванням",
-      "unlockAllTooltip": "Розблокувати всі поля метаданих для редагування",
-      "lockAllTooltip": "Заблокувати всі поля метаданих від змін",
+      "unlockAllTooltip": "",
+      "lockAllTooltip": "",
       "navigationPosition": "{{ current }} з {{ total }}",
       "booleanUnknown": "Невідомо",
       "booleanYes": "Так",
@@ -2256,8 +2235,6 @@
         "metadataUpdated": "Метадані книги оновлено",
         "errorSummary": "Помилка",
         "metadataUpdateFailed": "Не вдалося оновити метадані книги",
-        "actionBlockedSummary": "Дію заблоковано",
-        "fieldLockedDetail": "Поле {{ field }} заблоковане і не може бути оновлене.",
         "metadataLocked": "Метадані заблоковано",
         "allFieldsLocked": "Усі поля успішно заблоковано.",
         "metadataUnlocked": "Метадані розблоковано",
@@ -2400,15 +2377,6 @@
       "ratingTooltip": "",
       "ratingTooltipNoReviews": "",
       "loadingBookDetails": "Завантаження деталей книги...",
-      "readStatusUnread": "Не прочитано",
-      "readStatusPaused": "Пауза",
-      "readStatusReading": "Читаю",
-      "readStatusReReading": "Перечитую",
-      "readStatusRead": "Прочитано",
-      "readStatusPartiallyRead": "Частково прочитано",
-      "readStatusAbandoned": "Покинуто",
-      "readStatusWontRead": "Не читатиму",
-      "readStatusUnset": "Не задано",
       "menuStreamingReader": "Потоковий рідер",
       "menuStandardReader": "Звичайний рідер",
       "menuShelf": "Полиця",
@@ -2590,6 +2558,13 @@
       "deleteCannotUndo": "Цю дію неможливо скасувати",
       "totalBooksAffected": "Усього заторкнуто книг:",
       "deleting": "Видалення...",
+      "previousPage": "",
+      "allValues": "",
+      "allValuesExcept": "",
+      "allMatching": "",
+      "allMatchingExcept": "",
+      "mergeSplitAllDescription": "",
+      "deleteAllWarning": "",
       "tabs": {
         "author": "Автор",
         "authors": "Автори",
@@ -2701,13 +2676,6 @@
       "ranobedb": "",
       "audible": "",
       "appleBooks": ""
-    },
-    "providerFields": {
-      "id": "",
-      "rating": "",
-      "reviewCount": "",
-      "asin": "",
-      "hardcoverBookId": ""
     }
   },
   "notebook": {
@@ -2742,110 +2710,45 @@
         "regenCoverMessage": "Ви впевнені, що хочете перегенерувати обкладинки для {{ count }} кн.?",
         "regenCoverHeader": "Підтвердження перегенерації обкладинок",
         "customCoverMessage": "Ви впевнені, що хочете згенерувати власні обкладинки для {{ count }} кн.?",
-        "customCoverHeader": "Підтвердження генерації власних обкладинок"
-      },
-      "toast": {
-        "regenCoverStartedSummary": "Перегенерацію обкладинок розпочато",
-        "regenCoverStartedDetail": "Перегенерування обкладинок для {{ count }} кн. Оновіть сторінку після завершення.",
-        "customCoverStartedSummary": "Запущено генерацію власних обкладинок",
-        "customCoverStartedDetail": "Генерація власних обкладинок для {{ count }} кн.",
-        "failedSummary": "Не вдалося",
-        "regenCoverFailedDetail": "Не вдалося розпочати перегенерацію обкладинок.",
-        "customCoverFailedDetail": "Не вдалося розпочати створення власних обкладинок."
-      },
-      "loading": {
-        "deleting": "Видалення {{ count }} кн..."
+        "customCoverHeader": "Підтвердження генерації власних обкладинок",
+        "resetGrimmoryMessage": "Ви впевнені, що хочете скинути прогрес читання Grimmory для {{ count }} кн.?",
+        "resetKOReaderMessage": "Ви впевнені, що хочете скинути прогрес читання KOReader для {{ count }} кн.?",
+        "resetHeader": "Підтвердити скидання"
       },
       "labels": {
         "allBooks": "Усі книги",
+        "collapseSeries": "",
         "unshelvedBooks": "Вилучені з полиць"
       }
     },
     "card": {
       "book": {
         "physical": "",
+        "seriesBookCount": "",
+        "seriesBooksCount": "",
         "unknownTitle": "Невідома назва"
       },
       "aria": {
         "bookMenu": "",
         "coverAlt": "Обкладинка {{ title }}"
       },
-      "menu": {
-        "assignShelf": "Додати до полиці",
-        "viewDetails": "Переглянути деталі",
-        "download": "Завантажити",
-        "delete": "Видалити",
-        "emailBook": "Надіслати книгу на email",
-        "quickSend": "Швидка відправка",
-        "customSend": "Налаштована відправка",
-        "metadata": "Метадані",
-        "searchMetadata": "Пошук метаданих",
-        "autoFetch": "Автозавантаження",
-        "customFetch": "Налаштувати завантаження",
-        "regenerateCover": "Оновити обкладинку (з файлу)",
-        "generateCustomCover": "Згенерувати власну обкладинку",
-        "moreActions": "Більше дій",
-        "organizeFile": "Організувати файл",
-        "readStatus": "Статус читання",
-        "resetGrimmoryProgress": "Скинути прогрес у Grimmory",
-        "resetKOReaderProgress": "Скинути прогрес у KOReader",
-        "book": "Книга",
-        "loading": "Завантаження..."
-      },
-      "confirm": {
-        "deleteBookMessage": "Ви впевнені, що хочете видалити \"{{ title }}\"?\n\nЦе назавжди видалить файл книги з вашої файлової системи.\n\nЦю дію неможливо скасувати.",
-        "deleteBookHeader": "Підтвердження видалення",
-        "deleteFileMessage": "Ви впевнені, що хочете видалити додатковий файл \"{{ fileName }}\"?",
-        "deleteFileHeader": "Підтвердження видалення файлу",
-        "largeFileMessage": "Розмір цього файлу перевищує 25 МБ. Деякі поштові сервіси можуть відхиляти великі вкладення.\n\nВсе одно надіслати?",
-        "largeFileHeader": "Попередження про великий файл",
-        "sendAnyway": "Все одно надіслати"
-      },
       "toast": {
-        "quickSendSuccessDetail": "Книгу додано в чергу на відправку.",
-        "quickSendErrorDetail": "Під час надсилання книги сталася помилка.",
-        "deleteFileSuccessDetail": "Додатковий файл \"{{ fileName }}\" успішно видалено",
-        "deleteFileErrorDetail": "Не вдалося видалити додатковий файл: {{ error }}",
-        "readStatusUpdatedSummary": "Статус читання оновлено",
-        "readStatusUpdatedDetail": "Позначено як \"{{ label }}\"",
-        "readStatusFailedSummary": "Не вдалося оновити",
-        "readStatusFailedDetail": "Не вдалося оновити статус читання.",
-        "progressResetSummary": "Прогрес скинуто",
-        "progressResetGrimmoryDetail": "Прогрес читання у Grimmory скинуто.",
-        "progressResetKOReaderDetail": "Прогрес читання у KOReader скинуто.",
-        "progressResetFailedSummary": "Не вдалося",
-        "progressResetGrimmoryFailedDetail": "Не вдалося скинути прогрес у Grimmory.",
-        "progressResetKOReaderFailedDetail": "Не вдалося скинути прогрес у KOReader.",
         "coverRegenSuccessSummary": "Успішно",
-        "coverRegenSuccessDetail": "Розпочато регенерацію обкладинки",
-        "coverRegenFailedDetail": "Не вдалося регенерувати обкладинку",
-        "customCoverSuccessSummary": "Успішно",
-        "customCoverSuccessDetail": "Обкладинку успішно згенеровано",
-        "customCoverFailedDetail": "Не вдалося згенерувати обкладинку"
-      },
-      "alt": {
-        "cover": "Обкладинка {{ title }}",
-        "titleTooltip": "Назва: {{ title }}",
-        "seriesCollapsed": "Серію згорнуто: {{ count }} книг",
-        "viewSeriesInfo": "Переглянути інформацію про серію",
-        "viewDetails": "Переглянути деталі книги",
-        "readBook": "Читати книгу",
-        "playAudiobook": "Слухати аудіокнигу",
-        "bookMenu": "Меню дій із книгою",
-        "continueReading": "Продовжити читання",
-        "readStatusMenu": "Змінити статус читання"
+        "customCoverSuccessSummary": "Успішно"
       }
+    },
+    "row": {
+      "previous": "",
+      "next": ""
     },
     "menu": {
       "label": "",
-      "openInNewTab": "",
       "addToShelf": "",
       "markAs": "",
       "send": "",
       "quickSend": "Швидка відправка",
       "customSend": "Налаштована відправка",
       "download": "Завантажити",
-      "metadata": "Метадані",
       "editMetadata": "Редагувати метадані",
       "fetchMetadata": "",
       "fetchMetadataWithOptions": "",
@@ -2891,6 +2794,10 @@
       "grid": "Сітка",
       "table": "Таблиця"
     },
+    "cardDetail": {
+      "label": "",
+      "none": ""
+    },
     "notes": {
       "confirm": {
         "deleteMessage": "Ви впевнені, що хочете видалити нотатку \"{{ title }}\"?",
@@ -2930,82 +2837,7 @@
         "uploadFailedSummary": "Не вдалося завантажити",
         "uploadFailedDetail": "Під час завантаження файлу виникла помилка.",
         "fieldLockFailedSummary": "Не вдалося оновити блокування поля",
-        "fieldLockFailedDetail": "Не вдалося оновити блокування метаданих. Спробуйте ще раз.",
-        "filesAttachedSummary": "Файли додано",
-        "filesAttachedDetail": "{{ count }} файл(ів) книги успішно додано.",
-        "attachmentFailedSummary": "Помилка вкладення",
-        "attachmentFailedDetail": "Сталася помилка при прикріпленні файлів."
-      }
-    },
-    "menuService": {
-      "menu": {
-        "autoFetchMetadata": "Автозавантаження метаданих",
-        "customFetchMetadata": "Налаштовуване отримання метаданих",
-        "bulkMetadataEditor": "Масовий редактор метаданих",
-        "multiBookMetadataEditor": "Групове редагування метаданих",
-        "regenerateCovers": "Перегенерувати обкладинки",
-        "generateCustomCovers": "Згенерувати власні обкладинки",
-        "updateReadStatus": "Оновити статус читання",
-        "setAgeRating": "Встановити віковий рейтинг",
-        "clearAgeRating": "Очистити віковий рейтинг",
-        "setContentRating": "Встановити рейтинг контенту",
-        "clearContentRating": "Очистити рейтинг контенту",
-        "removeFromAllShelves": "Прибрати з усіх полиць",
-        "resetGrimmoryProgress": "Скинути прогрес у Grimmory",
-        "resetKOReaderProgress": "Скинути прогрес у KOReader"
-      },
-      "confirm": {
-        "readStatusMessage": "Ви впевнені, що хочете позначити {{ count }} кн. як \"{{ label }}\"?",
-        "readStatusHeader": "Підтвердити оновлення статусу читання",
-        "ageRatingMessage": "Ви впевнені, що хочете встановити віковий рейтинг \"{{ label}}\" для {{ count }} кн.?",
-        "ageRatingHeader": "Підтвердити оновлення вікового рейтингу",
-        "clearAgeRatingMessage": "Ви впевнені, що хочете очистити віковий рейтинг для {{ count }} кн.?",
-        "clearAgeRatingHeader": "Підтвердити очищення вікового рейтингу",
-        "contentRatingMessage": "Ви впевнені, що хочете встановити рейтинг контенту \"{{ label}}\" для {{ count }} кн.?",
-        "contentRatingHeader": "Підтвердити оновлення рейтингу контенту",
-        "clearContentRatingMessage": "Ви впевнені, що хочете очистити рейтинг контенту для {{ count }} кн.?",
-        "clearContentRatingHeader": "Підтвердити очищення рейтингу контенту",
-        "unshelveMessage": "Ви впевнені, що хочете вилучити {{ count }} кн. з УСІХ полиць?",
-        "unshelveHeader": "Підтвердити вилучення з полиць",
-        "resetGrimmoryMessage": "Ви впевнені, що хочете скинути прогрес читання Grimmory для {{ count }} кн.?",
-        "resetKOReaderMessage": "Ви впевнені, що хочете скинути прогрес читання KOReader для {{ count }} кн.?",
-        "resetHeader": "Підтвердити скидання"
-      },
-      "toast": {
-        "readStatusUpdatedSummary": "Статус читання оновлено",
-        "readStatusUpdatedDetail": "Позначено як \"{{ label }}\"",
-        "updateFailedSummary": "Не вдалося оновити",
-        "readStatusFailedDetail": "Не вдалося оновити статус читання.",
-        "ageRatingUpdatedSummary": "Віковий рейтинг оновлено",
-        "ageRatingUpdatedDetail": "Встановлено: \"{{ label }}\"",
-        "ageRatingFailedDetail": "Не вдалося оновити віковий рейтинг.",
-        "ageRatingClearedSummary": "Віковий рейтинг очищено",
-        "ageRatingClearedDetail": "Віковий рейтинг очищено.",
-        "clearAgeRatingFailedDetail": "Не вдалося очистити віковий рейтинг.",
-        "contentRatingUpdatedSummary": "Рейтинг контенту оновлено",
-        "contentRatingUpdatedDetail": "Встановлено: \"{{ label }}\"",
-        "contentRatingFailedDetail": "Не вдалося оновити рейтинг контенту.",
-        "contentRatingClearedSummary": "Рейтинг контенту очищено",
-        "contentRatingClearedDetail": "Рейтинг контенту очищено.",
-        "clearContentRatingFailedDetail": "Не вдалося очистити рейтинг контенту.",
-        "noBooksOnShelvesDetail": "Вибрані книги не розміщені на жодній полиці.",
-        "unshelveSuccessDetail": "Книги прибрано з усіх полиць",
-        "unshelveFailedDetail": "Не вдалося оновити книжкові полиці",
-        "progressResetSummary": "Прогрес скинуто",
-        "grimmoryProgressResetDetail": "Прогрес читання в Grimmory скинуто.",
-        "koreaderProgressResetDetail": "Прогрес читання в KOReader скинуто.",
-        "failedSummary": "Не вдалося",
-        "progressResetFailedDetail": "Не вдалося скинути прогрес."
-      },
-      "loading": {
-        "updatingReadStatus": "Оновлення статусу читання для {{ count }} кн...",
-        "settingAgeRating": "Встановлення вікового рейтингу для {{ count }} кн...",
-        "clearingAgeRating": "Очищення вікового рейтингу для {{ count }} кн...",
-        "settingContentRating": "Встановлення рейтингу контенту для {{ count }} кн...",
-        "clearingContentRating": "Очищення рейтингу контенту для {{ count }} кн...",
-        "removingFromShelves": "Вилучення {{ count }} кн. з полиць...",
-        "resettingGrimmoryProgress": "Скидання прогресу Grimmory для {{ count }} кн...",
-        "resettingKOReaderProgress": "Скидання прогресу KOReader для {{ count }} кн..."
+        "fieldLockFailedDetail": "Не вдалося оновити блокування метаданих. Спробуйте ще раз."
       }
     },
     "shelfMenuService": {
@@ -3091,9 +2923,9 @@
         "deleteFailedSummary": "Не вдалося видалити",
         "deleteFailedDetail": "Не вдалося видалити відгук.",
         "lockedSummary": "Відгуки заблоковано",
-        "lockedDetail": "Відгуки тепер захищено від змін і оновлень.",
+        "lockedDetail": "",
         "unlockedSummary": "Відгуки розблоковано",
-        "unlockedDetail": "Відгуки тепер можна змінювати й оновлювати.",
+        "unlockedDetail": "",
         "lockFailedSummary": "Не вдалося змінити блокування",
         "lockFailedDetail": "Не вдалося змінити статус блокування відгуків."
       },
@@ -3268,7 +3100,13 @@
         "1000plus": "1000+ сторінок"
       },
       "ageRating": {
-        "allAges": "Для всіх вікових категорій"
+        "allAges": "Для всіх вікових категорій",
+        "6plus": "",
+        "10plus": "",
+        "13plus": "",
+        "16plus": "",
+        "18plus": "",
+        "21plus": ""
       },
       "contentRating": {
         "everyone": "Для всіх",
@@ -3361,9 +3199,6 @@
         "failedDetail": "Під час оновлення статусів блокування полів сталася помилка."
       }
     },
-    "sorting": {
-      "saveAsDefault": "Зберегти як значення за замовчуванням"
-    },
     "fileAttacher": {
       "title": "Прикріпити файл до іншої книги",
       "titleBulk": "Прикріпити файли до іншої книги",
@@ -3374,9 +3209,9 @@
       "unknownTitle": "Невідома назва",
       "selectTargetBook": "Виберіть цільову книгу",
       "searchPlaceholder": "Пошук книги в тій самій бібліотеці...",
-      "moveFilesLabel": "Перемістити файли до каталогу цільової книги",
-      "warningMove": "Файл джерела буде переміщено до каталогу цільової книги та перейменовано відповідно.",
-      "warningMoveBulk": "Файли джерел буде переміщено до каталогу цільової книги та перейменовано відповідно.",
+      "moveFilesLabel": "",
+      "warningMove": "",
+      "warningMoveBulk": "",
       "warningNoMove": "Файл джерела залишиться у початковому місці на диску.",
       "warningNoMoveBulk": "Файли джерел залишаться у початкових місцях на диску.",
       "warningDelete": "Запис про книгу-джерело буде видалено (файли збережуться в цільовій книзі).",
@@ -3389,7 +3224,6 @@
     },
     "searcher": {
       "placeholder": "Назва, автор, серія, жанр або ISBN...",
-      "clearSearch": "Очистити пошук",
       "bookCoverAlt": "Обкладинка книги",
       "byPrefix": "від",
       "noResults": "Нічого не знайдено",
@@ -3436,7 +3270,6 @@
       "showMore": "Показати більше",
       "noBooksFound": "Для цієї серії книги не знайдено.",
       "booksInSeries": "Книги в серії",
-      "selected": "вибрано",
       "loadingSeriesDetails": "Завантаження деталей серії...",
       "completionOwned": "Ви маєте {{ owned }} з {{ total }} книг",
       "missingBooks": "Відсутні: #{{ numbers }}",
@@ -3456,27 +3289,6 @@
         "formats": "Формати",
         "totalAudioDuration": "Тривалість аудіо",
         "owned": "У наявності"
-      },
-      "status": {
-        "unread": "НЕ ПРОЧИТАНО",
-        "reading": "ЧИТАЮ",
-        "reReading": "ПЕРЕЧИТУЮ",
-        "read": "ПРОЧИТАНО",
-        "partiallyRead": "ЧАСТКОВО ПРОЧИТАНО",
-        "paused": "ПАУЗА",
-        "abandoned": "ПОКИНУТО",
-        "wontRead": "НЕ ЧИТАТИМУ",
-        "unset": "НЕ ВСТАНОВЛЕНО"
-      },
-      "tooltip": {
-        "metadataActions": "Дії з метаданими",
-        "assignToShelf": "Додати на полицю",
-        "lockUnlockMetadata": "Заблокувати/Розблокувати метадані",
-        "organizeFiles": "Організувати файли",
-        "moreActions": "Додаткові дії",
-        "selectAll": "Вибрати всі книги",
-        "deselectAll": "Зняти виділення з усіх книг",
-        "deleteSelected": "Видалити вибрані книги"
       }
     },
     "duplicateMerger": {
@@ -3501,11 +3313,12 @@
       "merge": "Об'єднати",
       "deleteSelected": "Видалити ({{ count }})",
       "dismiss": "Закрити",
-      "target": "Ціль",
+      "target": "",
       "sameFormatWarning": "Однаковий формат",
-      "helpText": "Кожна група містить книги, які, ймовірно, є дублікатами. Виберіть цільову книгу (ту, що потрібно залишити), а потім натисніть \"Об'єднати\", щоб об'єднати файли. Щоб видалити окремі дублікати, позначте потрібні та натисніть \"Видалити\".",
+      "helpText": "",
       "groupLabel": "Група {{ index }}",
       "fileCount": "{{ count }} файлів",
+      "currentPath": "",
       "reason": {
         "ISBN": "Збіг ISBN",
         "EXTERNAL_ID": "Збіг зовнішнього ID",
@@ -3520,8 +3333,6 @@
       "toast": {
         "scanFailedSummary": "Сканування не вдалося",
         "scanFailedDetail": "Не вдалося виконати сканування дублікатів.",
-        "mergeSuccessSummary": "Об'єднання завершено",
-        "mergeSuccessDetail": "Успішно об'єднано {{ count }} груп.",
         "mergeFailedSummary": "Не вдалося об'єднати",
         "mergeFailedDetail": "Не вдалося об'єднати цю групу.",
         "mergePartialDetail": "{{ success }} об'єднано, {{ failed }} не вдалося."
@@ -3530,6 +3341,7 @@
     "fields": {
       "random": "Випадково",
       "title": "Назва",
+      "subtitle": "",
       "author": "Автор",
       "authorSurname": "Автор (Прізвище)",
       "genre": "Жанр",
@@ -3572,7 +3384,63 @@
       "comicCreator": "Творець коміксу",
       "lubimyczytacRating": "",
       "audibleReviewCount": "Кількість відгуків Audible",
-      "audibleRating": ""
+      "audibleRating": "",
+      "applebooksRating": "",
+      "applebooksReviewCount": "",
+      "openlibraryId": "",
+      "asin": "",
+      "goodreadsId": "",
+      "googleId": "",
+      "hardcoverId": "",
+      "hardcoverBookId": "",
+      "comicvineId": "",
+      "doubanId": "",
+      "doubanRating": "",
+      "doubanReviewCount": "",
+      "lubimyczytacId": "",
+      "ranobedbId": "",
+      "audibleId": "",
+      "applebooksId": "",
+      "seriesTotal": "",
+      "isbn10": "",
+      "isbn13": "",
+      "description": "",
+      "abridged": "",
+      "cover": "",
+      "audiobookCover": "",
+      "reviews": "",
+      "comicIssueNumber": "",
+      "comicVolume": "",
+      "comicVolumeNumber": "",
+      "comicStoryArc": "",
+      "comicStoryArcNumber": "",
+      "comicAlternateSeries": "",
+      "comicAlternateIssue": "",
+      "comicImprint": "",
+      "comicFormat": "",
+      "comicReadingDirection": "",
+      "comicWebLink": "",
+      "comicBlackAndWhite": "",
+      "comicManga": "",
+      "comicPenciller": "",
+      "comicInker": "",
+      "comicColorist": "",
+      "comicLetterer": "",
+      "comicCoverArtist": "",
+      "comicEditor": "",
+      "comicNotes": ""
+    },
+    "fieldGroups": {
+      "core": "",
+      "series": "",
+      "publishing": "",
+      "categorization": "",
+      "audiobook": "",
+      "comicDetails": "",
+      "comicCreators": "",
+      "comicUniverse": "",
+      "providers": "",
+      "reviews": ""
     }
   },
   "readerAudiobook": {
@@ -4063,420 +3931,193 @@
       "saveFailed": ""
     }
   },
-  "statsLibrary": {
-    "main": {
-      "title": "Статистика бібліотеки",
-      "selectLibrary": "Виберіть бібліотеку",
-      "totalBooks": "Усього книг",
-      "books": "Книги",
-      "totalAuthors": "Усього авторів",
-      "authors": "Автори",
-      "totalSeries": "Усього серій",
-      "series": "Серії",
-      "totalPublishers": "Усього видавців",
-      "publishers": "Видавці",
-      "totalSize": "Загальний розмір",
-      "librarySize": "Розмір бібліотеки",
-      "loading": "Завантаження статистики...",
-      "noData": "Дані відсутні.",
-      "noDataHint": "Переконайтеся, що ваша бібліотека містить книги з метаданими.",
-      "dragToReorder": "Перетягніть для зміни порядку"
+  "stats": {
+    "card": {
+      "loading": "",
+      "noData": "Дані відсутні",
+      "loadError": ""
     },
+    "sizeKey": "",
+    "heatmapLess": "",
+    "heatmapMore": "",
     "config": {
       "title": "Налаштування графіків",
-      "close": "Закрити",
-      "enableAll": "Увімкнути все",
-      "disableAll": "Вимкнути все",
       "resetOrder": "Скинути порядок",
-      "smallCharts": "Малі графіки",
-      "largeCharts": "Великі графіки",
-      "xlargeCharts": "Дуже великі графіки"
+      "addChart": "",
+      "moveChartEarlier": "",
+      "moveChartLater": "",
+      "removeChart": "",
+      "chartMoved": "",
+      "done": ""
     },
-    "chartNames": {
-      "bookFormats": "Формати книг",
-      "languages": "Мови",
-      "metadataScore": "Оцінка метаданих",
-      "pageCount": "Кількість сторінок",
-      "publicationTimeline": "Хронологія публікацій",
-      "readingJourney": "Шлях читання",
-      "topItems": "Топ-позиції (автори/категорії тощо)",
-      "authorUniverse": "Всесвіт авторів",
-      "publicationTrend": "Тренд публікацій"
-    },
-    "bookFormats": {
-      "title": "Формати книг",
-      "description": "Розподіл типів файлів у вашій бібліотеці",
-      "noData": "Немає доступних книг.",
-      "tooltipLabel": "{{ label }}: {{ value }} книг ({{ percentage }}%)"
-    },
-    "language": {
-      "title": "Мови",
-      "description": "Мови, представлені у вашій колекції",
-      "noData": "Дані про мову відсутні.",
-      "tooltipLabel": "{{ label }}: {{ value }} книг ({{ percentage }}%)"
-    },
-    "metadataScore": {
-      "title": "Оцінка метаданих",
-      "description": "Якість метаданих книг у вашій бібліотеці",
-      "noData": "Дані про оцінку метаданих відсутні.",
-      "tooltipLabel": "{{ value }} книг ({{ percentage }}%)",
-      "excellent": "Відмінно (90-100%)",
-      "good": "Добре (70-89%)",
-      "fair": "Задовільно (50-69%)",
-      "poor": "Погано (25-49%)",
-      "veryPoor": "Дуже погано (0-24%)"
-    },
-    "pageCount": {
-      "title": "Розподіл кількості сторінок",
-      "description": "Розподіл довжини книг у вашій бібліотеці",
-      "noData": "Дані про кількість сторінок відсутні.",
-      "tooltipTitle": "{{ label }} сторінок",
-      "tooltipLabel": "{{ value }} книга",
-      "tooltipLabelPlural": "{{ value }} книг",
-      "axisPageCount": "Кількість сторінок",
-      "axisBooks": "Книги"
-    },
-    "publicationTimeline": {
-      "title": "Хронологія публікацій",
-      "description": "Коли ваші книги були вперше опубліковані?",
-      "booksWithDates": "{{ count }} книг із датами",
-      "noData": "Дані про дати публікації відсутні.",
-      "tooltipBook": "{{ value }} книга",
-      "tooltipBooks": "{{ value }} книг",
-      "axisNumberOfBooks": "Кількість книг",
-      "insightOldest": "Найстаріша",
-      "insightAverageYear": "Середній рік",
-      "insightMedian": "Медіана: {{ year }}",
-      "insightNewest": "Найновіша",
-      "insightTimeSpan": "Часовий діапазон",
-      "insightYearsOfLiterature": "років літератури",
-      "insightPeakDecade": "Пікове десятиліття",
-      "insightPeakDecadeBooks": "{{ count }} книг",
-      "insightGoldenEra": "Золота ера",
-      "insightGoldenEraRange": "{{ count }} книг",
-      "insightMostCommonYear": "Найпоширеніший рік",
-      "insightMostCommonYearBooks": "{{ count }} книг",
-      "insightRarityScore": "Оцінка рідкісності",
-      "insightRarePicks": "рідкісних знахідок"
-    },
-    "publicationTrend": {
-      "title": "Тренд публікацій",
-      "description": "Книги за роком публікації, що показують тренди колекції",
-      "noData": "Дані про дати публікації відсутні.",
-      "tooltipTitle": "Рік {{ year }}",
-      "tooltipBook": "{{ value }} опублікована книга",
-      "tooltipBooks": "{{ value }} опублікованих книг",
-      "axisPublicationYear": "Рік публікації",
-      "axisBooks": "Книги",
-      "insightPeakYear": "Піковий рік",
-      "insightPeakYearBooks": "{{ count }} книг",
-      "insightLast10Years": "Останні 10 років",
-      "insightLast10YearsBooks": "{{ count }} книг",
-      "insightAvgPerYear": "Середнє за рік",
-      "insightBooksPerYear": "книг/рік",
-      "insightBest5YearSpan": "Найкращий 5-річний період",
-      "insightMostBooksPublished": "найбільше опублікованих книг",
-      "insightTimeSpan": "Часовий діапазон",
-      "insightYearsCovered": "охоплених років",
-      "insightCentury21": "XXI століття",
-      "insightCentury21Books": "{{ count }} книг",
-      "insightClassics": "Класика",
-      "insightClassicsPre1970": "{{ count }} до 1970",
-      "insightUniqueYears": "Унікальні роки"
-    },
-    "readingJourney": {
-      "title": "Шлях читання",
-      "description": "Книги, додані та завершені з часом: різниця між ними є вашим беклогом",
-      "noData": "Дані про шлях читання відсутні.",
-      "noDataHint": "Щоб з'явитися тут, книги повинні мати дати addedOn або dateFinished.",
-      "axisMonth": "Місяць",
-      "axisCumulativeBooks": "Накопичена кількість книг",
-      "legendBooksAdded": "Книги додано",
-      "legendBooksFinished": "Книги завершено",
-      "tooltipBacklog": "Беклог: {{ count }} книг",
-      "insightCurrentBacklog": "Поточний беклог",
-      "insightBacklogPercent": "{{ percent }}% непрочитаного",
-      "insightAvgTimeToFinish": "Сер. час до завершення",
-      "insightDaysAfterAdding": "днів після додавання",
-      "insightBestReadingMonth": "Найкращий місяць читання",
-      "insightPeakAcquisition": "Пік поповнення",
-      "insightFinishRate": "Рівень завершення",
-      "insightBooksPerMonthAvg": "книг/місяць у середньому",
-      "insightLongestStreak": "Найдовша серія",
-      "insightConsecutiveMonths": "місяців поспіль",
-      "insightLast3Months": "Останні 3 місяці",
-      "insightRecentlyFinished": "нещодавно завершено",
-      "insightCompletion": "Завершення",
-      "insightBooksFinished": "книг завершено",
-      "recentActivityBooks": "{{ count }} книг",
-      "recentActivityNone": "Немає активності"
-    },
-    "topItems": {
-      "titlePrefix": "Топ 15",
-      "descriptionPrefix": "Найбільш представлені",
-      "descriptionSuffix": "у вашій бібліотеці",
-      "shown": "показано",
-      "noDataPrefix": "Немає даних про",
-      "noDataSuffix": ".",
-      "noDataHintPrefix": "Переконайтеся, що ваші книги мають метадані",
-      "noDataHintSuffix": ".",
-      "axisNumberOfBooks": "Кількість книг",
+    "filter": {
+      "allYears": "Усі роки",
+      "selectYear": "Виберіть рік",
+      "allMonths": "Усі місяці",
+      "selectMonth": "Виберіть місяць",
+      "allDays": "",
+      "selectDay": "",
+      "week": "Тиждень {{ number }}",
+      "previousWeek": "Попередній тиждень",
+      "nextWeek": "Наступний тиждень",
+      "kindSelectorLabel": "",
+      "measureSelectorLabel": "",
       "dataTypes": {
         "authors": "Автори",
-        "categories": "Категорії",
+        "genres": "",
         "series": "Серії",
         "publishers": "Видавці",
         "tags": "Теги",
         "moods": "Настрої"
       },
-      "readStatus": {
-        "read": "Прочитано",
-        "reading": "Читається",
-        "reReading": "Перечитується",
-        "unread": "Непрочитано",
-        "partiallyRead": "Частково прочитано",
-        "paused": "На паузі",
-        "wontRead": "Не читатиму",
-        "abandoned": "Покинуто",
-        "notSet": "Не задано"
-      },
-      "insightTop": "Топ {{ type }}",
-      "insightTopValue": "{{ name }} ({{ count }} книг)",
-      "insightMostCompleted": "Найбільш завершене",
-      "insightMostCompletedValue": "{{ name }} ({{ percent }}% прочитано)",
-      "insightTop5Coverage": "Покриття топ-5",
-      "insightTop5CoverageValue": "{{ percent }}% бібліотеки",
-      "insightAvgPer": "Сер. на {{ type }}",
-      "insightAvgPerValue": "{{ avg }} книг",
-      "tooltipBooks": "{{ status }}: {{ value }} книг",
-      "tooltipBook": "{{ status }}: {{ value }} книга"
+      "measures": {
+        "books": "",
+        "read": "",
+        "rating": ""
+      }
+    }
+  },
+  "statsLibrary": {
+    "main": {
+      "title": "Статистика бібліотеки",
+      "selectLibrary": "Виберіть бібліотеку",
+      "books": "Книги"
     },
-    "authorUniverse": {
-      "title": "Всесвіт авторів",
-      "description": "Досліджуйте своїх авторів за кількістю книг, рейтингами та прогресом читання",
-      "authorsBadge": "{{ count }} авторів",
-      "legendNote": "Розмір бульбашки = загальна кількість сторінок • Позиція = книги vs рейтинг • Колір = % завершення",
-      "noData": "Дані про авторів відсутні. Для відображення в автора має бути щонайменше 2 книги.",
-      "axisBooks": "Книг у бібліотеці",
-      "axisRating": "Середній рейтинг",
-      "legend75to100": "75-100% прочитано",
-      "legend50to74": "50-74% прочитано",
-      "legend25to49": "25-49% прочитано",
-      "legend1to24": "1-24% прочитано",
-      "legendUnread": "Непрочитано",
-      "tooltipBooks": "Книги: {{ count }}",
-      "tooltipTotalPages": "Усього сторінок: {{ count }}",
-      "tooltipAvgRating": "Сер. рейтинг: {{ rating }}",
-      "tooltipNoRatings": "Немає оцінок",
-      "tooltipRead": "Прочитано: {{ read }}/{{ total }} ({{ percent }}%)",
-      "tooltipGenres": "Жанри: {{ genres }}",
-      "insightMostCollected": "Найбільше зібрано: {{ name }} з {{ count }} книгами",
-      "insightHighestRated": "Найвищий рейтинг: {{ name }} ({{ rating }})",
-      "insightMostPages": "Найбільше сторінок: {{ name }} ({{ count }} сторінок)",
-      "insightMostRead": "Найбільше прочитано: {{ name }} ({{ percent }}% завершено)",
-      "insightHiddenGem": "Прихована перлина: {{ name }} ({{ rating }} на основі {{ count }} книг)",
-      "insightBiggestBacklog": "Найбільший беклог: {{ name }} ({{ count }} непрочитаних книг)",
-      "insightTop3Concentration": "Концентрація топ-3: {{ percent }}% вашої колекції",
-      "insightLongestReads": "Найдовші читання: {{ name }} (у середньому {{ pages }} стор./книгу)",
-      "insightMostVersatile": "Найрізноманітніший: {{ name }} ({{ count }} жанрів)",
-      "insightUntouchedAuthor": "Недоторканий автор: {{ name }} ({{ count }} непрочитаних книг)",
-      "insightOverallProgress": "Загальний прогрес: {{ percent }}% сторінок прочитано в усіх авторів"
+    "chartNames": {
+      "bookFormats": "Формати книг",
+      "languages": "Мови",
+      "metadataScore": "Оцінка метаданих",
+      "pageCount": "",
+      "publicationTimeline": "Хронологія публікацій",
+      "topItems": ""
+    },
+    "bookFormats": {
+      "title": "Формати книг",
+      "unknown": ""
+    },
+    "languages": {
+      "title": "Мови",
+      "other": "",
+      "unknown": ""
+    },
+    "metadataScore": {
+      "title": "Оцінка метаданих",
+      "excellent": "Відмінно (90–100%)",
+      "good": "Добре (70–89%)",
+      "fair": "Задовільно (50–69%)",
+      "poor": "Погано (25–49%)",
+      "veryPoor": "Дуже погано (0–24%)",
+      "averageLabel": ""
+    },
+    "pageCount": {
+      "title": "",
+      "tooltipTitle": "{{ label }} сторінок",
+      "axisPageCount": "Кількість сторінок",
+      "axisBooks": "Книги"
+    },
+    "publicationTimeline": {
+      "title": "Хронологія публікацій",
+      "chartLabel": "",
+      "axisNumberOfBooks": "Кількість книг",
+      "insightOldest": "Найстаріша",
+      "insightNewest": "Найновіша",
+      "insightMostBooks": "",
+      "booksCount": "{{ count }} книг",
+      "bookCount": "",
+      "insightNoYear": "",
+      "insightNoYearDetail": "",
+      "decadeLabel": "",
+      "decadePre1900": "",
+      "axisDecade": ""
+    },
+    "topItems": {
+      "axisNumberOfBooks": "Кількість книг",
+      "axisAverageRating": "",
+      "averageRating": "",
+      "readStatus": {
+        "other": ""
+      },
+      "title": "",
+      "chartLabels": {
+        "books": "",
+        "read": "",
+        "rating": ""
+      }
     },
     "libraryFilter": {
-      "allLibraries": "Усі бібліотеки",
-      "libraryFallback": "Бібліотека {{ id }}"
+      "allLibraries": "Усі бібліотеки"
     }
   },
   "statsUser": {
     "main": {
       "title": "Статистика читання {{ name }}",
-      "titleBarTitle": "Статистика читання",
-      "customizeLayout": "Налаштувати макет",
-      "chartConfig": "Налаштування графіків",
-      "resetLayout": "Скинути макет",
-      "hideAll": "Приховати все",
-      "showAll": "Показати все",
-      "close": "Закрити"
+      "titleBarTitle": "Статистика читання"
     },
     "chartNames": {
-      "heatmap": "Теплова карта сеансів читання",
+      "sessionActivity": "",
       "favoriteDays": "Улюблені дні читання",
-      "peakHours": "Пікові години читання",
-      "timeline": "Хронологія сеансів читання",
-      "readingHeatmap": "Теплова карта активності читання",
-      "personalRating": "Розподіл особистих оцінок",
-      "readingProgress": "Розподіл прогресу читання",
-      "readStatus": "Розподіл статусів читання",
-      "genreStats": "Статистика за жанрами",
-      "completionTimeline": "Хронологія завершення",
+      "sessionTimeline": "Хронологія сеансів читання",
+      "booksFinished": "",
+      "personalRating": "",
+      "readStatus": "",
+      "readingByGenre": "",
       "readingClock": "Годинник читання",
-      "pageTurner": "Оцінка захопливості",
-      "completionRace": "Гонка завершення читання",
-      "readingSurvival": "Крива виживання читання",
-      "bookLength": "Оптимальна довжина книги",
-      "ratingTaste": "Порівняння смаку оцінювання",
-      "seriesProgress": "Трекер прогресу серій",
-      "readingDna": "Профіль Reading DNA",
-      "readingHabits": "Аналіз звичок читання",
+      "daysToFinish": "",
+      "readingDropOff": "",
+      "ratingsByLength": "",
+      "ratingComparison": "",
+      "seriesProgress": "",
+      "readingDna": "",
+      "readingHabits": "",
       "bookFlow": "Потік книг",
-      "readingDebt": "Водоспад читацького боргу",
-      "publicationEra": "Епоха публікації vs рейтинг",
-      "sessionArchetypes": "Архетипи сеансів"
+      "ratingsByDecade": "",
+      "booksAddedVsFinished": ""
     },
-    "sessionHeatmap": {
+    "sessionActivity": {
       "title": "Активність сеансів читання",
-      "tooltip": "Щоденна теплова карта ваших сеансів читання за вибраний рік. Темніші клітинки означають більше сеансів цього дня. Статистика серій відстежує послідовні дні читання за весь час. Досягнення відкриваються, коли ви досягаєте порогів за серіями або загальною кількістю днів.",
-      "description": "Щоденний огляд ваших сеансів читання протягом року",
-      "previousYear": "Попередній рік",
-      "nextYear": "Наступний рік",
       "currentStreak": "Поточна серія",
       "longestStreak": "Найдовша серія",
-      "totalDays": "Усього днів",
-      "consistency": "Послідовність",
+      "totalDays": "",
       "readingSessions": "Сеанси читання",
-      "readingSession": "{{ count }} сеанс читання",
-      "readingSessions_plural": "{{ count }} сеансів читання",
-      "milestone7DayStreak": "7-денна серія",
-      "milestone30DayStreak": "30-денна серія",
-      "milestone100ReadingDays": "100 днів читання",
-      "milestone365ReadingDays": "365 днів читання",
-      "milestoneYearOfReading": "Рік читання"
+      "dayCount": "",
+      "daysCount": ""
     },
     "sessionTimeline": {
       "title": "Хронологія сеансів читання",
-      "tooltip": "Показує ваші сеанси читання, розкладені по кожному дню тижня. Кожен блок представляє сеанс, розміром пропорційний тривалості. Наведіть курсор, щоб побачити назву книги, кількість прочитаних сторінок і витрачений час. Використовуйте навігацію по тижнях, щоб переглядати історію читання тиждень за тижнем.",
-      "description": "Щотижневий огляд ваших сеансів читання та патернів",
-      "previousWeek": "Попередній тиждень",
-      "nextWeek": "Наступний тиждень",
-      "week": "Тиждень {{ number }}",
-      "selectYear": "Виберіть рік",
-      "selectWeek": "Виберіть тиждень",
       "readingSession": "Сеанс читання",
-      "tooltipTime": "Час:",
-      "tooltipDuration": "Тривалість:",
-      "tooltipFormat": "Формат:",
-      "unknown": "Невідомо"
+      "tooltipTime": "Час",
+      "tooltipDuration": "Тривалість",
+      "tooltipFormat": "Формат",
+      "truncated": ""
     },
-    "genreStats": {
+    "readingByGenre": {
       "title": "Читання за жанрами",
-      "tooltip": "Ранжує ваші найпопулярніші жанри за загальним часом читання. Кожна смуга показує, скільки годин ви витратили на читання книг у цьому жанрі, щоб ви бачили, куди йде більша частина вашого читацького часу.",
-      "description": "Топ жанрів за загальним часом читання",
       "axisGenres": "Жанри",
-      "axisTimeRead": "Час читання",
       "readingTime": "Час читання",
-      "day": "день",
-      "days": "дні",
-      "hr": "год",
-      "hrs": "год",
-      "min": "хв",
-      "sec": "с"
-    },
-    "completionTimeline": {
-      "title": "Прогрес читання",
-      "description": "Щомісячна статистика завершення книг",
-      "previousYear": "Попередній рік",
-      "nextYear": "Наступний рік",
-      "axisMonth": "Місяць",
-      "axisNumberOfBooks": "Кількість книг",
-      "completed": "Завершено",
-      "activeReading": "Активне читання",
-      "paused": "На паузі",
-      "discontinued": "Припинено",
-      "tooltipBook": "{{ label }}: {{ value }} книга",
-      "tooltipBooks": "{{ label }}: {{ value }} книг"
+      "pageInfo": ""
     },
     "favoriteDays": {
       "title": "Улюблені дні читання",
-      "tooltip": "Стовпчики показують, скільки сеансів читання та загального часу читання ви зафіксували в кожен день тижня. Фільтруйте за роком і місяцем, щоб знаходити сезонні патерни. Це допомагає виявити ваші найпродуктивніші дні для читання.",
-      "description": "Сеанси читання та тривалість за днями тижня",
-      "selectYear": "Виберіть рік",
-      "selectMonth": "Виберіть місяць",
-      "allYears": "Усі роки",
-      "allMonths": "Усі місяці",
-      "january": "Січень",
-      "february": "Лютий",
-      "march": "Березень",
-      "april": "Квітень",
-      "may": "Травень",
-      "june": "Червень",
-      "july": "Липень",
-      "august": "Серпень",
-      "september": "Вересень",
-      "october": "Жовтень",
-      "november": "Листопад",
-      "december": "Грудень",
+      "chartLabel": "",
+      "allTime": "",
       "axisDayOfWeek": "День тижня",
-      "axisNumberOfSessions": "Кількість сеансів",
-      "axisDurationHours": "Тривалість (години)",
-      "sessions": "Сеанси",
-      "durationHours": "Тривалість (години)",
-      "tooltipSessions": "{{ label }}: {{ value }} сеанс",
-      "tooltipSessionsPlural": "{{ label }}: {{ value }} сеансів"
-    },
-    "peakHours": {
-      "title": "Пікові години читання",
-      "tooltip": "Показує кількість сеансів читання та загальний час читання для кожної години дня (з 00:00 до 23:00). Фільтруйте за роком і місяцем, щоб побачити, як змінюються ваші звички з часом. Пікова година показує, коли ви читаєте найбільше.",
-      "description": "Активність читання за годинами доби",
-      "selectYear": "Виберіть рік",
-      "selectMonth": "Виберіть місяць",
-      "allYears": "Усі роки",
-      "allMonths": "Усі місяці",
-      "january": "Січень",
-      "february": "Лютий",
-      "march": "Березень",
-      "april": "Квітень",
-      "may": "Травень",
-      "june": "Червень",
-      "july": "Липень",
-      "august": "Серпень",
-      "september": "Вересень",
-      "october": "Жовтень",
-      "november": "Листопад",
-      "december": "Грудень",
-      "axisHourOfDay": "Година дня",
-      "axisNumberOfSessions": "Кількість сеансів",
-      "axisAvgDuration": "Сер. тривалість (хв)",
-      "sessions": "Сеанси",
-      "avgDurationMin": "Сер. тривалість (хв)",
-      "tooltipSessions": "{{ label }}: {{ value }} сеанс",
-      "tooltipSessionsPlural": "{{ label }}: {{ value }} сеансів",
-      "tooltipMin": "{{ label }}: {{ value }} хв"
+      "averagePerDay": "",
+      "daysCounted": ""
     },
     "personalRating": {
-      "title": "Розподіл особистих оцінок",
-      "tooltip": "Показує, скільки книг ви оцінили кожною оцінкою від 1 до 10. Допомагає зрозуміти, чи ви схильні оцінювати щедро, суворо або концентруватися навколо певної оцінки. Враховуються лише книги з особистою оцінкою.",
-      "description": "Книги за вашою оцінкою (1-10)",
+      "title": "",
+      "chartLabel": "",
       "axisPersonalRating": "Особиста оцінка",
       "axisNumberOfBooks": "Кількість книг",
-      "booksByPersonalRating": "Книги за особистою оцінкою",
-      "tooltipTitle": "Особиста оцінка: {{ label }}",
-      "tooltipBook": "{{ value }} книга",
-      "tooltipBooks": "{{ value }} книг"
+      "tooltipTitle": "Особиста оцінка: {{ label }}"
     },
     "readStatus": {
-      "title": "Розподіл статусів читання",
-      "tooltip": "Показує розподіл усієї вашої бібліотеки за статусом читання: прочитано, читається, частково прочитано, на паузі, покинуто, не читатиму та непрочитано. Дає швидкий огляд того, наскільки ви просунулися у своїй колекції.",
-      "description": "Книги за їхнім статусом читання",
-      "unread": "Непрочитано",
-      "currentlyReading": "Зараз читається",
-      "reReading": "Перечитується",
-      "read": "Прочитано",
-      "partiallyRead": "Частково прочитано",
-      "paused": "На паузі",
-      "wontRead": "Не читатиму",
-      "abandoned": "Покинуто",
-      "noStatus": "Без статусу",
-      "tooltipLabel": "{{ label }}: {{ value }} книг ({{ percentage }}%)"
+      "title": ""
     },
     "readingDna": {
-      "title": "Профіль Reading DNA",
-      "tooltip": "Радарна діаграма, що описує вашу читацьку особистість за 8 вимірами. Оцінки обчислюються на основі жанрів, рейтингів, кількості сторінок, дат публікації та прогресу читання у вашій бібліотеці. Для точності кожна риса використовує неперекривні критерії.",
-      "description": "Ваша унікальна читацька особистість у 8 вимірах",
-      "personalityTraits": "Ваші риси читацької особистості",
-      "readingDnaProfile": "Профіль Reading DNA",
+      "title": "",
       "tooltipPersonality": "Риса {{ label }}",
-      "tooltipScore": "Оцінка: {{ score }}/100",
-      "tooltipDefaultDescription": "Ваша риса читацької особистості",
+      "tooltipScore": "",
       "traits": {
         "adventurous": "Схильний до пригод",
         "perfectionist": "Перфекціоніст",
@@ -4531,14 +4172,9 @@
       }
     },
     "readingHabits": {
-      "title": "Аналіз звичок читання",
-      "tooltip": "Радарна діаграма, що аналізує вашу читацьку поведінку за 8 вимірами. Послідовність вимірює регулярність завершення книг у часі. Схильність доводити до кінця відстежує співвідношення завершення та покидання. Методичність перевіряє, чи ви читаєте серії по порядку. Оцінки виводяться з вашої активності, дат і даних прогресу.",
-      "description": "Ваші поведінкові читацькі патерни у 8 вимірах",
-      "habitPatterns": "Ваші читацькі патерни",
-      "readingHabitsProfile": "Профіль читацьких звичок",
+      "title": "",
       "tooltipHabit": "Звичка {{ label }}",
-      "tooltipScore": "Оцінка: {{ score }}/100",
-      "tooltipDefaultDescription": "Ваш патерн читацьких звичок",
+      "tooltipScore": "",
       "habits": {
         "consistency": "Послідовність",
         "multitasking": "Багатозадачність",
@@ -4586,73 +4222,69 @@
           "high": "Ви системно проходите серії, авторів і жанри"
         },
         "momentum": {
-          "low": "Останнім часом ваша читацька активність була невисокою",
-          "mid": "У вас стабільний темп читання",
-          "high": "Зараз у вас сильна активна серія читання"
+          "low": "",
+          "mid": "",
+          "high": ""
         }
       }
     },
-    "readingHeatmap": {
-      "title": "Теплова карта активності читання",
-      "tooltip": "10-річна сітка, що показує, скільки книг було додано до вашої бібліотеки щомісяця. Темніші клітинки означають більше книг. Допомагає візуалізувати довгострокові тренди поповнення колекції та сезонні сплески читання.",
-      "description": "Щомісячна читацька активність за останні 10 років",
-      "booksRead": "Книги прочитано",
-      "tooltipBook": "{{ value }} прочитана книга",
-      "tooltipBooks": "{{ value }} прочитаних книг"
+    "booksFinished": {
+      "title": "",
+      "chartLabel": "",
+      "booksFinished": "",
+      "pagesFinished": "",
+      "thisYear": "",
+      "thisYearDetail": "",
+      "bestMonth": "",
+      "bookCount": "",
+      "booksCount": ""
     },
-    "readingProgress": {
-      "title": "Розподіл прогресу читання",
-      "tooltip": "Показує, скільки книг потрапляє до кожного діапазону прогресу: не розпочато (0%), щойно розпочато (1-25%), пройдено половину (26-50%), майже завершено (51-75%), майже дочитано (76-99%) і завершено (100%). Прогрес базується на найдальшій досягнутій точці серед усіх сеансів читання.",
-      "description": "Книги за статусом завершеності читання",
-      "booksByProgress": "Книги за прогресом",
-      "notStarted": "Не розпочато",
-      "justStarted": "Щойно розпочато",
-      "gettingIntoIt": "Втягуюсь",
-      "halfwayThrough": "Пройдено половину",
-      "almostFinished": "Майже завершено",
-      "completed": "Завершено",
-      "tooltipLabel": "{{ value }} книг{{ plural }} ({{ description }}) - {{ percentage }}%"
+    "booksAddedVsFinished": {
+      "title": "",
+      "chartLabel": "",
+      "markerYearAgo": "",
+      "axisMonth": "Місяць",
+      "axisCumulativeBooks": "Накопичена кількість книг",
+      "legendBooksAdded": "Книги додано",
+      "legendBooksFinished": "Книги завершено",
+      "insightCurrentBacklog": "Поточний беклог",
+      "legendBacklog": "Беклог",
+      "insightLastTwelveMonths": "",
+      "insightLastTwelveMonthsDetail": "",
+      "insightMostAdded": ""
     },
-    "ratingTaste": {
-      "title": "Порівняння смаку оцінювання",
-      "tooltip": "Кожна точка — це книга, розміщена за зовнішнім рейтингом (вісь X, напр. Goodreads/Amazon) та вашим особистим рейтингом (вісь Y). Книги на діагоналі означають, що ви згодні з більшістю. Вище лінії — ви оцінили книгу вище, нижче — нижче. Квадранти показують патерни ваших уподобань.",
-      "description": "Порівняйте свої особисті оцінки із зовнішніми рейтингами (Goodreads, Amazon тощо)",
-      "booksAnalyzed": "проаналізовано книг",
-      "axisExternalRating": "Зовнішній рейтинг (шкала 1-5)",
-      "axisPersonalRating": "Ваш особистий рейтинг (нормалізовано з 1-10)",
-      "tooltipUnknownBook": "Невідома книга",
-      "tooltipYourRating": "Ваша оцінка: {{ rating }}/10 ({{ normalized }}/5)",
-      "tooltipExternalRating": "Зовнішня оцінка: {{ rating }}/5",
-      "tooltipDifference": "Різниця: {{ diff }} (за 5-бальною шкалою)",
-      "tooltipCategory": "Категорія: {{ category }}",
-      "quadrantHiddenGems": "Приховані перлини",
-      "quadrantPopularFavorites": "Популярні фаворити",
-      "quadrantAgreedMisses": "Узгоджені провали",
-      "quadrantOverrated": "Переоцінені",
-      "quadrantDescHiddenGems": "Книги, які ви оцінюєте вище за публіку",
-      "quadrantDescPopularFavorites": "Книги, які любите і ви, і публіка",
-      "quadrantDescAgreedMisses": "Книги, які не сподобалися ні вам, ні публіці",
-      "quadrantDescOverrated": "Популярні книги, які вас розчарували",
-      "tasteProfile": "Ваш профіль смаку",
-      "avgDeviation": "Сер. відхилення:",
-      "uniqueTaste": "Унікальний смак",
-      "mainstream": "Мейнстрим",
-      "balanced": "Збалансований"
+    "ratingComparison": {
+      "title": "",
+      "description": "",
+      "chartLabel": "",
+      "axisOtherReaders": "",
+      "axisPersonalRating": "",
+      "books": "",
+      "rateHigher": "",
+      "rateLower": "",
+      "averageLabel": "",
+      "averageHigher": "",
+      "averageLower": "",
+      "averageSame": "",
+      "averageSameDetail": "",
+      "higher": "",
+      "same": "",
+      "sameDetail": "",
+      "lower": "",
+      "bookCount": "",
+      "booksCount": ""
     },
     "seriesProgress": {
-      "title": "Трекер прогресу серій",
-      "tooltip": "Показує кожну книжкову серію у вашій бібліотеці як складений стовпчик: прочитані, ті, що читаються, і непрочитані томи. Серії відсортовано за відсотком завершення. Це допомагає побачити, які серії ви закинули або майже завершили.",
-      "description": "Відстежуйте ваш прогрес читання в книжкових серіях",
-      "series": "Серія",
-      "avgCompletion": "Сер. завершення",
-      "topRated": "Найвищий рейтинг",
+      "title": "",
       "seriesBreakdown": "Розподіл серій",
       "ofTotal": "{{ filtered }} із {{ total }}",
       "searchSeries": "Пошук серій...",
-      "allStatus": "Усі статуси",
+      "allStatus": "",
       "inProgress": "У процесі",
       "completed": "Завершено",
       "notStarted": "Не розпочато",
+      "statusFilterLabel": "",
+      "sortLabel": "",
       "sortByProgress": "Сортувати за прогресом",
       "sortByRating": "Сортувати за рейтингом",
       "sortByBooks": "Сортувати за книгами",
@@ -4664,158 +4296,113 @@
       "abandoned": "Покинуто",
       "wontRead": "Не читатиму",
       "unread": "Непрочитано",
-      "booksRead": "{{ read }}/{{ owned }} прочитано",
-      "inSeriesHint": "({{ total }} у серії)",
       "next": "Далі:",
-      "axisCompletion": "Відсоток завершення",
-      "tooltipRead": "Прочитано: {{ read }}/{{ owned }} у власності",
-      "tooltipSeriesTotal": "Усього в серії: {{ total }} книг",
-      "tooltipYourRating": "Ваша оцінка: {{ rating }}/10",
       "noMatchingSearch": "Немає серій, що відповідають \"{{ term }}\"",
       "pageInfo": "Сторінка {{ current }} із {{ total }}",
-      "noData": "У вашій бібліотеці серій не знайдено.",
-      "noDataHint": "Щоб з'явитися тут, книги повинні мати метадані серії."
+      "chartLabel": "",
+      "averageProgress": "",
+      "acrossSeries": "",
+      "axisNumberOfBooks": "",
+      "axisSeries": "",
+      "readOfBooks": "",
+      "personalRating": "",
+      "personalRatingValue": ""
     },
-    "pageTurner": {
-      "title": "Оцінка захопливості",
-      "tooltip": "Кожна книга отримує \"оцінку захопливості\" (0-100) на основі того, як змінювалася ваша читацька поведінка з часом. Вона вимірює, чи ставали ваші сеанси довшими, чи зменшувалися паузи між ними і чи був сплеск читання наприкінці. Вищі оцінки означають, що книга все більше захоплювала вас у процесі читання.",
-      "description": "Наскільки захопливою була кожна книга за вашими патернами читання",
-      "mostGripping": "Найзахопливіша",
-      "avgGripScore": "Сер. оцінка захопливості",
-      "guiltyPleasure": "Guilty pleasure",
-      "sessionDurationTrend": "Тренд тривалості сеансів",
-      "gapBetweenSessionsTrend": "Тренд пауз між сеансами",
-      "finishBurst": "Фінішний ривок",
-      "increasing": "Зростає",
-      "decreasing": "Зменшується",
-      "steady": "Стабільно",
-      "shrinking": "Скорочується",
-      "growing": "Зростає",
-      "axisGripScore": "Оцінка захопливості (0-100)",
-      "gripScore": "Оцінка захопливості",
-      "tooltipGripScore": "Оцінка захопливості: {{ score }}/100",
-      "tooltipSessions": "Сеанси: {{ count }}",
-      "tooltipAvgSession": "Сер. сеанс: {{ minutes }} хв",
-      "tooltipRating": "Оцінка: {{ rating }}/10"
+    "daysToFinish": {
+      "title": "",
+      "chartLabel": "",
+      "axisTimeToFinish": "",
+      "axisNumberOfBooks": "",
+      "underAWeek": "",
+      "oneToTwoWeeks": "",
+      "twoToFourWeeks": "",
+      "oneToTwoMonths": "",
+      "twoToThreeMonths": "",
+      "threeMonthsOrMore": "",
+      "books": "",
+      "untitled": "",
+      "andMore": "",
+      "booksFinished": "",
+      "withSessions": "",
+      "median": "",
+      "quickest": "",
+      "longest": ""
     },
-    "completionRace": {
-      "title": "Гонка завершення читання",
-      "tooltip": "Кожна лінія представляє шлях читання завершеної книги. Вісь X показує дні з моменту, коли ви почали цю книгу, а вісь Y — ваш прогрес від 0% до 100%. Крутіші лінії означають швидше читання. Враховуються лише книги зі статусом \"Прочитано\" з відстеженими сеансами.",
-      "description": "Порівняйте, як швидко ви завершували різні книги",
-      "previousYear": "Попередній рік",
-      "nextYear": "Наступний рік",
-      "books": "Книги",
-      "sessions": "Сеанси",
-      "avgDays": "Сер. днів",
-      "medianDays": "Медіана днів",
-      "fastest": "Найшвидша",
-      "slowest": "Найповільніша",
-      "axisDaysSinceFirstSession": "Дні з першого сеансу",
-      "axisProgress": "Прогрес (%)",
-      "tooltipDayProgress": "День {{ day }}: {{ progress }}% прогресу",
-      "noData": "Для {{ year }} не знайдено завершених книг із сеансами читання.",
-      "noDataHint": "Завершіть кілька книг із відстеженими сеансами читання, щоб побачити свої гонки завершення."
-    },
-    "readingSurvival": {
-      "title": "Крива виживання читання",
-      "tooltip": "Натхненна аналізом виживання: починаючи з усіх книг, які ви почали читати, ця крива показує, яка частка дійшла до кожного порогу прогресу. Різкий спад на певному порозі вказує, де ви найчастіше кидаєте книги. \"Небезпечна зона\" підсвічує найрізкішу одиничну точку спаду.",
-      "description": "Який відсоток розпочатих книг досягав кожного порогу прогресу",
-      "started": "Розпочато",
+    "readingDropOff": {
+      "title": "",
+      "description": "",
+      "chartLabel": "",
       "completionRate": "Рівень завершення",
-      "medianDropout": "Медіанний відсів",
-      "dangerZone": "Небезпечна зона",
-      "survivalRate": "Рівень виживання",
-      "axisProgressThreshold": "Поріг прогресу",
-      "axisBooksSurviving": "% книг, що дійшли далі",
-      "tooltipProgress": "{{ label }} прогресу",
-      "tooltipSurvival": "{{ value }}% книг досягли цієї точки",
-      "noData": "Не знайдено книг із прогресом читання.",
-      "noDataHint": "Почніть читати кілька книг, щоб побачити свою криву виживання."
+      "stoppedBooks": "",
+      "stoppedBook": "",
+      "booksRemaining": "",
+      "axisProgress": "",
+      "axisBooksRemaining": "",
+      "tooltipProgress": "{{ label }} прогресу"
     },
     "readingClock": {
       "title": "Годинник читання",
-      "tooltip": "Кожен сегмент годинника представляє одну годину доби (від 00:00 до 23:00). Розмір кожного сегмента показує, скільки загалом хвилин ви читали в цю годину за весь час. Теплі кольори вказують на найактивніші години. Ви класифікуєтеся як Нічна сова (найбільше читання 20:00-02:00), Рання пташка (05:00-11:00) або Збалансований читач.",
-      "description": "Коли ви читаєте протягом дня",
+      "chartLabel": "",
+      "everyDay": "",
+      "allTime": "",
       "peakHour": "Пікова година",
-      "totalRead": "Усього прочитано",
-      "readerType": "Тип читача",
-      "nightOwl": "Нічна сова",
-      "earlyBird": "Рання пташка",
-      "balanced": "Збалансований",
-      "tooltipReading": "{{ time }} читання",
-      "noData": "Дані про сеанси читання не знайдено.",
-      "noDataHint": "Відстежуйте свої сеанси читання, щоб побачити годинник читання."
+      "readingTime": ""
     },
-    "bookLength": {
-      "title": "Оптимальна довжина книги",
-      "tooltip": "Кожна точка — це книга, яку ви оцінили, нанесена за кількістю сторінок (вісь X) та вашою особистою оцінкою (вісь Y). Кольори позначають статус читання: зелений = прочитано, синій = читається, червоний = покинуто. Лінія тренду показує, чи схильні ви вище оцінювати довші або коротші книги. \"Оптимальна зона\" — це діапазон сторінок, де ваша середня оцінка найвища.",
-      "description": "Як довжина книги пов'язана з вашими особистими оцінками",
-      "booksAnalyzed": "проаналізовано книг",
-      "sweetSpot": "Оптимальна зона",
-      "highestRated": "Найвище оцінені",
+    "ratingsByLength": {
+      "title": "",
+      "chartLabel": "",
+      "bestLength": "",
       "axisPageCount": "Кількість сторінок",
       "axisPersonalRating": "Особиста оцінка",
-      "tooltipUnknownBook": "Невідома книга",
-      "tooltipPages": "Сторінок: {{ count }}",
-      "tooltipRating": "Оцінка: {{ rating }}/10",
-      "tooltipStatus": "Статус: {{ status }}",
-      "statusRead": "Прочитано",
-      "statusReading": "Читається",
-      "statusAbandoned": "Покинуто",
-      "statusOther": "Інше",
-      "trend": "Тренд"
+      "averageRating": "",
+      "pageCount": "",
+      "books": "",
+      "averageHere": "",
+      "highestAverage": "",
+      "bestLengthDetail": "",
+      "bookCount": "",
+      "booksCount": ""
     },
     "bookFlow": {
       "title": "Потік книг",
-      "tooltip": "Алювіальна діаграма, що показує, як книги переходять від моменту додавання (ліворуч) через статус читання (посередині) до діапазону оцінки (праворуч). Слідкуйте за потоками, щоб побачити, як ваші придбання перетворюються на прочитані книги та оцінки.",
-      "description": "Як книги проходять шлях від додавання до статусу й оцінки",
+      "description": "",
+      "chartLabel": "",
       "totalBooks": "Усього книг",
-      "busiestQuarter": "Найактивніший квартал",
-      "topStatus": "Найпоширеніший статус",
-      "avgRating": "Сер. оцінка",
-      "completionRate": "Завершення",
+      "read": "",
+      "readOfLibrary": "",
+      "readOfLibraryBook": "",
       "colAdded": "Додано",
       "colStatus": "Статус",
       "colRating": "Оцінка",
-      "noData": "У вашій бібліотеці книг не знайдено.",
-      "noDataHint": "Додайте кілька книг, щоб побачити діаграму потоку."
+      "statusRead": "",
+      "statusReading": "",
+      "statusUnread": "",
+      "statusPaused": "",
+      "statusAbandoned": "",
+      "ratingHigh": "",
+      "ratingMid": "",
+      "ratingLow": "",
+      "ratingUnrated": "",
+      "busiestYear": "",
+      "busiestYearBooks": "",
+      "busiestYearBook": "",
+      "earlierYears": "",
+      "unknownYear": ""
     },
-    "readingDebt": {
-      "title": "Водоспад читацького боргу",
-      "tooltip": "Кожен місяць показує книги, додані (червоний) і завершені (зелений) за останні 12 місяців. Жовта лінія відстежує ваш поточний беклог, тобто накопичену різницю між доданими та завершеними. Висхідна лінія означає, що ваша купа непрочитаного зростає.",
-      "description": "Щомісячно додані та завершені книги з накопичуваним беклогом",
-      "booksAdded": "Книги додано",
-      "booksFinished": "Книги завершено",
-      "backlog": "Беклог",
-      "currentBacklog": "Поточний беклог",
-      "trendLabel": "Тренд",
-      "growing": "Зростає",
-      "shrinking": "Скорочується",
-      "noData": "Дані про активність книг відсутні.",
-      "noDataHint": "Додавайте та завершуйте книги, щоб побачити тренд читацького боргу."
-    },
-    "publicationEra": {
-      "title": "Епоха публікації vs рейтинг",
-      "tooltip": "Кожна лінія представляє десятиліття публікації, показуючи, скільки книг із цієї епохи ви оцінили в кожному діапазоні оцінок. Порівнюйте лінії, щоб зрозуміти, які десятиліття ви оцінюєте найвище. Це допомагає побачити, чи вам ближча класика, чи сучасні твори.",
-      "description": "Які десятиліття публікацій ви оцінюєте найвище",
+    "ratingsByDecade": {
+      "title": "",
+      "chartLabel": "",
       "bestDecade": "Найкраще десятиліття",
-      "avgRating": "Сер. оцінка",
-      "booksRated": "Оцінено книг",
-      "noData": "Недостатньо оцінених книг із датами публікації.",
-      "noDataHint": "Оцінюйте книги, які мають метадані дати публікації, щоб побачити порівняння епох."
-    },
-    "sessionArchetypes": {
-      "title": "Архетипи сеансів",
-      "tooltip": "Кожна точка — це сеанс читання, розміщений за часом доби (X) і тривалістю в хвилинах (Y), із кольором за днем тижня. Природні кластери показують ваші патерни читання, як-от короткі ранкові читання чи довгі вечірні занурення.",
-      "description": "Ваші патерни сеансів читання за часом і тривалістю",
-      "sessions": "Сеанси",
-      "dominantType": "Домінуючий тип",
-      "archetype_morning": "Ранковий читач",
-      "archetype_afternoon": "Денний читач",
-      "archetype_evening": "Вечірній читач",
-      "archetype_night": "Нічна сова",
-      "noData": "Для цього року сеансів читання не знайдено.",
-      "noDataHint": "Відстежуйте сеанси читання, щоб відкрити свої архетипи сеансів."
+      "axisDecade": "",
+      "axisPersonalRating": "",
+      "books": "",
+      "averageHere": "",
+      "averageRating": "",
+      "highestAverage": "",
+      "bestDecadeDetail": "",
+      "decadeLabel": "",
+      "bookCount": "",
+      "booksCount": ""
     }
   },
   "magicShelf": {
@@ -4961,24 +4548,6 @@
       "yes": "Так",
       "no": "Ні"
     },
-    "contentRatings": {
-      "everyone": "Для всіх",
-      "teen": "Підлітки",
-      "mature": "Зрілі",
-      "adult": "Дорослі",
-      "explicit": "Відвертий"
-    },
-    "readStatuses": {
-      "unread": "Не прочитано",
-      "reading": "Читаю",
-      "reReading": "Перечитую",
-      "read": "Прочитано",
-      "partiallyRead": "Частково прочитано",
-      "paused": "Пауза",
-      "wontRead": "Не читатиму",
-      "abandoned": "Покинуто",
-      "unset": "Не задано"
-    },
     "seriesStatuses": {
       "reading": "Зараз читаю",
       "completed": "Завершено",
@@ -5100,74 +4669,6 @@
     }
   },
   "authorBrowser": {
-    "pageTitle": "Автори",
-    "browseAllAuthors": "Переглянути всіх авторів",
-    "searchPlaceholder": "Пошук за іменем автора...",
-    "noAuthorsFound": "Авторів за вашим запитом не знайдено.",
-    "sort": {
-      "name": "Ім'я",
-      "bookCount": "Кількість книг",
-      "matched": "Зіставлено",
-      "recentlyAdded": "Нещодавно додані",
-      "recentlyRead": "Нещодавно прочитані",
-      "readingProgress": "Прогрес читання",
-      "avgRating": "Сер. рейтинг",
-      "photo": "Фото",
-      "seriesCount": "Кількість серій"
-    },
-    "filters": {
-      "all": "Усі",
-      "matchStatus": "Статус зіставлення",
-      "matched": "Зіставлено",
-      "unmatched": "Не зіставлено",
-      "photoStatus": "Статус фото",
-      "hasPhoto": "Є фото",
-      "noPhoto": "Без фото",
-      "readStatus": "Статус читання",
-      "allRead": "Усі прочитані",
-      "someRead": "Деякі прочитані",
-      "inProgress": "У процесі",
-      "unread": "Не прочитано",
-      "bookCount": "Кількість книг",
-      "library": "Бібліотека",
-      "genre": "Жанр",
-      "reset": "Скинути фільтри"
-    },
-    "footer": {
-      "selected": "вибрано",
-      "autoMatch": "Автозіставити вибрані",
-      "deleteSelected": "Видалити вибрані",
-      "selectAll": "Вибрати всі",
-      "deselectAll": "Зняти виділення з усіх"
-    },
-    "toast": {
-      "deleteSuccessSummary": "Автора видалено",
-      "deleteSuccessDetail": "Автора успішно видалено.",
-      "deleteFailedSummary": "Не вдалося видалити",
-      "deleteFailedDetail": "Не вдалося видалити автора.",
-      "autoMatchSuccessSummary": "Автозіставлення завершено",
-      "autoMatchSuccessDetail": "Вибраних авторів успішно зіставлено.",
-      "autoMatchFailedSummary": "Не вдалося автозіставити",
-      "autoMatchFailedDetail": "Не вдалося виконати автозіставлення вибраних авторів.",
-      "quickMatchSuccessSummary": "Швидке зіставлення завершено",
-      "quickMatchSuccessDetail": "Автора успішно зіставлено.",
-      "quickMatchFailedSummary": "Не вдалося швидко зіставити",
-      "quickMatchFailedDetail": "Не вдалося виконати швидке зіставлення автора.",
-      "deleteSelectedSuccessSummary": "Авторів видалено",
-      "deleteSelectedSuccessDetail": "Вибраних авторів успішно видалено."
-    },
-    "card": {
-      "matched": "Зіставлено",
-      "quickMatch": "Швидке зіставлення",
-      "book": "книга",
-      "books": "книги",
-      "menu": {
-        "viewAuthor": "Переглянути автора",
-        "editAuthor": "Редагувати автора",
-        "quickMatch": "Швидке зіставлення",
-        "deleteAuthor": "Видалити автора"
-      }
-    },
     "editor": {
       "nameLabel": "Ім'я",
       "asinLabel": "",
@@ -5184,11 +4685,8 @@
       "toast": {
         "successSummary": "Автора оновлено",
         "successDetail": "Дані автора успішно оновлено.",
-        "errorSummary": "Не вдалося оновити",
-        "errorDetail": "Не вдалося оновити дані автора.",
         "photoUploadedSummary": "Фото завантажено",
-        "photoUploadedDetail": "Фото автора успішно завантажено.",
-        "photoUploadErrorDetail": "Не вдалося завантажити фото автора."
+        "photoUploadedDetail": "Фото автора успішно завантажено."
       }
     },
     "detail": {
@@ -5234,9 +4732,7 @@
         "searchFailedSummary": "Не вдалося знайти",
         "searchFailedDetail": "Не вдалося виконати пошук метаданих автора.",
         "matchSuccessSummary": "Автора зіставлено",
-        "matchSuccessDetail": "Метадані автора успішно оновлено.",
-        "matchFailedSummary": "Не вдалося зіставити",
-        "matchFailedDetail": "Не вдалося зіставити автора із зовнішніми метаданими."
+        "matchSuccessDetail": "Метадані автора успішно оновлено."
       }
     }
   },
@@ -5253,26 +4749,39 @@
       "apply": "Застосувати",
       "moveUp": "",
       "moveDown": "",
-      "flipDirection": ""
+      "flipDirection": "",
+      "saveAsDefault": "Зберегти як значення за замовчуванням: {{scope}}"
     },
     "chips": {
-      "removeSearch": ""
+      "removeSearch": "",
+      "removeExcluded": ""
     },
     "rail": {
       "searchValues": "",
       "searchFields": "",
+      "searchAuthors": "",
+      "clearSearch": "Очистити пошук",
       "searchScope": {
         "allBooks": "",
         "library": "",
         "shelf": "",
         "magicShelf": "",
-        "unshelved": ""
+        "unshelved": "",
+        "authors": "",
+        "dashboardRow": ""
       },
       "noMatches": "",
       "minUnit": "",
       "maxUnit": "",
       "min": "",
-      "max": ""
+      "max": "",
+      "excluded": "",
+      "exclude": "",
+      "excludeValue": "",
+      "matchOptions": "",
+      "matchAny": "",
+      "matchAll": "",
+      "all": ""
     },
     "book": {
       "empty": "",
@@ -5300,7 +4809,6 @@
       "density": "Розмір",
       "smallerCards": "",
       "largerCards": "",
-      "showFilters": "",
       "columns": "",
       "resetColumns": "Відновити стандартні"
     },
@@ -5315,7 +4823,47 @@
       "lockUnlockMetadata": "Заблокувати/Розблокувати метадані"
     },
     "filterPage": {
-      "show": ""
+      "show": "",
+      "showAuthors": ""
+    },
+    "author": {
+      "empty": "",
+      "filteredEmpty": "",
+      "loadError": "",
+      "pageError": ""
+    }
+  },
+  "author": {
+    "card": {
+      "book": "",
+      "books": "",
+      "select": "",
+      "photoAlt": "",
+      "menu": ""
+    },
+    "bulk": {
+      "autoMatch": "",
+      "autoMatchResult": "",
+      "deleteHeader": "",
+      "deleteMessage": ""
+    },
+    "menu": {
+      "label": "",
+      "quickMatch": "Швидке зіставлення",
+      "deleteMessage": ""
+    },
+    "fields": {
+      "name": "Ім'я",
+      "surname": "",
+      "bookCount": "Кількість книг",
+      "seriesCount": "Кількість серій",
+      "hasPhoto": "Фото",
+      "hasAsin": "",
+      "hasDescription": ""
+    },
+    "quickMatch": {
+      "successSummary": "Швидке зіставлення завершено",
+      "successDetail": "Автора успішно зіставлено."
     }
   }
 }

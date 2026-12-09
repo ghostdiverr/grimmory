@@ -6,7 +6,8 @@ import {InputText} from '@openng/optimus-ui/inputtext';
 import {Select} from '@openng/optimus-ui/select';
 import {DatePicker} from '@openng/optimus-ui/datepicker';
 import {InputNumber} from '@openng/optimus-ui/inputnumber';
-import {ReadStatus} from '../../book/model/book.model';
+import {BOOK_READ_STATUSES} from '../../book/data/book-response.models';
+import {BOOK_CONTENT_RATING_LABEL_KEYS, BOOK_CONTENT_RATINGS, BOOK_READ_STATUS_LABEL_KEYS} from '../../book/data/book-values';
 import {LibraryService} from '../../book/service/library.service';
 import {MagicShelf, MagicShelfService} from '../service/magic-shelf.service';
 import {MessageService} from '@openng/optimus-ui/api';
@@ -19,13 +20,12 @@ import {CheckboxChangeEvent, Checkbox} from "@openng/optimus-ui/checkbox";
 import {UserService} from "../../settings/user-management/user.service";
 import {IconDisplayComponent} from '../../../shared/components/icon-display/icon-display.component';
 import {Tooltip} from '@openng/optimus-ui/tooltip';
-import {BookService} from '../../book/service/book.service';
+import {FacetSuggestionsDirective} from '../../book/components/facet-suggestions.directive';
 import {ShelfService} from '../../book/service/shelf.service';
 import {TranslocoDirective, TranslocoService} from '@jsverse/transloco';
 import {Textarea} from '@openng/optimus-ui/textarea';
 import {IconSelection, toIconSelection} from '../../../shared/icons/icon-selection';
-import {MetadataProviderFieldsService, providerFieldRecord, type MetadataProviderFieldRole} from '../../../shared/metadata';
-import type {MetadataProviderFieldName, MetadataProviderScoreFieldName} from '../../../shared/metadata/metadata-providers';
+import {METADATA_PROVIDER_FIELDS, METADATA_PROVIDER_SCORE_FIELDS, providerFieldRecord, type MetadataProviderFieldRole, type MetadataProviderScoreFieldName} from '../../../shared/metadata';
 
 export type RuleOperator =
   | 'equals'
@@ -97,7 +97,7 @@ interface FullFieldConfig {
   label: string;
   type?: FieldType;
   max?: number;
-  providerField?: MetadataProviderFieldName;
+  labelKey?: string;
 }
 
 type FieldType = 'number' | 'decimal' | 'date' | 'boolean' | undefined;
@@ -181,6 +181,13 @@ const GENERIC_FIELD_CONFIGS = {
   metadataPresence: {label: 'metadataPresence'}
 } satisfies Record<GenericRuleField, FullFieldConfig>;
 
+const FIELD_CONFIGS: Record<RuleField, FullFieldConfig> = {
+  ...GENERIC_FIELD_CONFIGS,
+  ...providerFieldRecord(METADATA_PROVIDER_SCORE_FIELDS, (field): FullFieldConfig => ({
+    label: field.name, labelKey: field.labelKey, type: field.providerRole === 'rating' ? 'decimal' : 'number', max: field.providerRole === 'rating' ? 5 : undefined,
+  })),
+};
+
 interface FieldGroup {
   translationKey: string;
   fields: RuleField[];
@@ -198,6 +205,10 @@ const GENERIC_FIELD_GROUPS: FieldGroup[] = [
   { translationKey: 'fileIdentifiers', fields: ['fileType', 'fileSize', 'isbn13', 'isbn10', 'isPhysical'] }
 ];
 
+const FIELD_GROUPS: FieldGroup[] = GENERIC_FIELD_GROUPS.map(group => group.translationKey === 'ratingsReviews'
+  ? {...group, fields: [...group.fields, ...METADATA_PROVIDER_SCORE_FIELDS.map(field => field.name)]}
+  : group);
+
 const DATE_UNITS = ['days', 'weeks', 'months', 'years'];
 const DATE_PERIODS = ['week', 'month', 'year'];
 
@@ -205,18 +216,6 @@ function isRelativeAmount(value: unknown): boolean {
   if (typeof value !== 'number' && typeof value !== 'string') return false;
   return String(value).trim() !== '' && Number.isFinite(Number(value));
 }
-
-const READ_STATUS_KEYS: Record<string, string> = {
-  UNREAD: 'unread',
-  READING: 'reading',
-  RE_READING: 'reReading',
-  READ: 'read',
-  PARTIALLY_READ: 'partiallyRead',
-  PAUSED: 'paused',
-  WONT_READ: 'wontRead',
-  ABANDONED: 'abandoned',
-  UNSET: 'unset'
-};
 
 @Component({
   selector: 'app-magic-shelf',
@@ -234,6 +233,7 @@ const READ_STATUS_KEYS: Record<string, string> = {
     InputNumber,
     MultiSelect,
     AutoComplete,
+    FacetSuggestionsDirective,
     Checkbox,
     IconDisplayComponent,
     Tooltip,
@@ -244,11 +244,9 @@ const READ_STATUS_KEYS: Record<string, string> = {
 export class MagicShelfComponent implements OnInit {
 
   private readonly t = inject(TranslocoService);
-  private readonly providerFields = inject(MetadataProviderFieldsService);
   private readonly injector = inject(Injector);
   libraryService = inject(LibraryService);
   shelfService = inject(ShelfService);
-  bookService = inject(BookService);
   magicShelfService = inject(MagicShelfService);
   ref = inject(DynamicDialogRef);
   messageService = inject(MessageService);
@@ -258,22 +256,11 @@ export class MagicShelfComponent implements OnInit {
   private readonly controlIds = new WeakMap<AbstractControl, string>();
   private controlIdCounter = 0;
 
-  readonly fieldConfigs = computed<Record<RuleField, FullFieldConfig>>(() => ({
-    ...GENERIC_FIELD_CONFIGS,
-    ...providerFieldRecord(this.providerFields.scoreFields(), (field): FullFieldConfig => ({
-      label: field.name, providerField: field.name, type: field.role === 'rating' ? 'decimal' : 'number', max: field.role === 'rating' ? 5 : undefined,
-    })),
-  }));
-
-  private readonly fieldGroups = computed(() => GENERIC_FIELD_GROUPS.map(group => group.translationKey === 'ratingsReviews'
-    ? {...group, fields: [...group.fields, ...this.providerFields.scoreFields().map(field => field.name)]}
-    : group));
-
-  readonly numericFieldConfigMap = computed(() => new Map<RuleField, FieldConfig>(
-    Object.entries(this.fieldConfigs())
+  readonly numericFieldConfigMap = new Map<RuleField, FieldConfig>(
+    Object.entries(FIELD_CONFIGS)
       .filter(([, config]) => config.type)
       .map(([key, config]) => [key as RuleField, {type: config.type!, max: config.max}])
-  ));
+  );
 
   get conditionOptions(): { label: string; value: 'and' | 'or' }[] {
     return [
@@ -283,14 +270,14 @@ export class MagicShelfComponent implements OnInit {
   }
 
   get fieldOptions() {
-    return this.fieldGroups()
+    return FIELD_GROUPS
       .map(group => ({
         label: this.t.translate(`magicShelf.fieldGroups.${group.translationKey}`),
         items: group.fields.map(field => {
-          const config = this.fieldConfigs()[field];
+          const config = FIELD_CONFIGS[field];
           const translationKey = field === 'categories' ? 'genre' : config.label;
           return {
-            label: config.providerField ? this.providerFields.label(config.providerField) : this.t.translate(`magicShelf.fields.${translationKey}`),
+            label: this.t.translate(config.labelKey ?? `magicShelf.fields.${translationKey}`),
             value: field
           };
         })
@@ -314,9 +301,9 @@ export class MagicShelfComponent implements OnInit {
   ];
 
   get readStatusOptions() {
-    return Object.entries(ReadStatus).map(([key, value]) => ({
-      label: this.t.translate(`magicShelf.readStatuses.${READ_STATUS_KEYS[key]}`),
-      value
+    return BOOK_READ_STATUSES.map(value => ({
+      label: this.t.translate(BOOK_READ_STATUS_LABEL_KEYS[value]),
+      value,
     }));
   }
 
@@ -328,13 +315,10 @@ export class MagicShelfComponent implements OnInit {
   }
 
   get contentRatingOptions() {
-    return [
-      {label: this.t.translate('magicShelf.contentRatings.everyone'), value: 'EVERYONE'},
-      {label: this.t.translate('magicShelf.contentRatings.teen'), value: 'TEEN'},
-      {label: this.t.translate('magicShelf.contentRatings.mature'), value: 'MATURE'},
-      {label: this.t.translate('magicShelf.contentRatings.adult'), value: 'ADULT'},
-      {label: this.t.translate('magicShelf.contentRatings.explicit'), value: 'EXPLICIT'},
-    ];
+    return BOOK_CONTENT_RATINGS.map(value => ({
+      label: this.t.translate(BOOK_CONTENT_RATING_LABEL_KEYS[value]),
+      value,
+    }));
   }
 
   get seriesStatusOptions() {
@@ -365,9 +349,9 @@ export class MagicShelfComponent implements OnInit {
   }
 
   private providerFieldOptions(role: MetadataProviderFieldRole) {
-    return this.providerFields.fields()
-      .filter(field => field.role === role && field.name !== RULE_UNSUPPORTED_PROVIDER_FIELD)
-      .map(field => ({label: this.providerFields.label(field.name), value: field.name}));
+    return METADATA_PROVIDER_FIELDS
+      .filter(field => field.providerRole === role && field.name !== RULE_UNSUPPORTED_PROVIDER_FIELD)
+      .map(field => ({label: this.t.translate(field.labelKey), value: field.name}));
   }
 
   get metadataPresenceOptions() {
@@ -446,17 +430,6 @@ export class MagicShelfComponent implements OnInit {
       value: shelf.id!
     }))
   );
-  readonly categoryOptions = computed(() => {
-    const categoriesSet = new Set<string>();
-    this.bookService.books().forEach(book => {
-      book.metadata?.categories?.forEach(category => categoriesSet.add(category));
-    });
-
-    return Array.from(categoriesSet).map(category => ({
-      label: category,
-      value: category
-    })).sort((a, b) => a.label.localeCompare(b.label));
-  });
 
   form = new FormGroup({
     name: new FormControl<string | null>(null),
@@ -553,7 +526,7 @@ export class MagicShelfComponent implements OnInit {
   }
 
   buildRuleFromData(data: Rule): RuleFormGroup {
-    const config = this.fieldConfigs()[data.field];
+    const config = FIELD_CONFIGS[data.field];
     const type = config?.type;
     const isRelativeDate = RELATIVE_DATE_OPERATORS.includes(data.operator);
 
@@ -618,7 +591,7 @@ export class MagicShelfComponent implements OnInit {
 
     if (!field) return [...baseOperators, ...multiValueOperators];
 
-    const config = this.fieldConfigs()[field];
+    const config = FIELD_CONFIGS[field];
 
     if (config.type === 'boolean') {
       return baseOperators;
@@ -740,7 +713,7 @@ export class MagicShelfComponent implements OnInit {
   /** A value survives an operator change only when the input the new operator renders can still edit it. */
   private isSingleValue(ruleCtrl: FormGroup, value: unknown): boolean {
     if (value == null || value === '' || Array.isArray(value)) return false;
-    const type = this.fieldConfigs()[ruleCtrl.get('field')?.value as RuleField]?.type;
+    const type = FIELD_CONFIGS[ruleCtrl.get('field')?.value as RuleField]?.type;
     return type !== 'date' || value instanceof Date;
   }
 

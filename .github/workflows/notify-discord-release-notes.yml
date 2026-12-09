@@ -91,7 +91,7 @@ jobs:
           description="- Current Version: \`${CURRENT_VERSION}\`"
           if [ "$CHANNEL" != "stable" ]; then
             if [ -n "$PREDICTED_VERSION" ] && [ "$PREDICTED_VERSION" != "no-release" ]; then
-              predicted_release="v${PREDICTED_VERSION}"
+              predicted_release="${PREDICTED_VERSION}"
             else
               predicted_release="no predicted release"
             fi
@@ -128,6 +128,11 @@ jobs:
           TITLE_URL: ${{ steps.compose.outputs.title_url }}
         run: |
           set -eu
+
+          if [ -z "${DISCORD_WEBHOOK:-}" ]; then
+            echo "::notice::No Discord webhook configured; skipping notification."
+            exit 0
+          fi
 
           payload="$(jq -n \
             --arg content "$CONTENT" \

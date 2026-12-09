@@ -8,7 +8,8 @@ import {InputText} from '@openng/optimus-ui/inputtext';
 import {forkJoin, Observable} from 'rxjs';
 import {Tooltip} from '@openng/optimus-ui/tooltip';
 import {UrlHelperService} from '../../../../../shared/service/url-helper.service';
-import {BookService} from '../../../../book/service/book.service';
+import {type BookQueryFacetKey} from '../../../../book/data/book-query-params';
+import {FacetSuggestionsDirective} from '../../../../book/components/facet-suggestions.directive';
 import {BookMetadataManageService} from '../../../../book/service/book-metadata-manage.service';
 import {Textarea} from '@openng/optimus-ui/textarea';
 
@@ -18,8 +19,8 @@ import {Checkbox} from '@openng/optimus-ui/checkbox';
 import {LazyLoadImageModule} from 'ng-lazyload-image';
 import {AppSettingsService} from '../../../../../shared/service/app-settings.service';
 import {MetadataProviderSpecificFields} from '../../../../../shared/model/app-settings.model';
-import {ALL_COMIC_METADATA_FIELDS, allMetadataFields, AUDIOBOOK_METADATA_FIELDS, COMIC_ARRAY_METADATA_FIELDS, COMIC_FORM_TO_MODEL_LOCK, COMIC_TEXT_METADATA_FIELDS, COMIC_TEXTAREA_METADATA_FIELDS, getArrayFields, getBookDetailsFields, getProviderFields, getSeriesFields, getTextareaFields, getTopFields, MetadataFieldConfig, MetadataProviderFieldsService, MetadataFormBuilder, MetadataUtilsService} from '../../../../../shared/metadata';
-import {TranslocoDirective, TranslocoService} from '@jsverse/transloco';
+import {ALL_COMIC_METADATA_FIELDS, ALL_METADATA_FIELDS, AUDIOBOOK_METADATA_FIELDS, COMIC_ARRAY_METADATA_FIELDS, COMIC_FORM_TO_MODEL_LOCK, COMIC_TEXT_METADATA_FIELDS, COMIC_TEXTAREA_METADATA_FIELDS, getArrayFields, getBookDetailsFields, getProviderFields, getSeriesFields, getTextareaFields, getTopFields, MetadataFieldConfig, MetadataFormBuilder, MetadataUtilsService} from '../../../../../shared/metadata';
+import {TranslocoDirective, TranslocoPipe, TranslocoService} from '@jsverse/transloco';
 import {LanguageOption, LanguageService} from '../../../../../shared/services/language.service';
 import {Select} from '@openng/optimus-ui/select';
 
@@ -40,14 +41,16 @@ import {Select} from '@openng/optimus-ui/select';
     LazyLoadImageModule,
     Checkbox,
     TranslocoDirective,
+    TranslocoPipe,
     CdkDropList,
     CdkDrag,
     Select,
+    FacetSuggestionsDirective,
   ]
 })
 export class MetadataPickerComponent {
+  private readonly languageService = inject(LanguageService);
   private readonly messageService = inject(MessageService);
-  private readonly bookService = inject(BookService);
   private readonly bookMetadataManageService = inject(BookMetadataManageService);
   protected urlHelper = inject(UrlHelperService);
   private readonly destroyRef = inject(DestroyRef);
@@ -55,7 +58,6 @@ export class MetadataPickerComponent {
   private readonly formBuilder = inject(MetadataFormBuilder);
   private readonly metadataUtils = inject(MetadataUtilsService);
   private readonly t = inject(TranslocoService);
-  protected readonly providerFields = inject(MetadataProviderFieldsService);
 
   // Cached arrays for template binding (avoid getter re-computation)
   metadataFieldsTop: MetadataFieldConfig[] = [];
@@ -99,8 +101,11 @@ export class MetadataPickerComponent {
 
   currentBook: Book | null = null;
 
-  private get allItems(): Record<string, string[]> { return this.uniqueMetadata(); }
-  filteredItems: Record<string, string[]> = {};
+  protected readonly facetByField: Record<string, BookQueryFacetKey> = {
+    categories: 'genre',
+    moods: 'mood',
+    tags: 'tag',
+  };
   authorInputValue = '';
 
   metadataForm!: FormGroup;
@@ -111,17 +116,13 @@ export class MetadataPickerComponent {
   isSaving = false;
   hoveredFields: Record<string, boolean> = {};
 
-  private readonly languageService = inject(LanguageService);
   languageOptions: LanguageOption[] = [];
-  private readonly uniqueMetadata = computed(() => this.bookService.uniqueMetadata());
-
 
   private readonly enabledProviderFields = signal<MetadataProviderSpecificFields | null>(null);
-  private readonly allFields = computed(() => allMetadataFields(this.providerFields.fields()));
-  readonly metadataProviderFields = computed(() => getProviderFields(this.allFields(), this.enabledProviderFields()));
+  readonly metadataProviderFields = computed(() => getProviderFields(ALL_METADATA_FIELDS, this.enabledProviderFields()));
 
   constructor() {
-    this.metadataForm = this.formBuilder.buildForm(true, this.allFields());
+    this.metadataForm = this.formBuilder.buildForm(true, ALL_METADATA_FIELDS);
     this.initFieldArrays();
     this.languageService.getLanguages().subscribe(langs => this.languageOptions = langs);
   }
@@ -138,16 +139,6 @@ export class MetadataPickerComponent {
     this.comicTextareaFields = COMIC_TEXTAREA_METADATA_FIELDS;
   }
 
-  getFiltered(controlName: string): string[] {
-    return this.filteredItems[controlName] ?? [];
-  }
-
-  filterItems(event: { query: string }, controlName: string): void {
-    const query = event.query.toLowerCase();
-    this.filteredItems[controlName] = (this.allItems[controlName] ?? [])
-      .filter(item => item.toLowerCase().includes(query));
-  }
-
   private readonly syncProviderFieldsEffect = effect(() => {
     const settings = this.appSettingsService.appSettings();
     if (settings?.metadataProviderSpecificFields) {
@@ -159,7 +150,7 @@ export class MetadataPickerComponent {
     void book;
     const patchData: Record<string, unknown> = {};
 
-    for (const field of this.allFields()) {
+    for (const field of ALL_METADATA_FIELDS) {
       const key = field.controlName as keyof BookMetadata;
       const lockedKey = field.lockedKey as keyof BookMetadata;
       const value = metadata[key];
@@ -210,26 +201,7 @@ export class MetadataPickerComponent {
     }
 
     this.metadataForm.patchValue(patchData);
-    this.applyLockStates(metadata);
     this.comicSectionExpanded = this.hasAnyFetchedComicData() || this.hasAnyCurrentComicData();
-  }
-
-  private applyLockStates(metadata: BookMetadata): void {
-    const lockedFields: Record<string, boolean> = {};
-    for (const field of this.allFields()) {
-      lockedFields[field.lockedKey] = !!metadata[field.lockedKey as keyof BookMetadata];
-    }
-    // Also handle audiobook metadata lock states (now at top-level of BookMetadata)
-    for (const field of AUDIOBOOK_METADATA_FIELDS) {
-      lockedFields[field.lockedKey] = !!metadata[field.lockedKey as keyof BookMetadata];
-    }
-    // Handle comic book metadata lock states (nested under comicMetadata)
-    const comicMeta = metadata.comicMetadata;
-    for (const field of ALL_COMIC_METADATA_FIELDS) {
-      const modelLockKey = COMIC_FORM_TO_MODEL_LOCK[field.lockedKey];
-      lockedFields[field.lockedKey] = !!comicMeta?.[modelLockKey as keyof ComicMetadata];
-    }
-    this.formBuilder.applyLockStates(this.metadataForm, lockedFields, this.allFields());
   }
 
   onAutoCompleteSelect(fieldName: string, event: AutoCompleteSelectEvent) {
@@ -343,7 +315,7 @@ export class MetadataPickerComponent {
   private buildMetadataFromForm(): BookMetadata {
     const metadata: Record<string, unknown> = {bookId: this.currentBookId};
 
-    for (const field of this.allFields()) {
+    for (const field of ALL_METADATA_FIELDS) {
       if (field.type === 'array') {
         metadata[field.controlName] = this.getArrayValue(field.controlName);
       } else if (field.type === 'number') {
@@ -454,7 +426,7 @@ export class MetadataPickerComponent {
   private inferClearFlags(current: BookMetadata, original: BookMetadata): MetadataClearFlags {
     const flags: Record<string, boolean> = {};
 
-    for (const field of this.allFields()) {
+    for (const field of ALL_METADATA_FIELDS) {
       const key = field.controlName as keyof BookMetadata;
       const curr = current[key];
       const orig = original[key];
@@ -548,7 +520,6 @@ export class MetadataPickerComponent {
   }
 
   toggleLock(field: string): void {
-    const controlName = field;
     let lockField = field;
     if (field === 'thumbnailUrl') {
       lockField = 'cover';
@@ -558,11 +529,6 @@ export class MetadataPickerComponent {
     const isLocked = this.metadataForm.get(lockField + 'Locked')?.value;
     const updatedLockedState = !isLocked;
     this.metadataForm.get(lockField + 'Locked')?.setValue(updatedLockedState);
-    if (updatedLockedState) {
-      this.metadataForm.get(controlName)?.disable();
-    } else {
-      this.metadataForm.get(controlName)?.enable();
-    }
     this.updateMetadata(undefined);
   }
 
@@ -612,15 +578,6 @@ export class MetadataPickerComponent {
     // Handle comic fields (nested under comicMetadata)
     const comicConfig = this.getComicFieldConfig(field);
     if (comicConfig) {
-      const isLocked = this.metadataForm.get(comicConfig.lockedKey)?.value;
-      if (isLocked) {
-        this.messageService.add({
-          severity: 'warn',
-          summary: this.t.translate('metadata.picker.toast.actionBlockedSummary'),
-          detail: this.t.translate('metadata.picker.toast.fieldLockedDetail', {field: comicConfig.label})
-        });
-        return;
-      }
       const value = this.fetchedMetadata?.comicMetadata?.[comicConfig.fetchedKey as keyof ComicMetadata];
       if (value !== null && value !== undefined && value !== '') {
         this.metadataForm.get(field)?.setValue(value);
@@ -630,21 +587,6 @@ export class MetadataPickerComponent {
       return;
     }
 
-    let lockField = field;
-    if (field === 'thumbnailUrl') {
-      lockField = 'cover';
-    } else if (field === 'audiobookThumbnailUrl') {
-      lockField = 'audiobookCover';
-    }
-    const isLocked = this.metadataForm.get(`${lockField}Locked`)?.value;
-    if (isLocked) {
-      this.messageService.add({
-        severity: 'warn',
-        summary: this.t.translate('metadata.picker.toast.actionBlockedSummary'),
-        detail: this.t.translate('metadata.picker.toast.fieldLockedDetail', {field: lockField})
-      });
-      return;
-    }
     // For audiobook cover from Audible, use the thumbnailUrl from fetched metadata
     if (field === 'audiobookThumbnailUrl') {
       this.metadataForm.get('audiobookThumbnailUrl')?.setValue(this.fetchedMetadata.thumbnailUrl);

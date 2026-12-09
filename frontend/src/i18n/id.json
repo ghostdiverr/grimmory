@@ -33,7 +33,11 @@
     "on": "",
     "off": "",
     "moreActionsFor": "",
-    "dialogLoadError": ""
+    "dialogLoadError": "",
+    "commandFailed": "",
+    "serverUnreachable": "",
+    "metadata": "",
+    "openInNewTab": ""
   },
   "auth": {
     "oidc": {
@@ -84,19 +88,9 @@
     "main": {
       "pageTitle": "Dasbor",
       "welcomeTitle": "Selamat Datang di Grimmory!",
-      "welcomeSubtitle": "",
       "welcomeDescription": "",
-      "createLibrary": ""
-    },
-    "scroller": {
-      "noBooksFound": "",
-      "loadError": "",
-      "continueListening": "",
-      "continueReading": "",
-      "recentlyAdded": "",
-      "discoverNew": "",
-      "magicShelf": "",
-      "default": ""
+      "createLibrary": "",
+      "customize": ""
     }
   },
   "settings": {
@@ -478,13 +472,13 @@
       "sectionDesc": "",
       "type": "Tipe",
       "selectType": "",
-      "magicShelf": "",
       "selectMagicShelf": "",
+      "selectLibrary": "",
+      "selectShelf": "",
       "sortField": "",
       "selectField": "",
       "direction": "",
       "selectDirection": "",
-      "maxItems": "",
       "addScroller": "",
       "resetToDefault": "",
       "saveSettings": "",
@@ -494,25 +488,12 @@
         "lastRead": "",
         "lastListened": "",
         "latestAdded": "",
+        "recentlyFinished": "",
         "random": "",
+        "library": "",
+        "shelf": "",
         "magicShelf": "",
         "default": ""
-      },
-      "sortFields": {
-        "title": "Judul",
-        "addedOn": "",
-        "author": "Penulis",
-        "authorSurnameVorname": "",
-        "seriesName": "",
-        "seriesNumber": "",
-        "personalRating": "",
-        "publisher": "Penerbit",
-        "publishedDate": "",
-        "lastReadTime": "",
-        "readStatus": "",
-        "dateFinished": "",
-        "readingProgress": "",
-        "pageCount": "Halaman"
       },
       "sortDirections": {
         "asc": "Naik",
@@ -701,9 +682,7 @@
         "language": "",
         "isbn13": "",
         "isbn10": "",
-        "pageCount": "",
-        "doubanRating": "",
-        "doubanReviewCount": ""
+        "pageCount": ""
       }
     },
     "fieldSelector": {
@@ -2256,8 +2235,6 @@
         "metadataUpdated": "",
         "errorSummary": "Eror",
         "metadataUpdateFailed": "",
-        "actionBlockedSummary": "",
-        "fieldLockedDetail": "",
         "metadataLocked": "",
         "allFieldsLocked": "",
         "metadataUnlocked": "",
@@ -2400,15 +2377,6 @@
       "ratingTooltip": "",
       "ratingTooltipNoReviews": "",
       "loadingBookDetails": "",
-      "readStatusUnread": "Belum Dibaca",
-      "readStatusPaused": "Jeda",
-      "readStatusReading": "Membaca",
-      "readStatusReReading": "Baca Ulang",
-      "readStatusRead": "Baca",
-      "readStatusPartiallyRead": "",
-      "readStatusAbandoned": "Tinggalkan",
-      "readStatusWontRead": "",
-      "readStatusUnset": "",
       "menuStreamingReader": "",
       "menuStandardReader": "",
       "menuShelf": "Rak",
@@ -2590,6 +2558,13 @@
       "deleteCannotUndo": "",
       "totalBooksAffected": "",
       "deleting": "Menghapus...",
+      "previousPage": "",
+      "allValues": "",
+      "allValuesExcept": "",
+      "allMatching": "",
+      "allMatchingExcept": "",
+      "mergeSplitAllDescription": "",
+      "deleteAllWarning": "",
       "tabs": {
         "author": "Penulis",
         "authors": "",
@@ -2701,13 +2676,6 @@
       "ranobedb": "",
       "audible": "",
       "appleBooks": ""
-    },
-    "providerFields": {
-      "id": "",
-      "rating": "",
-      "reviewCount": "",
-      "asin": "",
-      "hardcoverBookId": ""
     }
   },
   "notebook": {
@@ -2742,110 +2710,45 @@
         "regenCoverMessage": "Apakah Anda yakin ingin membuat ulang sampul untuk {{ count }} buku?",
         "regenCoverHeader": "Konfirmasi Pembuatan Ulang Sampul",
         "customCoverMessage": "Apakah Anda yakin ingin membuat sampul khusus untuk {{ count }} buku?",
-        "customCoverHeader": "Konfirmasi Pembuatan Sampul Khusus"
-      },
-      "toast": {
-        "regenCoverStartedSummary": "Pembuatan Ulang Sampul Dimulai",
-        "regenCoverStartedDetail": "Memperbarui sampul untuk {{ count }} buku. Segarkan halaman setelah selesai.",
-        "customCoverStartedSummary": "Pembuatan Sampul Khusus Dimulai",
-        "customCoverStartedDetail": "Membuat sampul khusus untuk {{ count }} buku.",
-        "failedSummary": "Gagal",
-        "regenCoverFailedDetail": "Tidak dapat memulai pembuatan ulang sampul.",
-        "customCoverFailedDetail": "Tidak dapat memulai pembuatan sampul khusus."
-      },
-      "loading": {
-        "deleting": "Menghapus {{ count }} buku..."
+        "customCoverHeader": "Konfirmasi Pembuatan Sampul Khusus",
+        "resetGrimmoryMessage": "",
+        "resetKOReaderMessage": "",
+        "resetHeader": ""
       },
       "labels": {
         "allBooks": "Semua Buku",
+        "collapseSeries": "",
         "unshelvedBooks": "Buku Di Luar Rak"
       }
     },
     "card": {
       "book": {
         "physical": "",
+        "seriesBookCount": "",
+        "seriesBooksCount": "",
         "unknownTitle": ""
       },
       "aria": {
         "bookMenu": "",
         "coverAlt": ""
       },
-      "menu": {
-        "assignShelf": "",
-        "viewDetails": "",
-        "download": "",
-        "delete": "",
-        "emailBook": "",
-        "quickSend": "",
-        "customSend": "",
-        "metadata": "",
-        "searchMetadata": "",
-        "autoFetch": "",
-        "customFetch": "",
-        "regenerateCover": "",
-        "generateCustomCover": "",
-        "moreActions": "",
-        "organizeFile": "",
-        "readStatus": "",
-        "resetGrimmoryProgress": "",
-        "resetKOReaderProgress": "",
-        "book": "",
-        "loading": ""
-      },
-      "confirm": {
-        "deleteBookMessage": "",
-        "deleteBookHeader": "",
-        "deleteFileMessage": "",
-        "deleteFileHeader": "",
-        "largeFileMessage": "",
-        "largeFileHeader": "",
-        "sendAnyway": ""
-      },
       "toast": {
-        "quickSendSuccessDetail": "",
-        "quickSendErrorDetail": "",
-        "deleteFileSuccessDetail": "",
-        "deleteFileErrorDetail": "",
-        "readStatusUpdatedSummary": "",
-        "readStatusUpdatedDetail": "",
-        "readStatusFailedSummary": "",
-        "readStatusFailedDetail": "",
-        "progressResetSummary": "",
-        "progressResetGrimmoryDetail": "",
-        "progressResetKOReaderDetail": "",
-        "progressResetFailedSummary": "",
-        "progressResetGrimmoryFailedDetail": "",
-        "progressResetKOReaderFailedDetail": "",
         "coverRegenSuccessSummary": "",
-        "coverRegenSuccessDetail": "",
-        "coverRegenFailedDetail": "",
-        "customCoverSuccessSummary": "",
-        "customCoverSuccessDetail": "",
-        "customCoverFailedDetail": ""
-      },
-      "alt": {
-        "cover": "",
-        "titleTooltip": "",
-        "seriesCollapsed": "",
-        "viewSeriesInfo": "",
-        "viewDetails": "",
-        "readBook": "",
-        "playAudiobook": "",
-        "bookMenu": "",
-        "continueReading": "",
-        "readStatusMenu": ""
+        "customCoverSuccessSummary": ""
       }
+    },
+    "row": {
+      "previous": "",
+      "next": ""
     },
     "menu": {
       "label": "",
-      "openInNewTab": "",
       "addToShelf": "",
       "markAs": "",
       "send": "",
       "quickSend": "",
       "customSend": "",
       "download": "",
-      "metadata": "",
       "editMetadata": "",
       "fetchMetadata": "",
       "fetchMetadataWithOptions": "",
@@ -2891,6 +2794,10 @@
       "grid": "",
       "table": "Tabel"
     },
+    "cardDetail": {
+      "label": "",
+      "none": ""
+    },
     "notes": {
       "confirm": {
         "deleteMessage": "",
@@ -2930,82 +2837,7 @@
         "uploadFailedSummary": "",
         "uploadFailedDetail": "",
         "fieldLockFailedSummary": "",
-        "fieldLockFailedDetail": "",
-        "filesAttachedSummary": "",
-        "filesAttachedDetail": "",
-        "attachmentFailedSummary": "",
-        "attachmentFailedDetail": ""
-      }
-    },
-    "menuService": {
-      "menu": {
-        "autoFetchMetadata": "",
-        "customFetchMetadata": "",
-        "bulkMetadataEditor": "",
-        "multiBookMetadataEditor": "",
-        "regenerateCovers": "",
-        "generateCustomCovers": "",
-        "updateReadStatus": "",
-        "setAgeRating": "",
-        "clearAgeRating": "",
-        "setContentRating": "",
-        "clearContentRating": "",
-        "removeFromAllShelves": "",
-        "resetGrimmoryProgress": "",
-        "resetKOReaderProgress": ""
-      },
-      "confirm": {
-        "readStatusMessage": "",
-        "readStatusHeader": "",
-        "ageRatingMessage": "",
-        "ageRatingHeader": "",
-        "clearAgeRatingMessage": "",
-        "clearAgeRatingHeader": "",
-        "contentRatingMessage": "",
-        "contentRatingHeader": "",
-        "clearContentRatingMessage": "",
-        "clearContentRatingHeader": "",
-        "unshelveMessage": "",
-        "unshelveHeader": "",
-        "resetGrimmoryMessage": "",
-        "resetKOReaderMessage": "",
-        "resetHeader": ""
-      },
-      "toast": {
-        "readStatusUpdatedSummary": "",
-        "readStatusUpdatedDetail": "",
-        "updateFailedSummary": "",
-        "readStatusFailedDetail": "",
-        "ageRatingUpdatedSummary": "",
-        "ageRatingUpdatedDetail": "",
-        "ageRatingFailedDetail": "",
-        "ageRatingClearedSummary": "",
-        "ageRatingClearedDetail": "",
-        "clearAgeRatingFailedDetail": "",
-        "contentRatingUpdatedSummary": "",
-        "contentRatingUpdatedDetail": "",
-        "contentRatingFailedDetail": "",
-        "contentRatingClearedSummary": "",
-        "contentRatingClearedDetail": "",
-        "clearContentRatingFailedDetail": "",
-        "noBooksOnShelvesDetail": "",
-        "unshelveSuccessDetail": "",
-        "unshelveFailedDetail": "",
-        "progressResetSummary": "",
-        "grimmoryProgressResetDetail": "",
-        "koreaderProgressResetDetail": "",
-        "failedSummary": "",
-        "progressResetFailedDetail": ""
-      },
-      "loading": {
-        "updatingReadStatus": "",
-        "settingAgeRating": "",
-        "clearingAgeRating": "",
-        "settingContentRating": "",
-        "clearingContentRating": "",
-        "removingFromShelves": "",
-        "resettingGrimmoryProgress": "",
-        "resettingKOReaderProgress": ""
+        "fieldLockFailedDetail": ""
       }
     },
     "shelfMenuService": {
@@ -3268,7 +3100,13 @@
         "1000plus": ""
       },
       "ageRating": {
-        "allAges": ""
+        "allAges": "",
+        "6plus": "",
+        "10plus": "",
+        "13plus": "",
+        "16plus": "",
+        "18plus": "",
+        "21plus": ""
       },
       "contentRating": {
         "everyone": "",
@@ -3361,9 +3199,6 @@
         "failedDetail": ""
       }
     },
-    "sorting": {
-      "saveAsDefault": ""
-    },
     "fileAttacher": {
       "title": "",
       "titleBulk": "",
@@ -3389,7 +3224,6 @@
     },
     "searcher": {
       "placeholder": "",
-      "clearSearch": "",
       "bookCoverAlt": "",
       "byPrefix": "",
       "noResults": "",
@@ -3436,7 +3270,6 @@
       "showMore": "",
       "noBooksFound": "",
       "booksInSeries": "",
-      "selected": "",
       "loadingSeriesDetails": "",
       "completionOwned": "",
       "missingBooks": "",
@@ -3456,27 +3289,6 @@
         "formats": "",
         "totalAudioDuration": "",
         "owned": ""
-      },
-      "status": {
-        "unread": "",
-        "reading": "",
-        "reReading": "",
-        "read": "",
-        "partiallyRead": "",
-        "paused": "",
-        "abandoned": "",
-        "wontRead": "",
-        "unset": ""
-      },
-      "tooltip": {
-        "metadataActions": "",
-        "assignToShelf": "",
-        "lockUnlockMetadata": "",
-        "organizeFiles": "",
-        "moreActions": "",
-        "selectAll": "",
-        "deselectAll": "",
-        "deleteSelected": ""
       }
     },
     "duplicateMerger": {
@@ -3506,6 +3318,7 @@
       "helpText": "",
       "groupLabel": "",
       "fileCount": "",
+      "currentPath": "",
       "reason": {
         "ISBN": "",
         "EXTERNAL_ID": "",
@@ -3520,8 +3333,6 @@
       "toast": {
         "scanFailedSummary": "",
         "scanFailedDetail": "",
-        "mergeSuccessSummary": "",
-        "mergeSuccessDetail": "",
         "mergeFailedSummary": "",
         "mergeFailedDetail": "",
         "mergePartialDetail": ""
@@ -3530,6 +3341,7 @@
     "fields": {
       "random": "",
       "title": "",
+      "subtitle": "",
       "author": "",
       "authorSurname": "",
       "genre": "",
@@ -3572,7 +3384,63 @@
       "comicCreator": "",
       "lubimyczytacRating": "",
       "audibleReviewCount": "",
-      "audibleRating": ""
+      "audibleRating": "",
+      "applebooksRating": "",
+      "applebooksReviewCount": "",
+      "openlibraryId": "",
+      "asin": "",
+      "goodreadsId": "",
+      "googleId": "",
+      "hardcoverId": "",
+      "hardcoverBookId": "",
+      "comicvineId": "",
+      "doubanId": "",
+      "doubanRating": "",
+      "doubanReviewCount": "",
+      "lubimyczytacId": "",
+      "ranobedbId": "",
+      "audibleId": "",
+      "applebooksId": "",
+      "seriesTotal": "",
+      "isbn10": "",
+      "isbn13": "",
+      "description": "",
+      "abridged": "",
+      "cover": "",
+      "audiobookCover": "",
+      "reviews": "",
+      "comicIssueNumber": "",
+      "comicVolume": "",
+      "comicVolumeNumber": "",
+      "comicStoryArc": "",
+      "comicStoryArcNumber": "",
+      "comicAlternateSeries": "",
+      "comicAlternateIssue": "",
+      "comicImprint": "",
+      "comicFormat": "",
+      "comicReadingDirection": "",
+      "comicWebLink": "",
+      "comicBlackAndWhite": "",
+      "comicManga": "",
+      "comicPenciller": "",
+      "comicInker": "",
+      "comicColorist": "",
+      "comicLetterer": "",
+      "comicCoverArtist": "",
+      "comicEditor": "",
+      "comicNotes": ""
+    },
+    "fieldGroups": {
+      "core": "",
+      "series": "",
+      "publishing": "",
+      "categorization": "",
+      "audiobook": "",
+      "comicDetails": "",
+      "comicCreators": "",
+      "comicUniverse": "",
+      "providers": "",
+      "reviews": ""
     }
   },
   "readerAudiobook": {
@@ -4063,34 +3931,57 @@
       "saveFailed": ""
     }
   },
+  "stats": {
+    "card": {
+      "loading": "",
+      "noData": "",
+      "loadError": ""
+    },
+    "sizeKey": "",
+    "heatmapLess": "",
+    "heatmapMore": "",
+    "config": {
+      "title": "",
+      "resetOrder": "",
+      "addChart": "",
+      "moveChartEarlier": "",
+      "moveChartLater": "",
+      "removeChart": "",
+      "chartMoved": "",
+      "done": ""
+    },
+    "filter": {
+      "allYears": "",
+      "selectYear": "",
+      "allMonths": "",
+      "selectMonth": "",
+      "allDays": "",
+      "selectDay": "",
+      "week": "",
+      "previousWeek": "",
+      "nextWeek": "",
+      "kindSelectorLabel": "",
+      "measureSelectorLabel": "",
+      "dataTypes": {
+        "authors": "Penulis",
+        "genres": "",
+        "series": "Seri",
+        "publishers": "Penerbit",
+        "tags": "Tag",
+        "moods": ""
+      },
+      "measures": {
+        "books": "",
+        "read": "",
+        "rating": ""
+      }
+    }
+  },
   "statsLibrary": {
     "main": {
       "title": "Statistik Pustaka",
       "selectLibrary": "Pilih perpustakaan",
-      "totalBooks": "Jumlah buku",
-      "books": "Buku",
-      "totalAuthors": "",
-      "authors": "Penulis",
-      "totalSeries": "",
-      "series": "Seri",
-      "totalPublishers": "",
-      "publishers": "Penerbit",
-      "totalSize": "",
-      "librarySize": "",
-      "loading": "",
-      "noData": "",
-      "noDataHint": "",
-      "dragToReorder": ""
-    },
-    "config": {
-      "title": "",
-      "close": "Tutup",
-      "enableAll": "",
-      "disableAll": "",
-      "resetOrder": "",
-      "smallCharts": "",
-      "largeCharts": "",
-      "xlargeCharts": ""
+      "books": "Buku"
     },
     "chartNames": {
       "bookFormats": "",
@@ -4098,385 +3989,135 @@
       "metadataScore": "",
       "pageCount": "",
       "publicationTimeline": "",
-      "readingJourney": "",
-      "topItems": "",
-      "authorUniverse": "",
-      "publicationTrend": ""
+      "topItems": ""
     },
     "bookFormats": {
       "title": "",
-      "description": "",
-      "noData": "",
-      "tooltipLabel": ""
+      "unknown": ""
     },
-    "language": {
+    "languages": {
       "title": "Bahasa",
-      "description": "",
-      "noData": "",
-      "tooltipLabel": ""
+      "other": "",
+      "unknown": ""
     },
     "metadataScore": {
       "title": "",
-      "description": "",
-      "noData": "",
-      "tooltipLabel": "",
       "excellent": "",
       "good": "",
       "fair": "",
       "poor": "",
-      "veryPoor": ""
+      "veryPoor": "",
+      "averageLabel": ""
     },
     "pageCount": {
       "title": "",
-      "description": "",
-      "noData": "",
       "tooltipTitle": "",
-      "tooltipLabel": "",
-      "tooltipLabelPlural": "",
       "axisPageCount": "",
       "axisBooks": "Buku"
     },
     "publicationTimeline": {
       "title": "",
-      "description": "",
-      "booksWithDates": "",
-      "noData": "",
-      "tooltipBook": "",
-      "tooltipBooks": "",
+      "chartLabel": "",
       "axisNumberOfBooks": "",
       "insightOldest": "Tertua",
-      "insightAverageYear": "",
-      "insightMedian": "",
       "insightNewest": "Terbaru",
-      "insightTimeSpan": "",
-      "insightYearsOfLiterature": "",
-      "insightPeakDecade": "",
-      "insightPeakDecadeBooks": "",
-      "insightGoldenEra": "",
-      "insightGoldenEraRange": "",
-      "insightMostCommonYear": "",
-      "insightMostCommonYearBooks": "",
-      "insightRarityScore": "",
-      "insightRarePicks": ""
-    },
-    "publicationTrend": {
-      "title": "",
-      "description": "",
-      "noData": "",
-      "tooltipTitle": "",
-      "tooltipBook": "",
-      "tooltipBooks": "",
-      "axisPublicationYear": "",
-      "axisBooks": "Buku",
-      "insightPeakYear": "",
-      "insightPeakYearBooks": "",
-      "insightLast10Years": "",
-      "insightLast10YearsBooks": "",
-      "insightAvgPerYear": "",
-      "insightBooksPerYear": "buku/tahun",
-      "insightBest5YearSpan": "",
-      "insightMostBooksPublished": "",
-      "insightTimeSpan": "",
-      "insightYearsCovered": "",
-      "insightCentury21": "",
-      "insightCentury21Books": "",
-      "insightClassics": "Klasik",
-      "insightClassicsPre1970": "",
-      "insightUniqueYears": ""
-    },
-    "readingJourney": {
-      "title": "",
-      "description": "",
-      "noData": "",
-      "noDataHint": "",
-      "axisMonth": "Bulan",
-      "axisCumulativeBooks": "",
-      "legendBooksAdded": "",
-      "legendBooksFinished": "",
-      "tooltipBacklog": "",
-      "insightCurrentBacklog": "",
-      "insightBacklogPercent": "",
-      "insightAvgTimeToFinish": "",
-      "insightDaysAfterAdding": "",
-      "insightBestReadingMonth": "",
-      "insightPeakAcquisition": "",
-      "insightFinishRate": "",
-      "insightBooksPerMonthAvg": "",
-      "insightLongestStreak": "",
-      "insightConsecutiveMonths": "",
-      "insightLast3Months": "",
-      "insightRecentlyFinished": "",
-      "insightCompletion": "",
-      "insightBooksFinished": "",
-      "recentActivityBooks": "",
-      "recentActivityNone": ""
+      "insightMostBooks": "",
+      "booksCount": "",
+      "bookCount": "",
+      "insightNoYear": "",
+      "insightNoYearDetail": "",
+      "decadeLabel": "",
+      "decadePre1900": "",
+      "axisDecade": ""
     },
     "topItems": {
-      "titlePrefix": "",
-      "descriptionPrefix": "",
-      "descriptionSuffix": "",
-      "shown": "ditampilkan",
-      "noDataPrefix": "Tidak",
-      "noDataSuffix": "",
-      "noDataHintPrefix": "",
-      "noDataHintSuffix": "",
       "axisNumberOfBooks": "",
-      "dataTypes": {
-        "authors": "Penulis",
-        "categories": "Kategori",
-        "series": "Seri",
-        "publishers": "Penerbit",
-        "tags": "Tag",
-        "moods": ""
-      },
+      "axisAverageRating": "",
+      "averageRating": "",
       "readStatus": {
-        "read": "Baca",
-        "reading": "Membaca",
-        "reReading": "Baca Ulang",
-        "unread": "Belum Dibaca",
-        "partiallyRead": "",
-        "paused": "Jeda",
-        "wontRead": "",
-        "abandoned": "Ditinggalkan",
-        "notSet": ""
+        "other": ""
       },
-      "insightTop": "",
-      "insightTopValue": "",
-      "insightMostCompleted": "",
-      "insightMostCompletedValue": "",
-      "insightTop5Coverage": "",
-      "insightTop5CoverageValue": "",
-      "insightAvgPer": "",
-      "insightAvgPerValue": "",
-      "tooltipBooks": "",
-      "tooltipBook": ""
-    },
-    "authorUniverse": {
       "title": "",
-      "description": "",
-      "authorsBadge": "",
-      "legendNote": "",
-      "noData": "",
-      "axisBooks": "",
-      "axisRating": "",
-      "legend75to100": "",
-      "legend50to74": "",
-      "legend25to49": "",
-      "legend1to24": "",
-      "legendUnread": "Belum Dibaca",
-      "tooltipBooks": "",
-      "tooltipTotalPages": "",
-      "tooltipAvgRating": "",
-      "tooltipNoRatings": "",
-      "tooltipRead": "",
-      "tooltipGenres": "",
-      "insightMostCollected": "",
-      "insightHighestRated": "",
-      "insightMostPages": "",
-      "insightMostRead": "",
-      "insightHiddenGem": "",
-      "insightBiggestBacklog": "",
-      "insightTop3Concentration": "",
-      "insightLongestReads": "",
-      "insightMostVersatile": "",
-      "insightUntouchedAuthor": "",
-      "insightOverallProgress": ""
+      "chartLabels": {
+        "books": "",
+        "read": "",
+        "rating": ""
+      }
     },
     "libraryFilter": {
-      "allLibraries": "",
-      "libraryFallback": ""
+      "allLibraries": ""
     }
   },
   "statsUser": {
     "main": {
       "title": "Statistik Bacaan {{ name }}",
-      "titleBarTitle": "Statistik Bacaan",
-      "customizeLayout": "",
-      "chartConfig": "Konfigurasi Bagan",
-      "resetLayout": "",
-      "hideAll": "",
-      "showAll": "",
-      "close": "Tutup"
+      "titleBarTitle": "Statistik Bacaan"
     },
     "chartNames": {
-      "heatmap": "",
+      "sessionActivity": "",
       "favoriteDays": "",
-      "peakHours": "",
-      "timeline": "",
-      "readingHeatmap": "",
+      "sessionTimeline": "",
+      "booksFinished": "",
       "personalRating": "",
-      "readingProgress": "",
       "readStatus": "",
-      "genreStats": "",
-      "completionTimeline": "",
+      "readingByGenre": "",
       "readingClock": "",
-      "pageTurner": "",
-      "completionRace": "",
-      "readingSurvival": "",
-      "bookLength": "",
-      "ratingTaste": "",
+      "daysToFinish": "",
+      "readingDropOff": "",
+      "ratingsByLength": "",
+      "ratingComparison": "",
       "seriesProgress": "",
       "readingDna": "",
       "readingHabits": "",
       "bookFlow": "",
-      "readingDebt": "",
-      "publicationEra": "",
-      "sessionArchetypes": ""
+      "ratingsByDecade": "",
+      "booksAddedVsFinished": ""
     },
-    "sessionHeatmap": {
+    "sessionActivity": {
       "title": "",
-      "tooltip": "",
-      "description": "",
-      "previousYear": "",
-      "nextYear": "",
       "currentStreak": "",
       "longestStreak": "",
       "totalDays": "",
-      "consistency": "Konsistensi",
       "readingSessions": "",
-      "readingSession": "",
-      "readingSessions_plural": "",
-      "milestone7DayStreak": "",
-      "milestone30DayStreak": "",
-      "milestone100ReadingDays": "",
-      "milestone365ReadingDays": "",
-      "milestoneYearOfReading": ""
+      "dayCount": "",
+      "daysCount": ""
     },
     "sessionTimeline": {
       "title": "",
-      "tooltip": "",
-      "description": "",
-      "previousWeek": "",
-      "nextWeek": "",
-      "week": "",
-      "selectYear": "",
-      "selectWeek": "",
       "readingSession": "",
       "tooltipTime": "",
-      "tooltipDuration": "Durasi:",
+      "tooltipDuration": "Durasi",
       "tooltipFormat": "",
-      "unknown": "Tidak Diketahui"
+      "truncated": ""
     },
-    "genreStats": {
+    "readingByGenre": {
       "title": "",
-      "tooltip": "",
-      "description": "",
       "axisGenres": "Genre",
-      "axisTimeRead": "",
       "readingTime": "",
-      "day": "hari",
-      "days": "hari",
-      "hr": "jam",
-      "hrs": "jam",
-      "min": "menit",
-      "sec": "detik"
-    },
-    "completionTimeline": {
-      "title": "",
-      "description": "",
-      "previousYear": "",
-      "nextYear": "",
-      "axisMonth": "Bulan",
-      "axisNumberOfBooks": "",
-      "completed": "Selesai",
-      "activeReading": "",
-      "paused": "Jeda",
-      "discontinued": "",
-      "tooltipBook": "",
-      "tooltipBooks": ""
+      "pageInfo": ""
     },
     "favoriteDays": {
       "title": "",
-      "tooltip": "",
-      "description": "",
-      "selectYear": "",
-      "selectMonth": "",
-      "allYears": "",
-      "allMonths": "",
-      "january": "Januari",
-      "february": "Februari",
-      "march": "Maret",
-      "april": "",
-      "may": "Mei",
-      "june": "Juni",
-      "july": "Juli",
-      "august": "Agustus",
-      "september": "",
-      "october": "Oktober",
-      "november": "",
-      "december": "Desember",
+      "chartLabel": "",
+      "allTime": "",
       "axisDayOfWeek": "",
-      "axisNumberOfSessions": "",
-      "axisDurationHours": "",
-      "sessions": "Sesi",
-      "durationHours": "",
-      "tooltipSessions": "",
-      "tooltipSessionsPlural": ""
-    },
-    "peakHours": {
-      "title": "",
-      "tooltip": "",
-      "description": "",
-      "selectYear": "",
-      "selectMonth": "",
-      "allYears": "",
-      "allMonths": "",
-      "january": "Januari",
-      "february": "Februari",
-      "march": "Maret",
-      "april": "",
-      "may": "Mei",
-      "june": "Juni",
-      "july": "Juli",
-      "august": "Agustus",
-      "september": "",
-      "october": "Oktober",
-      "november": "",
-      "december": "Desember",
-      "axisHourOfDay": "",
-      "axisNumberOfSessions": "",
-      "axisAvgDuration": "",
-      "sessions": "Sesi",
-      "avgDurationMin": "",
-      "tooltipSessions": "{{ label }}: {{ value }} sesi",
-      "tooltipSessionsPlural": "{{ label }}: {{ value }} sesi",
-      "tooltipMin": ""
+      "averagePerDay": "",
+      "daysCounted": ""
     },
     "personalRating": {
       "title": "",
-      "tooltip": "Menunjukkan berapa banyak buku yang telah Anda beri peringkat dari 1 hingga 10. Membantu Anda melihat apakah Anda cenderung memberi peringkat secara murah hati, kejam, atau terkumpul di sekitar skor tertentu. Hanya buku dengan peringkat pribadi yang disertakan.",
-      "description": "Buku berdasarkan peringkat Anda (1-10)",
+      "chartLabel": "",
       "axisPersonalRating": "Peringkat Pribadi",
       "axisNumberOfBooks": "Jumlah Buku",
-      "booksByPersonalRating": "Buku Berdasarkan Peringkat Pribadi",
-      "tooltipTitle": "Peringkat Pribadi: {{ label }}",
-      "tooltipBook": "{{ value }} buku",
-      "tooltipBooks": "{{ value }} buku"
+      "tooltipTitle": "Peringkat Pribadi: {{ label }}"
     },
     "readStatus": {
-      "title": "Distribusi Status Pembacaan",
-      "tooltip": "Menguraikan seluruh koleksi buku Anda berdasarkan status baca: sudah dibaca, sedang dibaca, dibaca sebagian, dijeda, ditinggalkan, tidak akan dibaca, dan belum dibaca. Memberikan gambaran singkat tentang seberapa banyak koleksi buku Anda yang telah Anda baca.",
-      "description": "Buku berdasarkan status pembacaan",
-      "unread": "Belum Dibaca",
-      "currentlyReading": "Sedang Dibaca",
-      "reReading": "Baca Kembali",
-      "read": "Baca",
-      "partiallyRead": "Dibaca Sebagian",
-      "paused": "Jeda",
-      "wontRead": "",
-      "abandoned": "Tinggalkan",
-      "noStatus": "",
-      "tooltipLabel": ""
+      "title": ""
     },
     "readingDna": {
       "title": "",
-      "tooltip": "",
-      "description": "",
-      "personalityTraits": "",
-      "readingDnaProfile": "",
       "tooltipPersonality": "",
       "tooltipScore": "",
-      "tooltipDefaultDescription": "",
       "traits": {
         "adventurous": "",
         "perfectionist": "Perfeksionis",
@@ -4532,13 +4173,8 @@
     },
     "readingHabits": {
       "title": "",
-      "tooltip": "",
-      "description": "",
-      "habitPatterns": "",
-      "readingHabitsProfile": "",
       "tooltipHabit": "",
       "tooltipScore": "",
-      "tooltipDefaultDescription": "",
       "habits": {
         "consistency": "Konsistensi",
         "multitasking": "",
@@ -4592,60 +4228,54 @@
         }
       }
     },
-    "readingHeatmap": {
+    "booksFinished": {
       "title": "",
-      "tooltip": "",
-      "description": "",
-      "booksRead": "",
-      "tooltipBook": "",
-      "tooltipBooks": ""
+      "chartLabel": "",
+      "booksFinished": "",
+      "pagesFinished": "",
+      "thisYear": "",
+      "thisYearDetail": "",
+      "bestMonth": "",
+      "bookCount": "",
+      "booksCount": ""
     },
-    "readingProgress": {
+    "booksAddedVsFinished": {
       "title": "",
-      "tooltip": "",
-      "description": "",
-      "booksByProgress": "",
-      "notStarted": "",
-      "justStarted": "",
-      "gettingIntoIt": "",
-      "halfwayThrough": "",
-      "almostFinished": "",
-      "completed": "Selesai",
-      "tooltipLabel": ""
+      "chartLabel": "",
+      "markerYearAgo": "",
+      "axisMonth": "Bulan",
+      "axisCumulativeBooks": "",
+      "legendBooksAdded": "",
+      "legendBooksFinished": "",
+      "insightCurrentBacklog": "",
+      "legendBacklog": "",
+      "insightLastTwelveMonths": "",
+      "insightLastTwelveMonthsDetail": "",
+      "insightMostAdded": ""
     },
-    "ratingTaste": {
+    "ratingComparison": {
       "title": "",
-      "tooltip": "",
       "description": "",
-      "booksAnalyzed": "",
-      "axisExternalRating": "",
+      "chartLabel": "",
+      "axisOtherReaders": "",
       "axisPersonalRating": "",
-      "tooltipUnknownBook": "",
-      "tooltipYourRating": "",
-      "tooltipExternalRating": "",
-      "tooltipDifference": "",
-      "tooltipCategory": "",
-      "quadrantHiddenGems": "",
-      "quadrantPopularFavorites": "",
-      "quadrantAgreedMisses": "",
-      "quadrantOverrated": "",
-      "quadrantDescHiddenGems": "",
-      "quadrantDescPopularFavorites": "",
-      "quadrantDescAgreedMisses": "",
-      "quadrantDescOverrated": "",
-      "tasteProfile": "",
-      "avgDeviation": "",
-      "uniqueTaste": "",
-      "mainstream": "Arus Utama",
-      "balanced": "Seimbang"
+      "books": "",
+      "rateHigher": "",
+      "rateLower": "",
+      "averageLabel": "",
+      "averageHigher": "",
+      "averageLower": "",
+      "averageSame": "",
+      "averageSameDetail": "",
+      "higher": "",
+      "same": "",
+      "sameDetail": "",
+      "lower": "",
+      "bookCount": "",
+      "booksCount": ""
     },
     "seriesProgress": {
       "title": "",
-      "tooltip": "",
-      "description": "",
-      "series": "Seri",
-      "avgCompletion": "",
-      "topRated": "",
       "seriesBreakdown": "",
       "ofTotal": "",
       "searchSeries": "",
@@ -4653,6 +4283,8 @@
       "inProgress": "",
       "completed": "Selesai",
       "notStarted": "",
+      "statusFilterLabel": "",
+      "sortLabel": "",
       "sortByProgress": "",
       "sortByRating": "",
       "sortByBooks": "",
@@ -4664,158 +4296,113 @@
       "abandoned": "Ditinggalkan",
       "wontRead": "",
       "unread": "Belum Dibaca",
-      "booksRead": "",
-      "inSeriesHint": "",
       "next": "Berikutnya:",
-      "axisCompletion": "",
-      "tooltipRead": "",
-      "tooltipSeriesTotal": "",
-      "tooltipYourRating": "",
       "noMatchingSearch": "",
       "pageInfo": "",
-      "noData": "",
-      "noDataHint": ""
+      "chartLabel": "",
+      "averageProgress": "",
+      "acrossSeries": "",
+      "axisNumberOfBooks": "",
+      "axisSeries": "",
+      "readOfBooks": "",
+      "personalRating": "",
+      "personalRatingValue": ""
     },
-    "pageTurner": {
+    "daysToFinish": {
       "title": "",
-      "tooltip": "",
-      "description": "",
-      "mostGripping": "",
-      "avgGripScore": "",
-      "guiltyPleasure": "",
-      "sessionDurationTrend": "",
-      "gapBetweenSessionsTrend": "",
-      "finishBurst": "",
-      "increasing": "",
-      "decreasing": "",
-      "steady": "",
-      "shrinking": "Menyusut",
-      "growing": "Tumbuh",
-      "axisGripScore": "",
-      "gripScore": "",
-      "tooltipGripScore": "",
-      "tooltipSessions": "",
-      "tooltipAvgSession": "",
-      "tooltipRating": ""
+      "chartLabel": "",
+      "axisTimeToFinish": "",
+      "axisNumberOfBooks": "",
+      "underAWeek": "",
+      "oneToTwoWeeks": "",
+      "twoToFourWeeks": "",
+      "oneToTwoMonths": "",
+      "twoToThreeMonths": "",
+      "threeMonthsOrMore": "",
+      "books": "",
+      "untitled": "",
+      "andMore": "",
+      "booksFinished": "",
+      "withSessions": "",
+      "median": "",
+      "quickest": "",
+      "longest": ""
     },
-    "completionRace": {
+    "readingDropOff": {
       "title": "",
-      "tooltip": "",
       "description": "",
-      "previousYear": "",
-      "nextYear": "",
-      "books": "Buku",
-      "sessions": "Sesi",
-      "avgDays": "",
-      "medianDays": "",
-      "fastest": "Tercepat",
-      "slowest": "Terlambat",
-      "axisDaysSinceFirstSession": "",
-      "axisProgress": "",
-      "tooltipDayProgress": "",
-      "noData": "",
-      "noDataHint": ""
-    },
-    "readingSurvival": {
-      "title": "",
-      "tooltip": "",
-      "description": "",
-      "started": "Dimulai",
+      "chartLabel": "",
       "completionRate": "",
-      "medianDropout": "",
-      "dangerZone": "",
-      "survivalRate": "",
-      "axisProgressThreshold": "",
-      "axisBooksSurviving": "",
-      "tooltipProgress": "",
-      "tooltipSurvival": "",
-      "noData": "",
-      "noDataHint": ""
+      "stoppedBooks": "",
+      "stoppedBook": "",
+      "booksRemaining": "",
+      "axisProgress": "",
+      "axisBooksRemaining": "",
+      "tooltipProgress": ""
     },
     "readingClock": {
       "title": "",
-      "tooltip": "",
-      "description": "",
+      "chartLabel": "",
+      "everyDay": "",
+      "allTime": "",
       "peakHour": "",
-      "totalRead": "",
-      "readerType": "",
-      "nightOwl": "",
-      "earlyBird": "",
-      "balanced": "Seimbang",
-      "tooltipReading": "",
-      "noData": "",
-      "noDataHint": ""
+      "readingTime": ""
     },
-    "bookLength": {
+    "ratingsByLength": {
       "title": "",
-      "tooltip": "",
-      "description": "",
-      "booksAnalyzed": "",
-      "sweetSpot": "",
-      "highestRated": "",
+      "chartLabel": "",
+      "bestLength": "",
       "axisPageCount": "",
       "axisPersonalRating": "",
-      "tooltipUnknownBook": "",
-      "tooltipPages": "",
-      "tooltipRating": "",
-      "tooltipStatus": "",
-      "statusRead": "Baca",
-      "statusReading": "Membaca",
-      "statusAbandoned": "Ditinggalkan",
-      "statusOther": "Lainnya",
-      "trend": "Tren"
+      "averageRating": "",
+      "pageCount": "",
+      "books": "",
+      "averageHere": "",
+      "highestAverage": "",
+      "bestLengthDetail": "",
+      "bookCount": "",
+      "booksCount": ""
     },
     "bookFlow": {
       "title": "",
-      "tooltip": "",
       "description": "",
+      "chartLabel": "",
       "totalBooks": "",
-      "busiestQuarter": "",
-      "topStatus": "",
-      "avgRating": "",
-      "completionRate": "",
+      "read": "",
+      "readOfLibrary": "",
+      "readOfLibraryBook": "",
       "colAdded": "Ditambahkan",
       "colStatus": "",
       "colRating": "",
-      "noData": "",
-      "noDataHint": ""
+      "statusRead": "",
+      "statusReading": "",
+      "statusUnread": "",
+      "statusPaused": "",
+      "statusAbandoned": "",
+      "ratingHigh": "",
+      "ratingMid": "",
+      "ratingLow": "",
+      "ratingUnrated": "",
+      "busiestYear": "",
+      "busiestYearBooks": "",
+      "busiestYearBook": "",
+      "earlierYears": "",
+      "unknownYear": ""
     },
-    "readingDebt": {
+    "ratingsByDecade": {
       "title": "",
-      "tooltip": "",
-      "description": "",
-      "booksAdded": "",
-      "booksFinished": "",
-      "backlog": "",
-      "currentBacklog": "",
-      "trendLabel": "Tren",
-      "growing": "",
-      "shrinking": "",
-      "noData": "",
-      "noDataHint": ""
-    },
-    "publicationEra": {
-      "title": "",
-      "tooltip": "",
-      "description": "",
+      "chartLabel": "",
       "bestDecade": "",
-      "avgRating": "",
-      "booksRated": "",
-      "noData": "",
-      "noDataHint": ""
-    },
-    "sessionArchetypes": {
-      "title": "",
-      "tooltip": "",
-      "description": "",
-      "sessions": "",
-      "dominantType": "",
-      "archetype_morning": "",
-      "archetype_afternoon": "",
-      "archetype_evening": "",
-      "archetype_night": "",
-      "noData": "",
-      "noDataHint": ""
+      "axisDecade": "",
+      "axisPersonalRating": "",
+      "books": "",
+      "averageHere": "",
+      "averageRating": "",
+      "highestAverage": "",
+      "bestDecadeDetail": "",
+      "decadeLabel": "",
+      "bookCount": "",
+      "booksCount": ""
     }
   },
   "magicShelf": {
@@ -4961,24 +4548,6 @@
       "yes": "Ya",
       "no": "Tidak"
     },
-    "contentRatings": {
-      "everyone": "Semua Orang",
-      "teen": "Remaja",
-      "mature": "Dewasa",
-      "adult": "Dewasa",
-      "explicit": "Eksplisit"
-    },
-    "readStatuses": {
-      "unread": "Belum Dibaca",
-      "reading": "Membaca",
-      "reReading": "",
-      "read": "Baca",
-      "partiallyRead": "",
-      "paused": "Jeda",
-      "wontRead": "",
-      "abandoned": "Ditinggalkan",
-      "unset": ""
-    },
     "seriesStatuses": {
       "reading": "",
       "completed": "",
@@ -5100,74 +4669,6 @@
     }
   },
   "authorBrowser": {
-    "pageTitle": "",
-    "browseAllAuthors": "",
-    "searchPlaceholder": "",
-    "noAuthorsFound": "",
-    "sort": {
-      "name": "",
-      "bookCount": "",
-      "matched": "",
-      "recentlyAdded": "",
-      "recentlyRead": "",
-      "readingProgress": "",
-      "avgRating": "",
-      "photo": "",
-      "seriesCount": ""
-    },
-    "filters": {
-      "all": "",
-      "matchStatus": "",
-      "matched": "",
-      "unmatched": "",
-      "photoStatus": "",
-      "hasPhoto": "",
-      "noPhoto": "",
-      "readStatus": "",
-      "allRead": "",
-      "someRead": "",
-      "inProgress": "",
-      "unread": "",
-      "bookCount": "",
-      "library": "",
-      "genre": "",
-      "reset": ""
-    },
-    "footer": {
-      "selected": "",
-      "autoMatch": "",
-      "deleteSelected": "",
-      "selectAll": "",
-      "deselectAll": ""
-    },
-    "toast": {
-      "deleteSuccessSummary": "",
-      "deleteSuccessDetail": "",
-      "deleteFailedSummary": "",
-      "deleteFailedDetail": "",
-      "autoMatchSuccessSummary": "",
-      "autoMatchSuccessDetail": "",
-      "autoMatchFailedSummary": "",
-      "autoMatchFailedDetail": "",
-      "quickMatchSuccessSummary": "",
-      "quickMatchSuccessDetail": "",
-      "quickMatchFailedSummary": "",
-      "quickMatchFailedDetail": "",
-      "deleteSelectedSuccessSummary": "",
-      "deleteSelectedSuccessDetail": ""
-    },
-    "card": {
-      "matched": "",
-      "quickMatch": "",
-      "book": "",
-      "books": "",
-      "menu": {
-        "viewAuthor": "",
-        "editAuthor": "",
-        "quickMatch": "",
-        "deleteAuthor": ""
-      }
-    },
     "editor": {
       "nameLabel": "",
       "asinLabel": "",
@@ -5184,11 +4685,8 @@
       "toast": {
         "successSummary": "",
         "successDetail": "",
-        "errorSummary": "",
-        "errorDetail": "",
         "photoUploadedSummary": "",
-        "photoUploadedDetail": "",
-        "photoUploadErrorDetail": ""
+        "photoUploadedDetail": ""
       }
     },
     "detail": {
@@ -5234,9 +4732,7 @@
         "searchFailedSummary": "",
         "searchFailedDetail": "",
         "matchSuccessSummary": "",
-        "matchSuccessDetail": "",
-        "matchFailedSummary": "",
-        "matchFailedDetail": ""
+        "matchSuccessDetail": ""
       }
     }
   },
@@ -5253,26 +4749,39 @@
       "apply": "",
       "moveUp": "",
       "moveDown": "",
-      "flipDirection": ""
+      "flipDirection": "",
+      "saveAsDefault": ""
     },
     "chips": {
-      "removeSearch": ""
+      "removeSearch": "",
+      "removeExcluded": ""
     },
     "rail": {
       "searchValues": "",
       "searchFields": "",
+      "searchAuthors": "",
+      "clearSearch": "",
       "searchScope": {
         "allBooks": "",
         "library": "",
         "shelf": "",
         "magicShelf": "",
-        "unshelved": ""
+        "unshelved": "",
+        "authors": "",
+        "dashboardRow": ""
       },
       "noMatches": "",
       "minUnit": "",
       "maxUnit": "",
       "min": "",
-      "max": ""
+      "max": "",
+      "excluded": "",
+      "exclude": "",
+      "excludeValue": "",
+      "matchOptions": "",
+      "matchAny": "",
+      "matchAll": "",
+      "all": ""
     },
     "book": {
       "empty": "",
@@ -5300,7 +4809,6 @@
       "density": "Ukuran",
       "smallerCards": "",
       "largerCards": "",
-      "showFilters": "",
       "columns": "",
       "resetColumns": ""
     },
@@ -5315,7 +4823,47 @@
       "lockUnlockMetadata": "Kunci/Buka kunci metadata"
     },
     "filterPage": {
-      "show": ""
+      "show": "",
+      "showAuthors": ""
+    },
+    "author": {
+      "empty": "",
+      "filteredEmpty": "",
+      "loadError": "",
+      "pageError": ""
+    }
+  },
+  "author": {
+    "card": {
+      "book": "",
+      "books": "",
+      "select": "",
+      "photoAlt": "",
+      "menu": ""
+    },
+    "bulk": {
+      "autoMatch": "",
+      "autoMatchResult": "",
+      "deleteHeader": "",
+      "deleteMessage": ""
+    },
+    "menu": {
+      "label": "",
+      "quickMatch": "",
+      "deleteMessage": ""
+    },
+    "fields": {
+      "name": "",
+      "surname": "",
+      "bookCount": "",
+      "seriesCount": "",
+      "hasPhoto": "",
+      "hasAsin": "",
+      "hasDescription": ""
+    },
+    "quickMatch": {
+      "successSummary": "",
+      "successDetail": ""
     }
   }
 }

@@ -51,7 +51,6 @@
                   [loading]="isGeneratingCover"
                   [disabled]="book.metadata!['coverLocked'] || isGeneratingCover" />
                 <p-button
-                  [disabled]="book.metadata!['coverLocked']"
                   outlined
                   size="small"
                   icon="pi pi-search"
@@ -63,7 +62,6 @@
                   [chooseStyleClass]="'p-button-sm p-button-outlined p-button-danger'"
                   [pTooltip]="t('uploadCoverTooltip')"
                   tooltipPosition="top"
-                  [disabled]="book.metadata!['coverLocked']"
                   name="file"
                   [url]="getUploadCoverUrl()"
                   mode="basic"
@@ -72,8 +70,7 @@
                   (onUpload)="onUpload($event)"
                   (onError)="onUploadError($event)"
                   [auto]="true"
-                  (onBeforeUpload)="onBeforeSend()">
-                </p-fileupload>
+                  (onBeforeUpload)="onBeforeSend()" />
                 <p-button
                   icon="pi pi-link"
                   (onClick)="toggleCoverUrlInput()"
@@ -82,8 +79,7 @@
                   [outlined]="true"
                   styleClass="cover-url-btn"
                   size="small"
-                  [disabled]="book.metadata!['coverLocked'] || isCoverUrlUploading">
-                </p-button>
+                  [disabled]="book.metadata?.coverLocked || isCoverUrlUploading" />
                 @if (!book.metadata!['coverLocked']) {
                   <p-button [pTooltip]="t('lockCoverTooltip')" tooltipPosition="top" size="small" icon="pi pi-lock-open" [outlined]="true" (onClick)="toggleLock('thumbnailUrl')" severity="success" />
                 }
@@ -104,8 +100,7 @@
                     icon="pi pi-check"
                     size="small"
                     [loading]="isCoverUrlUploading"
-                    (onClick)="submitCoverUrl()">
-                  </p-button>
+                    (onClick)="submitCoverUrl()" />
                 </div>
               }
             </div>
@@ -150,7 +145,6 @@
                   [loading]="isGeneratingAudiobookCover"
                   [disabled]="book.metadata!['audiobookCoverLocked'] || isGeneratingAudiobookCover" />
                 <p-button
-                  [disabled]="book.metadata!['audiobookCoverLocked']"
                   outlined
                   size="small"
                   icon="pi pi-search"
@@ -162,7 +156,6 @@
                   [chooseStyleClass]="'p-button-sm p-button-outlined p-button-danger'"
                   [pTooltip]="t('uploadAudiobookCoverTooltip')"
                   tooltipPosition="top"
-                  [disabled]="book.metadata!['audiobookCoverLocked']"
                   name="file"
                   [url]="getUploadAudiobookCoverUrl()"
                   mode="basic"
@@ -171,8 +164,7 @@
                   (onUpload)="onAudiobookCoverUpload($event)"
                   (onError)="onUploadError($event)"
                   [auto]="true"
-                  (onBeforeUpload)="onBeforeSend()">
-                </p-fileupload>
+                  (onBeforeUpload)="onBeforeSend()" />
                 <p-button
                   icon="pi pi-link"
                   (onClick)="toggleAudiobookCoverUrlInput()"
@@ -181,8 +173,7 @@
                   [outlined]="true"
                   styleClass="cover-url-btn"
                   size="small"
-                  [disabled]="book.metadata!['audiobookCoverLocked'] || isAudiobookCoverUrlUploading">
-                </p-button>
+                  [disabled]="book.metadata?.audiobookCoverLocked || isAudiobookCoverUrlUploading" />
                 @if (!book.metadata!['audiobookCoverLocked']) {
                   <p-button [pTooltip]="t('lockCoverTooltip')" tooltipPosition="top" size="small" icon="pi pi-lock-open" [outlined]="true" (onClick)="toggleLock('audiobookCover')" severity="success" />
                 }
@@ -203,8 +194,7 @@
                     icon="pi pi-check"
                     size="small"
                     [loading]="isAudiobookCoverUrlUploading"
-                    (onClick)="submitAudiobookCoverUrl()">
-                  </p-button>
+                    (onClick)="submitAudiobookCoverUrl()" />
                 </div>
               }
             </div>
@@ -263,38 +253,32 @@
             <div class="field-group authors-field">
               <label for="authors">{{ t('authors') }} @if (isEmbeddable('authors', book)) { <i class="pi pi-file-export embeddable-indicator" [pTooltip]="t('writtenToFileTooltip')" tooltipPosition="top"></i> }</label>
               <div class="field-with-lock authors-lock-wrapper">
-                <div class="author-chips-container" [class.disabled]="metadataForm.get('authors')?.disabled"
+                <div class="author-chips-container"
                      cdkDropList cdkDropListOrientation="mixed"
-                     [cdkDropListDisabled]="metadataForm.get('authors')?.disabled"
                      (cdkDropListDropped)="dropAuthor($event)">
                   @for (author of metadataForm.get('authors')!.value; track $index) {
                     <span class="author-chip" [class.main-author]="$first" cdkDrag>
                       @if ($first) { <span class="main-author-badge">m</span> }
                       {{ author }}
-                      @if (!metadataForm.get('authors')?.disabled) {
-                        <i
-                          class="pi pi-times author-chip-remove"
-                          role="button"
-                          tabindex="0"
-                          (click)="removeAuthor($index)"
-                          (keydown.enter)="removeAuthor($index)"></i>
-                      }
+                      <i
+                        class="pi pi-times author-chip-remove"
+                        role="button"
+                        tabindex="0"
+                        (click)="removeAuthor($index)"
+                        (keydown.enter)="removeAuthor($index)"></i>
                     </span>
                   }
-                  @if (!metadataForm.get('authors')?.disabled) {
-                    <p-autoComplete
-                      class="author-add-input"
-                      [(ngModel)]="authorInputValue"
-                      [ngModelOptions]="{ standalone: true }"
-                      [suggestions]="filteredAuthors"
-                      [forceSelection]="false"
-                      [dropdown]="false"
-                      (completeMethod)="filterAuthors($event)"
-                      (onKeyUp)="onAuthorInputKeyUp($event)"
-                      (onSelect)="onAuthorInputSelect($event)"
-                      placeholder="Add author..."
-                    />
-                  }
+                  <p-autoComplete
+                    class="author-add-input"
+                    [(ngModel)]="authorInputValue"
+                    [ngModelOptions]="{ standalone: true }"
+                    appFacetSuggestions="author"
+                    [forceSelection]="false"
+                    [dropdown]="false"
+                    (onKeyUp)="onAuthorInputKeyUp($event)"
+                    (onSelect)="onAuthorInputSelect($event)"
+                    placeholder="Add author..."
+                  />
                 </div>
                 @if (!book.metadata!['authorsLocked']) {
                   <p-button icon="pi pi-lock-open" [outlined]="true" (onClick)="toggleLock('authors')" severity="success" />
@@ -313,10 +297,9 @@
                   inputId="publisher"
                   [multiple]="false"
                   [dropdown]="false"
-                  [suggestions]="filteredPublishers"
+                  appFacetSuggestions="publisher"
                   [forceSelection]="false"
-                  [showClear]="false"
-                  (completeMethod)="filterPublishers($event)" />
+                  [showClear]="false" />
                 @if (!book.metadata!['publisherLocked']) {
                   <p-button icon="pi pi-lock-open" [outlined]="true" (onClick)="toggleLock('publisher')" severity="success" />
                 }
@@ -357,10 +340,9 @@
                     formControlName="categories"
                     [multiple]="true"
                     [dropdown]="false"
-                    [suggestions]="filteredCategories"
+                    appFacetSuggestions="genre"
                     [forceSelection]="false"
                     [showClear]="true"
-                    (completeMethod)="filterCategories($event)"
                     (onKeyUp)="onAutoCompleteKeyUp('categories', $event)"
                     (onSelect)="onAutoCompleteSelect('categories', $event)" />
                 </div>
@@ -383,10 +365,9 @@
                     formControlName="moods"
                     [multiple]="true"
                     [dropdown]="false"
-                    [suggestions]="filteredMoods"
+                    appFacetSuggestions="mood"
                     [forceSelection]="false"
                     [showClear]="true"
-                    (completeMethod)="filterMoods($event)"
                     (onKeyUp)="onAutoCompleteKeyUp('moods', $event)"
                     (onSelect)="onAutoCompleteSelect('moods', $event)" />
                 </div>
@@ -406,10 +387,9 @@
                     formControlName="tags"
                     [multiple]="true"
                     [dropdown]="false"
-                    [suggestions]="filteredTags"
+                    appFacetSuggestions="tag"
                     [forceSelection]="false"
                     [showClear]="true"
-                    (completeMethod)="filterTags($event)"
                     (onKeyUp)="onAutoCompleteKeyUp('tags', $event)"
                     (onSelect)="onAutoCompleteSelect('tags', $event)" />
                 </div>
@@ -433,10 +413,9 @@
                   inputId="seriesName"
                   [multiple]="false"
                   [dropdown]="false"
-                  [suggestions]="filteredSeries"
+                  appFacetSuggestions="series"
                   [forceSelection]="false"
-                  [showClear]="false"
-                  (completeMethod)="filterSeries($event)" />
+                  [showClear]="false" />
                 @if (!book.metadata!['seriesNameLocked']) {
                   <p-button icon="pi pi-lock-open" [outlined]="true" (onClick)="toggleLock('seriesName')" severity="success" />
                 }
@@ -709,10 +688,10 @@
         @if (providerSectionExpanded) {
           <div class="collapsible-content">
             <div class="field-row metadata-ids-row">
-              @for (field of providerFields.fields(); track field.name) {
+              @for (field of providerFields; track field.name) {
                 @if (isFieldVisible(field.name)) {
                   <div class="field-group metadata-id-field">
-                    <label [for]="field.name">{{ providerFields.label(field.name) }} @if (isEmbeddable(field.name, book)) { <i class="pi pi-file-export embeddable-indicator" [pTooltip]="t('writtenToFileTooltip')" tooltipPosition="top"></i> }</label>
+                    <label [for]="field.name">{{ field.labelKey | transloco }} @if (isEmbeddable(field.name, book)) { <i class="pi pi-file-export embeddable-indicator" [pTooltip]="t('writtenToFileTooltip')" tooltipPosition="top"></i> }</label>
                     <div class="field-with-lock">
                       <input pSize="small" pInputText [id]="field.name" [formControlName]="field.name"/>
                       @if (!book.metadata![field.lockName]) {

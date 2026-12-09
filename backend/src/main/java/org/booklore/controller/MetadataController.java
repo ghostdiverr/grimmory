@@ -103,7 +103,8 @@ public class MetadataController {
     @PostMapping("/metadata/manage/consolidate")
     @PreAuthorize("@securityUtil.canBulkEditMetadata() or @securityUtil.isAdmin()")
     public ResponseEntity<Void> mergeMetadata(@Parameter(description = "Merge metadata request") @Validated @RequestBody MergeMetadataRequest request) {
-        metadataManagementService.consolidateMetadata(request.getMetadataType(), request.getTargetValues(), request.getValuesToMerge());
+        List<String> valuesToMerge = metadataManagementService.resolve(request.getMetadataType(), request.getValuesToMerge(), request.isSelectAll(), request.getSearch(), request.getExcludedValues());
+        metadataManagementService.consolidateMetadata(request.getMetadataType(), request.getTargetValues(), valuesToMerge);
         return ResponseEntity.noContent().build();
     }
 
@@ -121,7 +122,8 @@ public class MetadataController {
     @PostMapping("/metadata/manage/delete")
     @PreAuthorize("@securityUtil.canBulkEditMetadata() or @securityUtil.isAdmin()")
     public ResponseEntity<Void> deleteMetadata(@Parameter(description = "Delete metadata request") @Validated @RequestBody DeleteMetadataRequest request) {
-        metadataManagementService.deleteMetadata(request.getMetadataType(), request.getValuesToDelete());
+        List<String> valuesToDelete = metadataManagementService.resolve(request.getMetadataType(), request.getValuesToDelete(), request.isSelectAll(), request.getSearch(), request.getExcludedValues());
+        metadataManagementService.deleteMetadata(request.getMetadataType(), valuesToDelete);
         return ResponseEntity.noContent().build();
     }
 
@@ -141,6 +143,7 @@ public class MetadataController {
     @Operation(summary = "Get detailed metadata from provider", description = "Fetch full metadata details for a specific item from a provider. Requires metadata edit permission or admin.")
     @ApiResponse(responseCode = "200", description = "Detailed metadata returned successfully")
     @GetMapping("/metadata/detail/{provider}/{providerItemId}")
+    @Deprecated(since="3.6.0", forRemoval = true)
     @PreAuthorize("@securityUtil.canEditMetadata() or @securityUtil.isAdmin()")
     public ResponseEntity<BookMetadata> getDetailedProviderMetadata(
             @Parameter(description = "Metadata provider") @PathVariable MetadataProvider provider,

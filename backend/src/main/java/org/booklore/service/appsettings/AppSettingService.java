@@ -470,6 +470,9 @@ public class AppSettingService {
                 .applebooksId(nullProvider)
                 .applebooksRating(nullProvider)
                 .applebooksReviewCount(nullProvider)
+                .doubanId(nullProvider)
+                .doubanRating(nullProvider)
+                .doubanReviewCount(nullProvider)
                 .moods(nullProvider)
                 .tags(nullProvider)
                 .build();
@@ -513,6 +516,9 @@ public class AppSettingService {
                 .applebooksId(true)
                 .applebooksRating(true)
                 .applebooksReviewCount(true)
+                .doubanId(true)
+                .doubanRating(true)
+                .doubanReviewCount(true)
                 .moods(true)
                 .tags(true)
                 .build();
@@ -666,6 +672,9 @@ public class AppSettingService {
         fields.setApplebooksId(true);
         fields.setApplebooksRating(true);
         fields.setApplebooksReviewCount(true);
+        fields.setDoubanId(true);
+        fields.setDoubanRating(true);
+        fields.setDoubanReviewCount(true);
         return fields;
     }
 }

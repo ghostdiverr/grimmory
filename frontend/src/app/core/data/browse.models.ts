@@ -10,6 +10,7 @@ export interface BrowsePageMetadata {
   totalElements: number;
   totalPages: number;
   cursor: string;
+  totalMembers?: number;
 }
 
 export interface BrowsePage<T> {
@@ -37,7 +38,6 @@ export interface BrowseFacetIndex {
   sortTokens: string[];
 }
 
-export type BrowseFacetLogic = 'and' | 'or' | 'not';
 export type BrowseSortDirection = 'asc' | 'desc';
 
 export interface BrowseSortTerm<Key extends string = string> {

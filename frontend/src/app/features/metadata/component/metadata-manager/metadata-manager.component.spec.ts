@@ -1,132 +1,193 @@
-import {ChangeDetectorRef, signal} from '@angular/core';
 import {TestBed} from '@angular/core/testing';
-import {BehaviorSubject, of, throwError} from 'rxjs';
+import {HttpTestingController, TestRequest} from '@angular/common/http/testing';
+import {BehaviorSubject, map, of} from 'rxjs';
 import {beforeEach, describe, expect, it, vi} from 'vitest';
 import {TranslocoService} from '@jsverse/transloco';
-import {ActivatedRoute, Router} from '@angular/router';
+import {ActivatedRoute, convertToParamMap, Router} from '@angular/router';
 import {MessageService} from '@openng/optimus-ui/api';
 
-import {Book} from '../../../book/model/book.model';
 import {BookMetadataManageService} from '../../../book/service/book-metadata-manage.service';
-import {BookService} from '../../../book/service/book.service';
+import {BookQueryService} from '../../../book/data/book-query.service';
+import {AuthService} from '../../../../shared/service/auth.service';
+import {createAuthServiceStub, createQueryClientHarness} from '../../../../core/testing/query-testing';
 import {PageTitleService} from '../../../../shared/service/page-title.service';
-import {LanguageOption, LanguageService} from '../../../../shared/services/language.service';
+import {LanguageService} from '../../../../shared/services/language.service';
 import {MetadataManagerComponent} from './metadata-manager.component';
 
 describe('MetadataManagerComponent', () => {
-  const books = signal<Book[]>([]);
-  const isBooksLoading = signal(false);
   const add = vi.fn();
   const navigate = vi.fn(() => Promise.resolve(true));
   const setPageTitle = vi.fn();
   const translate = vi.fn((key: string) => `translated:${key}`);
-  const consolidateMetadata = vi.fn(() => of(void 0));
-  const deleteMetadata = vi.fn(() => of(void 0));
-  const normalizeLanguages = vi.fn(() => of(void 0));
-  const getLanguages = vi.fn(() => of([] as LanguageOption[]));
   let queryParams$: BehaviorSubject<Record<string, unknown>>;
+  let http: HttpTestingController;
 
   beforeEach(() => {
     add.mockClear();
     navigate.mockClear();
     setPageTitle.mockClear();
     translate.mockClear();
-    consolidateMetadata.mockClear();
-    deleteMetadata.mockClear();
-    normalizeLanguages.mockClear();
-    normalizeLanguages.mockReturnValue(of(void 0));
-    getLanguages.mockClear();
-    getLanguages.mockReturnValue(of([]));
-    books.set([]);
-    isBooksLoading.set(false);
     queryParams$ = new BehaviorSubject<Record<string, unknown>>({});
+    const harness = createQueryClientHarness();
+    harness.queryClient.setDefaultOptions({queries: {retry: false}});
 
     TestBed.configureTestingModule({
       providers: [
-        {provide: BookService, useValue: {books, isBooksLoading}},
-        {provide: BookMetadataManageService, useValue: {consolidateMetadata, deleteMetadata, normalizeLanguages}},
+        ...harness.providers,
+        {provide: LanguageService, useValue: {getLanguages: () => of([{code: 'fr', name: 'French'}])}},
+        BookQueryService,
+        BookMetadataManageService,
+        {provide: AuthService, useValue: createAuthServiceStub()},
         {provide: PageTitleService, useValue: {setPageTitle}},
         {provide: TranslocoService, useValue: {translate}},
         {provide: MessageService, useValue: {add}},
-        {provide: ActivatedRoute, useValue: {queryParams: queryParams$}},
+        {provide: ActivatedRoute, useValue: {queryParamMap: queryParams$.pipe(map(convertToParamMap))}},
         {provide: Router, useValue: {navigate}},
-        {provide: LanguageService, useValue: {getLanguages}},
-        {provide: ChangeDetectorRef, useValue: {detectChanges: vi.fn()}},
       ]
     });
+    http = TestBed.inject(HttpTestingController);
   });
-
-  function createBook(id: number, metadata: Partial<Book['metadata']> = {}): Book {
-    return {
-      id,
-      title: `Book ${id}`,
-      libraryId: 1,
-      libraryName: 'Library',
-      metadata: {
-        bookId: id,
-        ...metadata,
-      },
-    };
-  }
 
   function createComponent() {
     return TestBed.runInInjectionContext(() => new MetadataManagerComponent());
   }
 
-  it('aggregates metadata once books finish loading', () => {
-    books.set([
-      createBook(1, {
-        authors: ['Alice', 'Bob'],
-        categories: ['Fantasy'],
-        moods: ['Cozy'],
-        tags: ['magic'],
-        seriesName: 'Series A',
-        publisher: 'Pub One',
-        language: 'en',
-      }),
-      createBook(2, {
-        authors: ['Alice'],
-        categories: ['Fantasy', 'Adventure'],
-        moods: ['Epic'],
-        tags: ['magic', 'epic'],
-        seriesName: 'Series A',
-        publisher: 'Pub Two',
-        language: 'fr',
-      }),
-    ]);
-
+  it('displays normalized language names and retains unknown codes', () => {
     const component = createComponent();
-    TestBed.flushEffects();
-
-    expect(component.loading()).toBe(false);
-    expect(component.authors[0]).toEqual({value: 'Alice', count: 2, bookIds: [1, 2], selected: false});
-    expect(component.categories[0]).toEqual({value: 'Fantasy', count: 2, bookIds: [1, 2], selected: false});
-    expect(component.series).toEqual([{value: 'Series A', count: 2, bookIds: [1, 2], selected: false}]);
-    expect(component.publishers).toEqual([
-      {value: 'Pub One', count: 1, bookIds: [1], selected: false},
-      {value: 'Pub Two', count: 1, bookIds: [2], selected: false},
-    ]);
-    expect(component.languages).toEqual([
-      {value: 'en', count: 1, bookIds: [1], selected: false},
-      {value: 'fr', count: 1, bookIds: [2], selected: false},
-    ]);
+    component.ngOnInit();
+    expect(component.getLanguageDisplay('fr')).toBe('French (fr)');
+    expect(component.isNormalizedLanguage('fr')).toBe(true);
+    expect(component.getLanguageDisplay('unknown')).toBe('unknown');
+    expect(component.isNormalizedLanguage('unknown')).toBe(false);
   });
 
-  it('waits for the book list to finish loading before extracting metadata', () => {
-    books.set([createBook(1, {authors: ['Alice']})]);
-    isBooksLoading.set(true);
-
+  it('normalizes languages and clears the pending state on success', () => {
     const component = createComponent();
-    TestBed.flushEffects();
+    component.normalizeAllLanguages();
+    expect(component.normalizing()).toBe(true);
+    const request = http.expectOne(req => req.url.endsWith('/metadata/manage/normalize-languages'));
+    expect(request.request.method).toBe('POST');
+    request.flush(null);
+    expect(component.normalizing()).toBe(false);
+    expect(add).toHaveBeenCalledWith(expect.objectContaining({severity: 'success'}));
+  });
 
-    expect(component.loading()).toBe(true);
-    expect(component.authors).toEqual([]);
+  it('clears the pending state and reports normalization errors', () => {
+    const component = createComponent();
+    component.normalizeAllLanguages();
+    http.expectOne(req => req.url.endsWith('/metadata/manage/normalize-languages'))
+      .flush(null, {status: 500, statusText: 'Server Error'});
+    expect(component.normalizing()).toBe(false);
+    expect(add).toHaveBeenCalledWith(expect.objectContaining({severity: 'error'}));
+  });
 
-    isBooksLoading.set(false);
-    TestBed.flushEffects();
+  function expectFacetPage(page: number): TestRequest {
+    TestBed.tick();
+    return http.expectOne(req =>
+      req.url.endsWith('/api/v1/books/facets/author')
+      && (req.params.get('page') ?? '0') === String(page));
+  }
 
-    expect(component.loading()).toBe(false);
-    expect(component.authors).toEqual([{value: 'Alice', count: 1, bookIds: [1], selected: false}]);
+  function facetResponse(values: [string, number][], hasNext: boolean) {
+    return {
+      links: hasNext ? [{rel: 'next', href: '', type: 'application/json'}] : [],
+      facets: [{
+        metadata: {rel: 'facet', key: 'author', title: 'Authors'},
+        links: values.map(([value, count]) => ({rel: 'facet', href: '', type: '', title: value, value, properties: {numberOfItems: count}})),
+      }],
+    };
+  }
+
+  async function expectCommand(path: string): Promise<TestRequest> {
+    let request: TestRequest | undefined;
+    await vi.waitFor(() => {
+      TestBed.tick();
+      request = http.expectOne(req => req.method === 'POST' && req.url.endsWith(path));
+    });
+    return request!;
+  }
+
+  async function settle(component: MetadataManagerComponent) {
+    await vi.waitFor(() => {
+      TestBed.tick();
+      expect(component.rowsQuery.isFetching()).toBe(false);
+    });
+  }
+
+  it('sends select all as the search with the unticked names left out', async () => {
+    const component = createComponent();
+    expectFacetPage(0).flush(facetResponse([['Alice', 3], ['Bob', 1]], true));
+    await settle(component);
+
+    component.setAllSelected(true);
+    component.setRowSelected({value: 'Bob', count: 1}, false);
+    component.openDeleteDialog('authors');
+    component.confirmDelete();
+
+    const request = await expectCommand('/api/v1/books/metadata/manage/delete');
+    expect(request.request.body).toEqual({metadataType: 'authors', selectAll: true, search: '', excludedValues: ['Bob']});
+  });
+
+  it('keeps ticks across pages and counts the books affected once', async () => {
+    const component = createComponent();
+    expectFacetPage(0).flush(facetResponse([['Alice', 3]], true));
+    await settle(component);
+    component.setRowSelected({value: 'Alice', count: 3}, true);
+
+    component.page.set(1);
+    expectFacetPage(1).flush(facetResponse([['Bob', 2]], false));
+    await settle(component);
+    component.setRowSelected({value: 'Bob', count: 2}, true);
+
+    component.openMergeDialog('authors');
+    TestBed.tick();
+    const count = http.expectOne(req => req.url.endsWith('/api/v1/books/page'));
+    expect(count.request.params.getAll('facet')).toEqual(['author:Alice', 'author:Bob']);
+    expect(count.request.params.get('size')).toBe('1');
+    count.flush({content: [], page: {number: 0, size: 1, totalElements: 4, totalPages: 4, cursor: ''}, links: []});
+
+    await vi.waitFor(() => expect(component.affectedBooks()).toBe(4));
+
+    component.mergeTarget = 'Alice';
+    component.confirmMerge();
+
+    const request = await expectCommand('/api/v1/books/metadata/manage/consolidate');
+    expect(request.request.body).toEqual({metadataType: 'authors', targetValues: ['Alice'], valuesToMerge: ['Alice', 'Bob']});
+  });
+
+  it('refuses to submit a merge after the selection is cleared', () => {
+    const component = createComponent();
+    component.setRowSelected({value: 'Alice', count: 3}, true);
+    component.setRowSelected({value: 'Bob', count: 2}, true);
+    component.openMergeDialog('authors');
+    component.clearSelection();
+
+    component.confirmMerge();
+
+    http.expectNone(req => req.url.endsWith('/api/v1/books/metadata/manage/consolidate'));
+    expect(add).toHaveBeenCalledWith(expect.objectContaining({severity: 'warn'}));
+  });
+
+  it('leaves a newly opened tab alone when an earlier delete finishes', async () => {
+    const component = createComponent();
+    component.ngOnInit();
+    expectFacetPage(0).flush(facetResponse([['Alice', 3]], false));
+    await settle(component);
+    component.setRowSelected({value: 'Alice', count: 3}, true);
+    component.openDeleteDialog('authors');
+    component.confirmDelete();
+    const request = await expectCommand('/api/v1/books/metadata/manage/delete');
+
+    queryParams$.next({tab: 'tags'});
+    expect(component.showDeleteDialog()).toBe(false);
+    component.page.set(1);
+    component.setRowSelected({value: 'Zebra', count: 1}, true);
+
+    request.flush(null);
+    await vi.waitFor(() => expect(component.deletingInProgress()).toBe(false));
+
+    expect(component.page()).toBe(1);
+    expect(component.selectedItems()).toEqual([{value: 'Zebra', count: 1}]);
   });
 
   it('tracks valid and invalid tabs from query params and updates the page title', () => {
@@ -135,12 +196,12 @@ describe('MetadataManagerComponent', () => {
     const component = createComponent();
     component.ngOnInit();
 
-    expect(component.activeTab).toBe('tags');
+    expect(component.activeTab()).toBe('tags');
     expect(setPageTitle).toHaveBeenCalledWith('translated:metadata.manager.title: translated:metadata.manager.tabs.tag');
 
     queryParams$.next({tab: 'invalid'});
 
-    expect(component.activeTab).toBe('authors');
+    expect(component.activeTab()).toBe('authors');
     expect(navigate).toHaveBeenCalledWith([], {
       relativeTo: expect.anything(),
       queryParams: {tab: 'authors'},
@@ -149,116 +210,20 @@ describe('MetadataManagerComponent', () => {
     });
   });
 
-  it('navigates when the active tab changes through the setter', () => {
+  it('navigates when a tab is selected', () => {
     const component = createComponent();
     component.ngOnInit();
     navigate.mockClear();
     setPageTitle.mockClear();
 
-    component.activeTab = 'categories';
+    component.selectTab('categories');
 
-    expect(component.activeTab).toBe('categories');
+    expect(component.activeTab()).toBe('categories');
     expect(setPageTitle).toHaveBeenCalledWith('translated:metadata.manager.title: translated:metadata.manager.tabs.genre');
     expect(navigate).toHaveBeenCalledWith([], {
       relativeTo: expect.anything(),
       queryParams: {tab: 'categories'},
       queryParamsHandling: 'merge',
-    });
-  });
-
-  it('toggles selections, selects similar values, filters tables, and navigates to filtered books', () => {
-    const component = createComponent();
-    component.authors = [
-      {value: 'Alice', count: 2, bookIds: [1, 2], selected: false},
-      {value: 'Al', count: 1, bookIds: [3], selected: false},
-      {value: 'Bob', count: 1, bookIds: [4], selected: false},
-    ];
-    const filterGlobal = vi.fn();
-
-    component.toggleAll('authors', true);
-    expect(component.authors.every(item => item.selected)).toBe(true);
-    expect(component.selectAllAuthors).toBe(true);
-
-    component.clearSelection('authors');
-    component.selectSimilar('authors', ' alice ');
-
-    expect(component.authors[0].selected).toBe(true);
-    expect(component.authors[1].selected).toBe(true);
-    expect(component.authors[2].selected).toBe(false);
-
-    component.filterGlobal({target: {value: 'magic'}} as unknown as Event, {filterGlobal});
-    expect(filterGlobal).toHaveBeenCalledWith('magic', 'contains');
-
-    component.onMetadataClick('authors', 'A&B');
-    expect(navigate).toHaveBeenCalledWith(['/all-books'], {
-      queryParams: {
-        facet: 'author:A&B',
-      }
-    });
-  });
-
-  describe('getLanguageDisplay', () => {
-    it('returns the localized name and code when the code is known', () => {
-      getLanguages.mockReturnValue(of([{code: 'fr', name: 'French'}, {code: 'en', name: 'English'}]));
-      const component = createComponent();
-      component.ngOnInit();
-
-      expect(component.getLanguageDisplay('fr')).toBe('French (fr)');
-    });
-
-    it('returns the raw code as fallback when the code is unknown', () => {
-      const component = createComponent();
-      component.ngOnInit();
-
-      expect(component.getLanguageDisplay('xx')).toBe('xx');
-    });
-  });
-
-  describe('isNormalizedLanguage', () => {
-    it('returns true for a code present in languageOptions', () => {
-      getLanguages.mockReturnValue(of([{code: 'fr', name: 'French'}]));
-      const component = createComponent();
-      component.ngOnInit();
-
-      expect(component.isNormalizedLanguage('fr')).toBe(true);
-    });
-
-    it('returns false for a code absent from languageOptions', () => {
-      getLanguages.mockReturnValue(of([{code: 'fr', name: 'French'}]));
-      const component = createComponent();
-      component.ngOnInit();
-
-      expect(component.isNormalizedLanguage('français')).toBe(false);
-    });
-
-    it('returns false for any code when options are empty', () => {
-      const component = createComponent();
-
-      expect(component.isNormalizedLanguage('en')).toBe(false);
-    });
-  });
-
-  describe('normalizeAllLanguages', () => {
-    it('sets loading state, calls the service, shows success toast, and resets state', () => {
-      const component = createComponent();
-
-      component.normalizeAllLanguages();
-
-      expect(component.normalizing()).toBe(false);
-      expect(component.loading()).toBe(false);
-      expect(normalizeLanguages).toHaveBeenCalledOnce();
-      expect(add).toHaveBeenCalledWith(expect.objectContaining({severity: 'success'}));
-    });
-
-    it('resets loading state and shows error toast on failure', () => {
-      normalizeLanguages.mockReturnValueOnce(throwError(() => new Error('fail')));
-      const component = createComponent();
-
-      component.normalizeAllLanguages();
-
-      expect(component.normalizing()).toBe(false);
-      expect(component.loading()).toBe(false);
-      expect(add).toHaveBeenCalledWith(expect.objectContaining({severity: 'error'}));
     });
   });
 });

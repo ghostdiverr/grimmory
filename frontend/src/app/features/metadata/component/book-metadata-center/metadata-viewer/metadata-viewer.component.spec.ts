@@ -7,7 +7,7 @@ import {beforeEach, describe, expect, it, vi} from 'vitest';
 import {ConfirmationService, MessageService, MenuItem} from '@openng/optimus-ui/api';
 import {TranslocoService} from '@jsverse/transloco';
 
-import {Book, BookFile, BookMetadata, BookRecommendation, ReadStatus} from '../../../../book/model/book.model';
+import {Book, BookFile, BookMetadata, ReadStatus} from '../../../../book/model/book.model';
 import {BookService} from '../../../../book/service/book.service';
 import {BookFileService} from '../../../../book/service/book-file.service';
 import {AppSettings} from '../../../../../shared/model/app-settings.model';
@@ -18,7 +18,8 @@ import {EmailService} from '../../../../settings/email-v2/email.service';
 import {BookDialogHelperService} from '../../../../book/service/book-dialog-helper.service';
 import {LibraryService} from '../../../../book/service/library.service';
 import {TaskHelperService} from '../../../../settings/task-management/task-helper.service';
-import {AuthorService} from '../../../../author-browser/service/author.service';
+import {QueryClient} from '@tanstack/angular-query';
+import {AuthorQueryService} from '../../../../author/data/author-query.service';
 import {Router} from '@angular/router';
 import {BookNavigationService} from '../../../../book/service/book-navigation.service';
 import {BookMetadataHostService} from '../../../../../shared/service/book-metadata-host.service';
@@ -61,8 +62,6 @@ describe('MetadataViewerComponent', () => {
   const resetProgress = vi.fn(() => of(void 0));
   const updatePersonalRating = vi.fn(() => of(void 0));
   const resetPersonalRating = vi.fn(() => of(void 0));
-  const getBooksInSeries = vi.fn(() => of([] as Book[]));
-  const findBookById = vi.fn();
 
   const downloadFile = vi.fn();
   const downloadAdditionalFile = vi.fn();
@@ -79,7 +78,6 @@ describe('MetadataViewerComponent', () => {
 
   const emailBookQuick = vi.fn(() => of(void 0));
   const refreshMetadataTask = vi.fn(() => of(void 0));
-  const getAuthorByName = vi.fn(() => of({id: 41}));
 
   const findLibraryById = vi.fn(() => ({allowedFormats: ['PDF', 'EPUB']}));
   const switchBook = vi.fn();
@@ -172,8 +170,6 @@ describe('MetadataViewerComponent', () => {
     resetProgress.mockClear();
     updatePersonalRating.mockClear();
     resetPersonalRating.mockClear();
-    getBooksInSeries.mockClear();
-    findBookById.mockClear();
 
     downloadFile.mockClear();
     downloadAdditionalFile.mockClear();
@@ -190,7 +186,6 @@ describe('MetadataViewerComponent', () => {
 
     emailBookQuick.mockClear();
     refreshMetadataTask.mockClear();
-    getAuthorByName.mockClear();
 
     findLibraryById.mockClear();
     switchBook.mockClear();
@@ -227,7 +222,6 @@ describe('MetadataViewerComponent', () => {
         {
           provide: BookService,
           useValue: {
-            readBook,
             togglePhysicalFlag,
             deleteBooks,
             updateDateFinished,
@@ -235,13 +229,12 @@ describe('MetadataViewerComponent', () => {
             resetProgress,
             updatePersonalRating,
             resetPersonalRating,
-            getBooksInSeries,
-            findBookById,
           },
         },
         {provide: BookFileService, useValue: {downloadFile, downloadAdditionalFile, downloadAllFiles, deleteAdditionalFile, deleteBookFile, detachBookFile}},
         {provide: TaskHelperService, useValue: {refreshMetadataTask}},
-        {provide: AuthorService, useValue: {getAuthorByName}},
+        {provide: AuthorQueryService, useValue: {byName: vi.fn()}},
+        {provide: QueryClient, useValue: {query: vi.fn()}},
         {provide: UrlHelperService, useValue: {getCoverUrl, getAudiobookCoverUrl, getThumbnailUrl}},
         {provide: UserService, useValue: {currentUser}},
         {provide: AppSettingsService, useValue: {appSettings}},
@@ -257,6 +250,7 @@ describe('MetadataViewerComponent', () => {
             previousBookId,
             nextBookId,
             updateCurrentBook,
+            readBook,
           },
         },
         {provide: BookMetadataHostService, useValue: {switchBook}},
@@ -264,20 +258,8 @@ describe('MetadataViewerComponent', () => {
     });
   });
 
-  it('filters series recommendations and builds the read, download, and other menus from the current book', async () => {
+  it('builds the read, download, and other menus from the current book', () => {
     const component = createComponent();
-    const seriesBooks = [
-      {id: 8, metadata: {seriesNumber: 2}},
-      {id: 4, metadata: {seriesNumber: 1}},
-    ] as Book[];
-    getBooksInSeries.mockReturnValueOnce(of(seriesBooks as Book[]));
-
-    const recommendedBooks: BookRecommendation[] = [
-      {book: {id: 4} as Book, similarityScore: 0.99},
-      {book: {id: 17} as Book, similarityScore: 0.87},
-    ];
-
-    component.recommendedBooks = recommendedBooks;
     const richBook = createBook(
       {
         id: 21,
@@ -296,7 +278,6 @@ describe('MetadataViewerComponent', () => {
         seriesNumber: 3,
       }
     );
-    findBookById.mockReturnValue(richBook);
 
     currentUser.set({
       permissions: {
@@ -318,11 +299,6 @@ describe('MetadataViewerComponent', () => {
 
     component.book = richBook;
 
-    await vi.waitFor(() => {
-      expect(component.bookInSeries.map(book => book.id)).toEqual([4, 8]);
-    });
-    expect(component.filteredRecommendedBooks().map(book => book.book.id)).toEqual([17]);
-
     const readItems = component.readMenuItems();
     expect(readItems.map(item => item.separator ? 'separator' : item.label)).toEqual([
       'metadata.viewer.menuStreamingReader',
@@ -332,9 +308,9 @@ describe('MetadataViewerComponent', () => {
     ]);
     expect(readItems[0].command).toBeDefined();
     runMenuCommand(readItems[0].command);
-    expect(readBook).toHaveBeenCalledWith(21, 'epub-streaming', undefined);
+    expect(readBook).toHaveBeenCalledWith(richBook, {streaming: true});
     runMenuCommand(readItems[2].items?.[0].command);
-    expect(readBook).toHaveBeenLastCalledWith(21, undefined, 'EPUB');
+    expect(readBook).toHaveBeenLastCalledWith(richBook, {bookType: 'EPUB'});
 
     const downloadItems = component.downloadMenuItems();
     expect(downloadItems.some(item => item.separator)).toBe(true);
@@ -382,18 +358,6 @@ describe('MetadataViewerComponent', () => {
     const deleteSupplementaryItems = otherItems[6].items ?? [];
     runMenuCommand(deleteSupplementaryItems[0].command);
     expect(confirm).toHaveBeenCalledTimes(2);
-  });
-
-  it('falls back to an empty series list when the series lookup fails', async () => {
-    const component = createComponent();
-    getBooksInSeries.mockReturnValueOnce(throwError(() => new Error('series failed')));
-
-    component.book = createBook({}, {bookId: 21, seriesName: 'Series One'});
-
-    await vi.waitFor(() => {
-      expect(getBooksInSeries).toHaveBeenCalledWith(21);
-    });
-    expect(component.bookInSeries).toEqual([]);
   });
 
   it('chooses confirmation copy for file deletion branches and runs the accept callbacks', () => {
@@ -490,8 +454,8 @@ describe('MetadataViewerComponent', () => {
     expect(component.getStarColorScaled(null)).toBe('rgb(203, 213, 225)');
     expect(component.getStarColorScaled(5)).toBe('rgb(34, 197, 94)');
     expect(component.getRatingPercent(4.5)).toBe(90);
-    expect(component.getStatusLabel(ReadStatus.READING)).toBe('metadata.viewer.readStatusReading'.toUpperCase());
-    expect(component.getStatusLabel('missing')).toBe('UNSET');
+    expect(component.getStatusLabel(ReadStatus.READING)).toBe('book.filter.readStatus.reading');
+    expect(component.getStatusLabel(ReadStatus.UNSET)).toBe('book.filter.readStatus.unset');
     expect(component.getBookCoverUrl(createBook())).toBe('cover:21:2026-03-26');
     expect(component.getBookCoverUrl(createBook({primaryFile: createFile(1, {bookType: 'AUDIOBOOK'})}))).toBe('audio:21:2026-03-26');
     expect(component.hasAnyFiles(createBook())).toBe(true);

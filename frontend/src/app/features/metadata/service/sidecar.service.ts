@@ -1,11 +1,10 @@
 import {inject, Service} from '@angular/core';
 import {HttpClient} from '@angular/common/http';
 import {Observable, tap} from 'rxjs';
-import {QueryClient} from '@tanstack/angular-query-experimental';
+import {QueryClient} from '@tanstack/angular-query';
 
 import {API_CONFIG} from '../../../core/config/api-config';
 import {invalidateAllBookCaches, invalidateBooksById} from '../../book/service/legacy-book-cache';
-import {invalidateAuthorsQuery} from '../../author-browser/service/author-query-cache';
 
 @Service()
 export class SidecarService {
@@ -21,7 +20,6 @@ export class SidecarService {
     return this.http.post<{message: string}>(`${this.apiUrl}/books/${bookId}/sidecar/import`, {}).pipe(
       tap(() => {
         invalidateBooksById(this.queryClient, [bookId]);
-        invalidateAuthorsQuery(this.queryClient);
       })
     );
   }
@@ -37,8 +35,7 @@ export class SidecarService {
       `${this.apiUrl}/libraries/${libraryId}/sidecar/import-all`, {}
     ).pipe(
       tap(() => {
-        invalidateAllBookCaches(this.queryClient);
-        invalidateAuthorsQuery(this.queryClient);
+        void invalidateAllBookCaches(this.queryClient);
       })
     );
   }

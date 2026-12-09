@@ -5,40 +5,42 @@ import jakarta.persistence.PersistenceContext;
 import org.booklore.BookloreApplication;
 import org.booklore.model.entity.*;
 import org.booklore.model.enums.BookFileType;
+import org.booklore.model.enums.ReadStatus;
 import org.booklore.service.task.TaskCronService;
-import org.flywaydb.core.Flyway;
+import org.booklore.test.DatabaseTest;
+import org.hibernate.SessionFactory;
+import org.hibernate.stat.Statistics;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Import;
 import org.springframework.context.annotation.Primary;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.test.context.TestPropertySource;
 import org.springframework.test.context.transaction.TestTransaction;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.time.Instant;
+import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
+import java.util.Set;
+import java.util.function.Supplier;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.Mockito.mock;
 import org.springframework.boot.test.context.TestConfiguration;
 
+@DatabaseTest
 @SpringBootTest(classes = {
         BookloreApplication.class
 })
 @Transactional
 @TestPropertySource(properties = {
         "logging.level.root=debug",
-        "spring.flyway.enabled=false",
-        "spring.jpa.hibernate.ddl-auto=create-drop",
-        "spring.jpa.database-platform=org.hibernate.dialect.H2Dialect",
-        "spring.jpa.properties.hibernate.dialect=org.hibernate.dialect.H2Dialect",
-        "spring.datasource.url=jdbc:h2:mem:testdb;DB_CLOSE_DELAY=-1",
-        "spring.datasource.driver-class-name=org.h2.Driver",
-        "spring.datasource.username=sa",
-        "spring.datasource.password=",
         "app.path-config=build/tmp/test-config",
         "app.bookdrop-folder=build/tmp/test-bookdrop",
         "spring.main.allow-bean-definition-overriding=true",
@@ -55,17 +57,17 @@ class BookRepositoryDataJpaTest {
     @Autowired
     private BookRepository bookRepository;
 
+    @Autowired
+    private BookOpdsRepository bookOpdsRepository;
+
+    @Autowired
+    private UserBookProgressRepository userBookProgressRepository;
+
     @PersistenceContext
     private EntityManager entityManager;
 
     @TestConfiguration
     public static class TestConfig {
-        @Bean("flyway")
-        @Primary
-        public Flyway flyway() {
-            return mock(Flyway.class);
-        }
-
         @Bean
         @Primary
         public TaskCronService taskCronService() {
@@ -121,7 +123,7 @@ class BookRepositoryDataJpaTest {
 
         entityManager.clear();
 
-        Optional<BookEntity> result = bookRepository.findByIdForKoboDownload(1L);
+        Optional<BookEntity> result = bookRepository.findByIdForKoboDownload(book.getId());
 
         TestTransaction.end();
 
@@ -130,5 +132,127 @@ class BookRepositoryDataJpaTest {
         BookEntity bookEntity = result.get();
         assertThat(bookEntity.getId()).isEqualTo(book.getId());
         assertThat(bookEntity.getPrimaryBookFile()).isNotNull();
+    }
+
+    private record LibraryFixture(Long libraryId, List<Long> bookIds, List<Long> comicBookIds) {
+    }
+
+    private LibraryFixture persistLibraryWithBooksAndComics() {
+        LibraryEntity library = LibraryEntity.builder()
+                .name("Test Library")
+                .icon("book")
+                .watch(false)
+                .formatPriority(List.of(BookFileType.EPUB, BookFileType.CBX))
+                .build();
+        entityManager.persist(library);
+
+        List<Long> bookIds = new ArrayList<>();
+        List<Long> comicBookIds = new ArrayList<>();
+        for (int i = 0; i < 20; i++) {
+            BookEntity book = BookEntity.builder().library(library).addedOn(Instant.now()).deleted(false).build();
+            entityManager.persist(book);
+            BookMetadataEntity metadata = BookMetadataEntity.builder().book(book).title("Book " + i).build();
+            entityManager.persist(metadata);
+            entityManager.flush();
+            bookIds.add(book.getId());
+            if (i % 2 == 0) {
+                entityManager.persist(ComicMetadataEntity.builder()
+                        .bookId(book.getId())
+                        .bookMetadata(metadata)
+                        .issueNumber("Issue " + book.getId())
+                        .build());
+                comicBookIds.add(book.getId());
+            }
+        }
+        entityManager.flush();
+        entityManager.clear();
+        return new LibraryFixture(library.getId(), bookIds, comicBookIds);
+    }
+
+    private void assertLoadsComicMetadataInOneStatement(String query, Supplier<List<BookEntity>> load, LibraryFixture fixture) {
+        entityManager.clear();
+        Statistics statistics = entityManager.getEntityManagerFactory().unwrap(SessionFactory.class).getStatistics();
+        statistics.setStatisticsEnabled(true);
+        statistics.clear();
+
+        List<BookEntity> books = load.get();
+
+        assertThat(books).as(query).extracting(BookEntity::getId).containsExactlyInAnyOrderElementsOf(fixture.bookIds());
+        for (BookEntity book : books) {
+            ComicMetadataEntity comic = book.getMetadata().getComicMetadata();
+            assertThat(comic == null ? null : comic.getIssueNumber())
+                    .as(query + " book " + book.getId())
+                    .isEqualTo(fixture.comicBookIds().contains(book.getId()) ? "Issue " + book.getId() : null);
+        }
+        assertThat(statistics.getPrepareStatementCount()).as(query + " statements").isEqualTo(1);
+    }
+
+    @Test
+    void bookQueries_loadComicMetadataWithTheBooks() {
+        LibraryFixture fixture = persistLibraryWithBooksAndComics();
+        Long libraryId = fixture.libraryId();
+
+        Map<String, Supplier<List<BookEntity>>> queries = Map.of(
+                "findAllWithMetadata", bookRepository::findAllWithMetadata,
+                "findAllWithMetadataByIds", () -> bookRepository.findAllWithMetadataByIds(new HashSet<>(fixture.bookIds())),
+                "findAllWithMetadataByLibraryIds", () -> bookRepository.findAllWithMetadataByLibraryIds(List.of(libraryId)),
+                "findAllWithMetadataPage", () -> bookRepository.findAllWithMetadataPage(PageRequest.of(0, 50)).getContent(),
+                "findAllWithMetadataByLibraryId", () -> bookRepository.findAllWithMetadataByLibraryId(libraryId),
+                "findAllByLibraryIdWithFiles", () -> bookRepository.findAllByLibraryIdWithFiles(libraryId),
+                "findAllForDuplicateDetection", () -> bookRepository.findAllForDuplicateDetection(libraryId),
+                "findAllForRecommendation", () -> bookRepository.findAllForRecommendation(-1L),
+                "opds findAllWithMetadataByIds", () -> bookOpdsRepository.findAllWithMetadataByIds(fixture.bookIds()),
+                "opds findAllWithFullMetadataByIds", () -> bookOpdsRepository.findAllWithFullMetadataByIds(fixture.bookIds()));
+
+        queries.forEach((query, load) -> assertLoadsComicMetadataInOneStatement(query, load, fixture));
+    }
+
+    @Test
+    void distinctFreeRepositoryQueries_returnUniqueOrderedResults() {
+        LibraryEntity library = LibraryEntity.builder().name("Distinct Lib").icon("book").watch(false)
+                .formatPriority(List.of(BookFileType.EPUB, BookFileType.PDF, BookFileType.AUDIOBOOK)).build();
+        BookLoreUserEntity user = BookLoreUserEntity.builder().username("distinctuser").passwordHash("h").isDefaultPassword(true).name("U").build();
+        AuthorEntity author = AuthorEntity.builder().name("Alpha").build();
+        entityManager.persist(library);
+        entityManager.persist(user);
+        entityManager.persist(author);
+
+        ShelfEntity shelfA = ShelfEntity.builder().user(user).name("A").build();
+        ShelfEntity shelfB = ShelfEntity.builder().user(user).name("B").build();
+        entityManager.persist(shelfA);
+        entityManager.persist(shelfB);
+
+        BookEntity book1 = BookEntity.builder().library(library).addedOn(Instant.parse("2025-01-01T00:00:00Z")).deleted(false).shelves(Set.of(shelfA, shelfB)).build();
+        BookEntity book2 = BookEntity.builder().library(library).addedOn(Instant.parse("2025-01-02T00:00:00Z")).deleted(false).shelves(Set.of(shelfA)).build();
+        BookEntity audio = BookEntity.builder().library(library).addedOn(Instant.parse("2025-01-03T00:00:00Z")).deleted(false).build();
+        entityManager.persist(book1);
+        entityManager.persist(book2);
+        entityManager.persist(audio);
+        entityManager.flush();
+
+        entityManager.persist(BookMetadataEntity.builder().book(book1).title("Dune 2").searchText("dune").authors(List.of(author)).build());
+        entityManager.persist(BookMetadataEntity.builder().book(book2).title("Dune 1").searchText("dune").authors(List.of(author)).build());
+
+        entityManager.persist(BookFileEntity.builder().book(book1).fileName("b1.epub").fileSubPath("").isBookFormat(true).bookType(BookFileType.EPUB).addedOn(Instant.now()).build());
+        entityManager.persist(BookFileEntity.builder().book(book1).fileName("b1.pdf").fileSubPath("").isBookFormat(true).bookType(BookFileType.PDF).addedOn(Instant.now()).build());
+        entityManager.persist(BookFileEntity.builder().book(book2).fileName("b2.epub").fileSubPath("").isBookFormat(true).bookType(BookFileType.EPUB).addedOn(Instant.now()).build());
+        entityManager.persist(BookFileEntity.builder().book(audio).fileName("a1.m4b").fileSubPath("").isBookFormat(true).bookType(BookFileType.AUDIOBOOK).addedOn(Instant.now()).build());
+        entityManager.persist(BookFileEntity.builder().book(audio).fileName("a2.mp3").fileSubPath("").isBookFormat(true).bookType(BookFileType.AUDIOBOOK).addedOn(Instant.now()).build());
+
+        entityManager.persist(UserBookProgressEntity.builder().user(user).book(book1).readStatus(ReadStatus.READING).lastReadTime(Instant.parse("2025-01-01T10:00:00Z")).build());
+        entityManager.persist(UserBookProgressEntity.builder().user(user).book(book2).readStatus(ReadStatus.RE_READING).lastReadTime(Instant.parse("2025-01-02T10:00:00Z")).build());
+        entityManager.persist(UserBookProgressEntity.builder().user(user).book(audio).readStatus(ReadStatus.READING).lastReadTime(Instant.parse("2025-01-03T10:00:00Z")).build());
+        entityManager.flush();
+        entityManager.clear();
+
+        PageRequest page = PageRequest.of(0, 10);
+        List<Long> libs = List.of(library.getId());
+        List<Long> shelves = List.of(shelfA.getId(), shelfB.getId());
+
+        assertThat(bookOpdsRepository.findBookIdsByShelfIds(libs, shelves, page).getContent()).containsExactly(book2.getId(), book1.getId());
+        assertThat(bookOpdsRepository.findBookIdsByMetadataSearchAndShelfIds("dune", libs, shelves, page).getContent()).containsExactly(book2.getId(), book1.getId());
+        assertThat(bookOpdsRepository.findBookIdsByAuthorName("Alpha", page).getContent()).containsExactly(book2.getId(), book1.getId());
+        assertThat(userBookProgressRepository.findTopContinueReadingBookIds(user.getId(), libs, page)).containsExactly(book2.getId(), book1.getId());
+        assertThat(userBookProgressRepository.findTopContinueListeningBookIds(user.getId(), libs, page)).containsExactly(audio.getId());
     }
 }

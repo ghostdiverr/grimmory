@@ -68,7 +68,7 @@
                   chooseIcon="pi pi-upload"
                   accept="image/jpeg,image/png"
                   (onUpload)="onUpload($event)"
-                  (onError)="onUploadError($event)"
+                  (onError)="onUploadError()"
                   [auto]="true"
                   (onBeforeUpload)="onBeforeSend()" />
                 <p-button
@@ -162,7 +162,7 @@
                   chooseIcon="pi pi-upload"
                   accept="image/jpeg,image/png"
                   (onUpload)="onAudiobookCoverUpload($event)"
-                  (onError)="onUploadError($event)"
+                  (onError)="onUploadError()"
                   [auto]="true"
                   (onBeforeUpload)="onBeforeSend()" />
                 <p-button

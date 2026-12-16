@@ -90,7 +90,7 @@ export class MetadataPickerComponent {
     this.originalMetadata = metadata;
     this.originalMetadata.thumbnailUrl = this.urlHelper.getThumbnailUrl(metadata.bookId, metadata.coverUpdatedOn);
     this.currentBookId = metadata.bookId;
-    this.patchMetadataToForm(metadata, value);
+    this.patchMetadataToForm(metadata);
   }
 
   get book(): Book | null {
@@ -146,8 +146,7 @@ export class MetadataPickerComponent {
     }
   });
 
-  private patchMetadataToForm(metadata: BookMetadata, book: Book): void {
-    void book;
+  private patchMetadataToForm(metadata: BookMetadata): void {
     const patchData: Record<string, unknown> = {};
 
     for (const field of ALL_METADATA_FIELDS) {
